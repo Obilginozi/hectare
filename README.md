@@ -48,3 +48,5 @@ Product catalogues, tractor specifications, and partner information live in `lib
 ```bash
 npm run ingest:newholland
 ```
+
+<!-- Updated: 2022-03-05 11:00:00 -->
