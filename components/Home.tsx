@@ -3,19 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
-import { HomeCatalogRail } from "@/components/HomeCatalogRail";
 import { LaneVideo } from "@/components/LaneVideo";
 import { BrandLogo, PartnerLogo } from "@/components/BrandLogo";
 import { distributorships } from "@/lib/distributorships";
 import { HomeHero } from "@/components/HomeHero";
 import { useLocale } from "@/components/Locale";
-import { catalogGroups, categoriesIn } from "@/lib/catalog";
 import { trade } from "@/lib/content";
-import {
-  heavyEquipmentCategories,
-  heavyEquipmentExport,
-} from "@/lib/heavy-equipment";
-import { tractorModelCount, tractorSeries } from "@/lib/newholland";
+import { heavyEquipmentCategories } from "@/lib/heavy-equipment";
+import { tractorModelCount } from "@/lib/newholland";
 import { agriProducts } from "@/lib/agri-products";
 import { TradeWorldMap } from "@/components/TradeWorldMap";
 import { ProductionBand } from "@/components/ProductionBand";
@@ -23,22 +18,8 @@ import { partnerOf } from "@/lib/partners";
 import { orderedReferences } from "@/lib/references";
 import { InstitutionalRefs } from "@/components/InstitutionalRefs";
 import { GalleryTeaser } from "@/components/Gallery";
-import { countryName, groupName, navName } from "@/lib/i18n";
+import { countryName } from "@/lib/i18n";
 import { withBase } from "@/lib/paths";
-
-function categoriesForHome(group: string) {
-  return categoriesIn(group).filter((category) => category.code !== "AKT");
-}
-
-const homeGroups = [...catalogGroups]
-  .map((group) => {
-    const categories = categoriesForHome(group);
-    const productCount = categories.reduce((sum, category) => sum + category.products.length, 0);
-    return { group, categories, productCount };
-  })
-  .sort((a, b) => b.productCount - a.productCount || b.categories.length - a.categories.length);
-
-const homeTractorSeries = tractorSeries.slice(0, 8);
 
 const distLogo = Object.fromEntries(distributorships.map((d) => [d.id, d.logo]));
 
@@ -246,111 +227,6 @@ export function Home() {
 
         <ProductionBand />
 
-        <section className="section home-catalog" aria-label={t.productsLink}>
-          <div className="wrap">
-            <div className="section-head">
-              <h2>{tr ? "Tarım Ekipmanları." : "Agricultural Equipment."}</h2>
-              <p className="lede">
-                {tr
-                  ? "Gruplara göre seçin, modelleri ürün kodlarıyla inceleyin."
-                  : "Browse by group and review models with product codes."}
-              </p>
-            </div>
-            {homeGroups.map(({ group, categories }) => (
-              <HomeCatalogRail
-                key={group}
-                groupId={`grup-${group}`}
-                groupLabel={groupName(lang, group)}
-                categories={categories}
-              />
-            ))}
-          </div>
-        </section>
-
-        <section className="section section-muted" aria-label={navName(lang, "/traktorler", "Traktörler")}>
-          <div className="wrap">
-            <div className="section-head">
-              <h2>{tr ? "New Holland Traktörler." : "New Holland Tractors."}</h2>
-              <p className="lede">
-                {tr
-                  ? "Her ihtiyaca uygun New Holland traktör serileri; modelleri ve teknik özellikleri inceleyin."
-                  : "New Holland tractor series for every need; review models and specifications."}
-              </p>
-            </div>
-            <ul className="nh-model-grid nh-model-grid--home">
-              {homeTractorSeries.map((item) => (
-                <li key={item.slug}>
-                  <Link href={`/traktorler/${item.slug}`} className="nh-model-card">
-                    <span className="nh-model-card-media">
-                      <Image
-                        src={withBase(item.image ?? "/media/newholland/tractors/tractors-hero.jpg")}
-                        alt=""
-                        fill
-                        sizes="(max-width: 900px) 50vw, 25vw"
-                      />
-                    </span>
-                    <span className="nh-model-card-body">
-                      <span className="nh-model-brand">New Holland</span>
-                      <strong>{item.name}</strong>
-                      <span className="tile-meta">{t.productCount(item.models.length)}</span>
-                      <span className="tile-more">{t.view}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="action-row">
-              <Link className="btn btn-dark" href="/traktorler">
-                {tr ? "Tüm Traktör Serileri" : "All Tractor Series"}
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        <section className="section" aria-label={navName(lang, "/is-makineleri", "İş Makineleri")}>
-          <div className="wrap">
-            <div className="section-head">
-              <h2>{tr ? "New Holland İş Makineleri." : "New Holland Heavy Equipment."}</h2>
-              <p className="lede">
-                {tr
-                  ? "Kompakt lastikli yükleyicilerden mini paletli ekskavatörlere, tedarik ve ihracat."
-                  : "From compact wheel loaders to mini crawler excavators, supply and export."}
-              </p>
-            </div>
-            <ul className="he-machine-grid he-machine-grid--home">
-              {heavyEquipmentCategories.map((item) => (
-                <li key={item.slug}>
-                  <Link href={`/is-makineleri/${item.slug}`} className="he-machine-card he-machine-card--media">
-                    <span className="he-machine-card-media">
-                      <Image
-                        src={withBase(item.image)}
-                        alt=""
-                        fill
-                        sizes="(max-width: 900px) 100vw, 33vw"
-                      />
-                    </span>
-                    <span className="he-machine-card-body">
-                      <h3>{item.name[lang]}</h3>
-                      <p>{item.card[lang]}</p>
-                      <span>
-                        {item.products.length} {tr ? "model" : "models"}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <div className="action-row">
-              <Link className="btn btn-dark" href="/is-makineleri">
-                {navName(lang, "/is-makineleri", "İş Makineleri")}
-              </Link>
-              <Link className="btn btn-primary" href={`/is-makineleri/${heavyEquipmentExport.slug}`}>
-                {tr ? "İhracat Ve Sevkiyat" : "Export & Shipping"}
-              </Link>
-            </div>
-          </div>
-        </section>
-
         <section className="section section-muted home-precision">
           <div className="wrap co-about">
             <div className="co-about-media">
@@ -474,9 +350,14 @@ export function Home() {
                       ? "CNH; New Holland, Case IH ve CASE markalarının sahibi olan küresel tarım ve iş makineleri şirketidir. Markanın Cezayir distribütörlüğü Hectare AŞ tarafından yürütülmektedir."
                       : "CNH is the global agricultural and construction equipment company behind New Holland, Case IH and CASE. Hectare AŞ holds its Algeria distributorship."}
                   </p>
-                  <Link className="btn btn-dark" href="/distributorlukler#cnh">
-                    {t.view}
-                  </Link>
+                  <div className="brand-card-actions">
+                    <Link className="btn btn-dark" href="/distributorlukler#cnh">
+                      {t.view}
+                    </Link>
+                    <a className="btn btn-ghost-dark" href="https://www.cnh.com/" target="_blank" rel="noopener noreferrer" lang="en">
+                      cnh.com ↗
+                    </a>
+                  </div>
                 </div>
               </article>
             </div>
