@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PartnerLogo } from "@/components/BrandLogo";
 import { useLocale } from "@/components/Locale";
@@ -14,9 +15,12 @@ type Slide = {
   label: { tr: string; en: string };
   caption: { tr: string; en: string };
   position?: string;
+  /** object-position on phones (under 760px), when it should differ from `position`. */
+  mobilePosition?: string;
 };
 
 // Slide image sources (1920x1080):
+// 1 hero-lemken-plough.jpg: user-supplied LEMKEN plough with packer photo (3200x1142).
 // 2 hero-combine-flip.jpg: user-supplied New Holland CR combine photo, mirrored.
 // 3 hero-tractor-t7-flip.jpg (mirrored): New Holland Agriculture (agriculture.newholland.com, en-us T7 page),
 //   Content Hub asset d5a084b1baa54c0f819e7ad8cb59df15.
@@ -26,10 +30,11 @@ type Slide = {
 //   Content Hub asset 9fd5558ca012494eb6719daca6f29afc.
 const slides: Slide[] = [
   {
-    image: "/media/home/harvest-hero.jpg",
+    image: "/media/home/hero-lemken-plough.jpg",
     label: { tr: "Tarım ekipmanları", en: "Farm equipment" },
     caption: { tr: "Toprak işlemeden hasada", en: "Tillage to harvest" },
-    position: "64% center",
+    position: "32% center",
+    mobilePosition: "52% center",
   },
   {
     image: "/media/home/hero-combine-flip.jpg",
@@ -96,7 +101,7 @@ export function HomeHero() {
       <div className="home-hero-media" aria-hidden="true">
         {slides.map((s, i) => (
           <div key={s.image} className={`home-hero-slide${i === active ? " is-active" : ""}`}>
-            <Image src={withBase(s.image)} alt="" fill priority={i === 0} sizes="100vw" style={s.position ? { objectPosition: s.position } : undefined} />
+            <Image src={withBase(s.image)} alt="" fill priority={i === 0} sizes="100vw" style={{ "--pos": s.position ?? "center", "--pos-m": s.mobilePosition ?? s.position ?? "center" } as CSSProperties} />
           </div>
         ))}
       </div>
