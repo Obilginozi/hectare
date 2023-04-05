@@ -27,8 +27,6 @@ const l = (tr: string, en: string): Bi => ({ tr, en });
 export const gallery: GalleryCategory[] = [
   {
     // Customer-supplied delivery photos and drone clip (public/media/gallery/teslimat/).
-    // teslimat-01, 02, 04, 05, 06, 07, 08, 10 and 13 show number plates or other companies' signs;
-    // they wait in _galeri-kontrol/teslimat/ (not committed) until they are checked and cropped.
     id: "teslimatlarimiz",
     title: l("Teslimatlarımız", "Our Deliveries"),
     text: l(
@@ -41,10 +39,18 @@ export const gallery: GalleryCategory[] = [
       alt: l("Teslimata hazır New Holland kazıcı yükleyiciler, havadan", "New Holland backhoe loaders ready for delivery, from the air"),
     },
     photos: [
+      { src: "/media/gallery/teslimat/teslimat-01.jpg", alt: l("Bayi sahasında teslimata hazır New Holland kazıcı yükleyiciler", "New Holland backhoe loaders ready for delivery at the dealer") },
+      { src: "/media/gallery/teslimat/teslimat-02.jpg", alt: l("Toplu teslimat öncesi kazıcı yükleyici filosu", "A backhoe loader fleet ahead of a bulk delivery") },
       { src: "/media/gallery/teslimat/teslimat-03.jpg", alt: l("Lowbed üzerinde New Holland T8 traktör", "New Holland T8 tractor on a lowbed"), position: "center 62%" },
+      { src: "/media/gallery/teslimat/teslimat-04.jpg", alt: l("Yurt dışı sevkiyatına çıkan New Holland T8 traktör", "New Holland T8 tractor leaving on an export shipment") },
+      { src: "/media/gallery/teslimat/teslimat-05.jpg", alt: l("Taşıyıcı tırda iki New Holland traktör", "Two New Holland tractors on a transporter truck") },
+      { src: "/media/gallery/teslimat/teslimat-06.jpg", alt: l("Taşıyıcıya yüklenen New Holland traktör", "A New Holland tractor being loaded onto a transporter") },
+      { src: "/media/gallery/teslimat/teslimat-07.jpg", alt: l("Lowbed üzerinde New Holland TC5.80 biçerdöver", "New Holland TC5.80 combine on a lowbed") },
+      { src: "/media/gallery/teslimat/teslimat-08.jpg", alt: l("Yolda: müşteriye giden biçerdöver", "On the road: a combine on its way to the customer"), position: "center 42%" },
       { src: "/media/gallery/teslimat/teslimat-09.jpg", alt: l("Teslim günü New Holland FR silaj makinesi", "New Holland FR forage harvester on delivery day") },
       { src: "/media/gallery/teslimat/teslimat-11.jpg", alt: l("Teslime hazır New Holland T8 traktör", "New Holland T8 tractor ready for handover"), position: "center 55%" },
       { src: "/media/gallery/teslimat/teslimat-12.jpg", alt: l("New Holland T8 traktör, teslim öncesi", "New Holland T8 tractor before handover"), position: "center 60%" },
+      { src: "/media/gallery/teslimat/teslimat-13.jpg", alt: l("Teslimata hazır damperli kamyonlar", "Dump trucks ready for delivery") },
       { src: "/media/gallery/teslimat/teslimat-14.jpg", alt: l("Toplu teslimat: beton mikserleri", "Bulk delivery: concrete mixer trucks"), position: "center 55%" },
     ],
   },

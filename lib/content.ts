@@ -23,17 +23,6 @@ export const company = {
 export const description =
   "Hectare AŞ olarak otuz yıldan uzun süredir tarım makineleri ve iş makineleri tedarik ediyoruz. On yıldan uzun süredir tecrübemiz ve kadromuzla uluslararası ticaret yürütüyoruz.";
 
-export const homeScrollFilm = {
-  poster: "/media/home-frames/frame-001.jpg",
-  frames: {
-    dir: "/media/home-frames",
-    prefix: "frame-",
-    ext: ".jpg",
-    count: 200,
-    pad: 3,
-  },
-} as const;
-
 /** Primary header navigation */
 export const navLinks = [
   { href: "/", label: "Ana Sayfa" },
@@ -102,17 +91,3 @@ export const footerLinks = [
   { href: "/urunler/akt", label: "Akıllı Tarım" },
 ] as const;
 
-export const chapters = [
-  {
-    id: "expertise",
-    modifier: "expertise",
-    label: "HECTARE AŞ",
-    lines: ["Tarım ve iş makineleri"],
-  },
-  {
-    id: "machinery",
-    modifier: "machinery",
-    label: "HECTARE AŞ",
-    lines: ["TRAKTÖR, EKİPMAN", "VE YEDEK PARÇA."],
-  },
-] as const;
