@@ -15,22 +15,6 @@ export function heavyEquipmentImage(slug: string) {
   return category?.image ?? `/media/newholland/construction/${slug}.jpg`;
 }
 
-export const heavyEquipmentHero = {
-  video: "/media/heavy/hero.mp4",
-  poster: "/media/heavy/hero-poster.jpg",
-} as const;
-
-export const heavyEquipmentScrollFilm = {
-  poster: "/media/heavy/crane-frames/frame-001.jpg",
-  frames: {
-    dir: "/media/heavy/crane-frames",
-    prefix: "frame-",
-    ext: ".jpg",
-    count: 148,
-    pad: 3,
-  },
-} as const;
-
 /** New Holland construction categories (replaces former generic machine lines). */
 export const heavyEquipmentCategories: readonly NhConstructionCategory[] = constructionCategories;
 

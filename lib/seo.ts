@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { company, trade } from "@/lib/content";
+import { company } from "@/lib/content";
 import { canonicalPath, withBase } from "@/lib/paths";
 
 export const siteOrigin =
@@ -21,8 +21,6 @@ export const ogImages = {
   corporate: "/media/og/og-corporate.jpg",
   precision: "/media/og/og-precision.jpg",
 } as const;
-
-export const ogImagePath = withBase(ogImages.default);
 
 export const siteKeywords = [
   "Hectare AŞ",
@@ -196,5 +194,3 @@ export function itemListLd(name: string, items: { name: string; path: string }[]
   };
 }
 
-/** Countries in the trade network (for Organization.areaServed). */
-export const tradeCountryCount = trade.length;
