@@ -1,0 +1,50 @@
+# Hectare
+
+Corporate website for Hectare, a Turkish agricultural machinery dealership. New Holland tractors, LEMKEN and FIELDKING implements, CNH construction equipment.
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript 6
+- Tailwind CSS
+
+## Pages
+
+| Route | Content |
+| --- | --- |
+| `/` | Homepage with hero video, product lanes, institutional references |
+| `/traktorler` | New Holland tractor catalogue |
+| `/urunler` | Agricultural implement catalogue (LEMKEN, FIELDKING) |
+| `/is-makineleri` | CNH construction / heavy equipment |
+| `/distributorlukler` | Distributorship locations and world map |
+| `/kurumsal` | Corporate / about |
+| `/galeri` | Photo gallery |
+| `/iletisim` | Contact |
+| `/gizlilik` | Privacy policy |
+
+## Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Build
+
+```bash
+npm run build
+npm start
+```
+
+## SEO
+
+Each page has metadata, Open Graph tags, and JSON-LD structured data generated through `lib/seo.ts`. Sitemap and robots.txt are generated at build time.
+
+## Data
+
+Product catalogues, tractor specifications, and partner information live in `lib/` as typed TypeScript modules. The New Holland tractor data can be refreshed with:
+
+```bash
+npm run ingest:newholland
+```
