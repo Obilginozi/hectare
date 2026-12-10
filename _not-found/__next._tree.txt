@@ -1,4 +1,4 @@
-:HL["/hectare/_next/static/chunks/2c471usiwqihf.css","style"]
+:HL["/hectare/_next/static/chunks/0s80dy_9soiq2.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"nHQRM1p7-eOtMRGtPnIHL","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"Cbpu8Fi8rQHtj9r6ruYuf","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
