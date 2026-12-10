@@ -10,4 +10,4 @@
 :HL["/hectare/_next/static/media/c1b11b726b36a5e5-s.p.2rixgazldzomk.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/hectare/_next/static/media/f88683b112f86fce-s.p.2omtmoo94goav.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 1:[["children",{"s":"__PAGE__","h":128}]]
-0:{"b":"Cbpu8Fi8rQHtj9r6ruYuf","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"-rB6MI6dW-rDXjSenbRPN","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
