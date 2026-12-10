@@ -3045,7 +3045,7 @@ input {
 }
 
 .he-machine-card-body > span:last-child,
-.he-machine-card > span:last-child {
+.he-machine-card > span:last-child:not(.he-machine-card-body) {
   margin-top: auto;
   padding-top: 0.5rem;
   color: var(--forest);
@@ -5709,3 +5709,54 @@ article.corp-card {
 .trade-map-card-partners p { margin: 0.1rem 0 0; color: var(--mist); font-size: 0.83rem; line-height: 1.45; }
 .trade-map-card-partners a { color: var(--forest); font-size: 0.82rem; font-weight: 600; text-decoration: none; }
 .trade-map-card-partners a:hover { color: var(--brass); }
+
+/* ---------- Mobile review (Dec 2026) ---------- */
+@media (max-width: 640px) {
+  /* No sticky bar anymore: drop the extra page padding under the footer */
+  body { padding-bottom: 0; }
+  .ft-bottom-row { padding-bottom: 4.75rem; }
+
+  /* Hero copy stays readable over busy photos */
+  .home-hero-media::after {
+    background: linear-gradient(180deg, rgba(14, 18, 16, 0.2) 0%, rgba(14, 18, 16, 0.5) 38%, rgba(14, 18, 16, 0.72) 100%);
+  }
+  .he-hero .home-hero-media::after {
+    background: linear-gradient(180deg, rgba(14, 18, 16, 0.62) 0%, rgba(14, 18, 16, 0.55) 55%, rgba(14, 18, 16, 0.75) 100%);
+  }
+
+  /* Odd last figure spans the row */
+  .co-figures li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+  /* Home: tractor series and construction groups swipe sideways instead of a very long list */
+  .nh-model-grid--home,
+  .he-machine-grid--home {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 78%;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-right: -0.625rem;
+    padding-right: 0.625rem;
+    padding-bottom: 0.5rem;
+    scrollbar-width: none;
+  }
+  .nh-model-grid--home::-webkit-scrollbar,
+  .he-machine-grid--home::-webkit-scrollbar { display: none; }
+  .nh-model-grid--home > li,
+  .he-machine-grid--home > li { scroll-snap-align: start; }
+
+  /* Kurumsal partner cards: keep inside the screen on tap */
+  .co-network > li { position: relative; }
+  .co-partner { position: static; }
+  .co-partner-card {
+    left: 1rem;
+    right: 1rem;
+    width: auto;
+    bottom: auto;
+    top: calc(100% - 0.5rem);
+  }
+  .co-partner-card::after { display: none; }
+}

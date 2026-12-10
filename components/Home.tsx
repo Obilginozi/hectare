@@ -233,7 +233,7 @@ export function Home() {
                   : "From compact wheel loaders to mini crawler excavators, supply and export."}
               </p>
             </div>
-            <ul className="he-machine-grid">
+            <ul className="he-machine-grid he-machine-grid--home">
               {heavyEquipmentCategories.map((item) => (
                 <li key={item.slug}>
                   <Link href={`/is-makineleri/${item.slug}`} className="he-machine-card he-machine-card--media">

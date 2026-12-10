@@ -93,9 +93,6 @@ export function BottomBar() {
               </dd>
             </div>
           </dl>
-          <Link className="ft-cta" href="/iletisim#teklif">
-            {tr ? "Teklif İsteyin" : "Request a Quote"} →
-          </Link>
         </div>
 
         <div className="ft-col">
