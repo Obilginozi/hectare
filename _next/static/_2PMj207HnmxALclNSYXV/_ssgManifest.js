@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fis-makineleri\u002F[slug]","\u002Fis-makineleri\u002F[slug]\u002F[model]","\u002Ftraktorler\u002F[seri]","\u002Ftraktorler\u002F[seri]\u002F[model]","\u002Furunler\u002F[kategori]","\u002Furunler\u002F[kategori]\u002F[kod]","\u002Fyasal\u002F[slug]"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()

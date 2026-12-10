@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+
+Host: https://obilginozi.github.io
+Sitemap: https://obilginozi.github.io/hectare/sitemap.xml/
