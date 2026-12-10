@@ -5697,3 +5697,15 @@ article.corp-card {
   .pb-grid { grid-template-columns: 1fr; }
   .pb-media-inset { right: 0.75rem; }
 }
+
+/* Map card: full partner cards (same info as the partner list) */
+.trade-map-card { width: min(21rem, 80vw); }
+.trade-map-card ul.trade-map-card-partners { gap: 0; max-height: min(22rem, 60vh); overflow-y: auto; overscroll-behavior: contain; padding-top: 0; }
+.trade-map-card ul.trade-map-card-partners li { display: grid; gap: 0.2rem; padding: 0.7rem 0; padding-left: 0; border-bottom: 1px solid var(--line); }
+.trade-map-card ul.trade-map-card-partners li:last-child { border-bottom: 0; padding-bottom: 0; }
+.trade-map-card ul.trade-map-card-partners li::before { display: none; }
+.trade-map-card-partners strong { font-size: 0.95rem; font-weight: 600; }
+.trade-map-card-sector { color: var(--forest); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.trade-map-card-partners p { margin: 0.1rem 0 0; color: var(--mist); font-size: 0.83rem; line-height: 1.45; }
+.trade-map-card-partners a { color: var(--forest); font-size: 0.82rem; font-weight: 600; text-decoration: none; }
+.trade-map-card-partners a:hover { color: var(--brass); }

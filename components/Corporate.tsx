@@ -258,7 +258,7 @@ export function Corporate() {
       <section className="corp-section" id="ticaret">
         <div className="wrap">
           <div className="corp-section-head">
-            <p className="corp-eyebrow">Hectare Foreign Trade</p>
+            <p className="corp-eyebrow" lang="en">Hectare Foreign Trade</p>
             <h2>{tr ? "Uluslararası ticaret ağımız" : "Our international trade network"}</h2>
             <p>
               {tr

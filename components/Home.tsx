@@ -128,7 +128,7 @@ export function Home() {
         <section className="section section-muted home-intro">
           <div className="wrap co-about">
             <div className="co-about-copy">
-              <p className="corp-eyebrow">Hectare AŞ · Hectare Foreign Trade</p>
+              <p className="corp-eyebrow" lang="en">Hectare AŞ · Hectare Foreign Trade</p>
               <h2>
                 {tr
                   ? "Tarım ve iş makinelerinde uluslararası ölçekte tedarik ortağınız"

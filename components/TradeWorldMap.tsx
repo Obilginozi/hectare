@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "@/components/Locale";
 import { trade } from "@/lib/content";
 import { countryName } from "@/lib/i18n";
-import { partnerOf } from "@/lib/partners";
+import { partnerOf, type PartnerInfo } from "@/lib/partners";
 import { worldLandPath } from "@/lib/world-map-path";
 
 /** Approximate capital/center coordinates for trade countries. */
@@ -72,7 +72,7 @@ function arcPath(from: { x: number; y: number }, to: { x: number; y: number }) {
 type MapPoint = {
   key: string;
   name: string;
-  partners: string[];
+  partners: (PartnerInfo & { name: string })[];
   index: number;
   x: number;
   y: number;
@@ -107,7 +107,10 @@ export function TradeWorldMap() {
         return {
           key: item.country,
           name: countryName(lang, item.country),
-          partners: item.works.map((w) => partnerOf(w).display ?? w),
+          partners: item.works.map((w) => {
+            const info = partnerOf(w);
+            return { ...info, name: info.display ?? w };
+          }),
           index,
           ...point,
           ...toPercent(point),
@@ -336,9 +339,24 @@ export function TradeWorldMap() {
             </p>
             <h3>{active.name}</h3>
             {active.partners.length ? (
-              <ul>
-                {active.partners.map((name) => (
-                  <li key={name}>{name}</li>
+              <ul className="trade-map-card-partners">
+                {active.partners.map((p) => (
+                  <li key={p.name}>
+                    <strong>{p.name}</strong>
+                    <span className="trade-map-card-sector">{p.sector[lang]}</span>
+                    <p>
+                      {p.text
+                        ? p.text[lang]
+                        : tr
+                          ? `${active.name} pazarında Hectare Foreign Trade ticaret ağında yer alan kurumsal iş ortağı.`
+                          : `Corporate partner in Hectare Foreign Trade's network in ${active.name}.`}
+                    </p>
+                    {p.website ? (
+                      <a href={p.website} target="_blank" rel="noreferrer">
+                        {p.website.replace(/^https?:\/\//, "")} ↗
+                      </a>
+                    ) : null}
+                  </li>
                 ))}
               </ul>
             ) : (
