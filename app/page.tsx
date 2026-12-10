@@ -1,10 +1,16 @@
-import type { Metadata } from "next";
 import { Home } from "@/components/Home";
-import { canonicalPath } from "@/lib/paths";
+import { defaultDescription, pageMetadata, siteKeywords } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: canonicalPath("/") },
-};
+export const metadata = pageMetadata({
+  description: defaultDescription,
+  path: "/",
+  keywords: [
+    ...siteKeywords,
+    "tarım makineleri satışı",
+    "LEMKEN Türkiye",
+    "FIELDKING Türkiye",
+  ],
+});
 
 export default function HomePage() {
   return <Home />;

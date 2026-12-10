@@ -1,18 +1,20 @@
-import type { Metadata } from "next";
-import { Privacy } from "@/components/Privacy";
-import { canonicalPath } from "@/lib/paths";
+import { LegalDoc } from "@/components/LegalDoc";
+import { getLegalPage } from "@/lib/legal/pages";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Gizlilik",
-  description:
-    "Hectare tanıtım sitesinde form yoktur. İletişim telefon, e-posta ve WhatsApp üzerinden kurulur.",
-  alternates: { canonical: canonicalPath("/gizlilik") },
-};
+const page = getLegalPage("gizlilik-politikasi")!;
+
+export const metadata = pageMetadata({
+  title: page.title.tr,
+  description: page.intro?.tr ?? page.title.tr,
+  path: "/yasal/gizlilik-politikasi",
+  keywords: ["Hectare AŞ", "gizlilik politikası", "KVKK", "kişisel veriler"],
+});
 
 export default function GizlilikPage() {
   return (
     <main id="icerik" tabIndex={-1}>
-      <Privacy />
+      <LegalDoc page={page} />
     </main>
   );
 }
