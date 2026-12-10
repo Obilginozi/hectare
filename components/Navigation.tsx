@@ -321,9 +321,6 @@ export function Navigation() {
                 </Link>
               );
             })}
-            <Link className="nav-cta" href="/iletisim#teklif">
-              {lang === "en" ? "Request a Quote" : "Teklif İsteyin"}
-            </Link>
             <button
               type="button"
               className="lang-switch"

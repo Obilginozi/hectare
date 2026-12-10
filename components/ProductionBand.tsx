@@ -7,8 +7,8 @@ import { withBase } from "@/lib/paths";
 
 const points = [
   {
-    tr: ["Kalite kontrollü üretim", "Hectare markalı ekipmanlar, standartları belirlenmiş üretim hatlarında hazırlanır."],
-    en: ["Quality-controlled production", "Hectare-branded equipment is built on production lines with defined standards."],
+    tr: ["Kalite kontrollü üretim", "Ekipmanlar, standartları belirlenmiş üretim hatlarında hazırlanır."],
+    en: ["Quality-controlled production", "Equipment is built on production lines with defined standards."],
   },
   {
     tr: ["Sevkiyat öncesi kontrol", "Her makine teslimattan önce montaj, boya ve fonksiyon kontrollerinden geçer."],
