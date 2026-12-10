@@ -2,115 +2,127 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { CorpCta } from "@/components/CorpCta";
+import { PageHeader } from "@/components/PageHeader";
 import { useLocale } from "@/components/Locale";
 import {
   findHeavyEquipmentCategory,
   heavyEquipmentCategories,
   heavyEquipmentExport,
-  heavyEquipmentImage,
 } from "@/lib/heavy-equipment";
 import { withBase } from "@/lib/paths";
 
 export function HeavyEquipmentCategory({ slug }: { slug: string }) {
   const { lang } = useLocale();
+  const tr = lang === "tr";
   const item = findHeavyEquipmentCategory(slug);
 
   if (!item) return null;
 
   return (
     <>
-      <section className="page-hero page-hero-compact">
-        <div className="page-hero-media" aria-hidden="true">
-          <Image
-            src={withBase(item.image)}
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            style={{ objectFit: "cover" }}
-          />
-        </div>
-        <div className="page-hero-copy">
-          <p className="eyebrow">
-            <Link href="/is-makineleri">{lang === "en" ? "Heavy Equipment" : "İş Makineleri"}</Link>
-            {" · "}
-            {item.title[lang]}
-          </p>
-          <h1>{item.saleTitle[lang]}</h1>
-          <p className="page-hero-lede">{item.tagline[lang]}</p>
-        </div>
-      </section>
+      <PageHeader
+        crumbs={[
+          { href: "/", label: tr ? "Ana Sayfa" : "Home" },
+          { href: "/is-makineleri", label: tr ? "İş Makineleri" : "Construction Equipment" },
+          { label: item.name[lang] },
+        ]}
+        eyebrow="New Holland"
+        title={item.name[lang]}
+        lede={item.tagline[lang]}
+        meta={
+          <dl className="corp-stats">
+            <div>
+              <dt>{tr ? "Model" : "Models"}</dt>
+              <dd>{item.products.length}</dd>
+            </div>
+          </dl>
+        }
+      />
 
-      <section className="section">
-        <div className="wrap he-category-layout">
-          <div className="he-category-figure">
-            <Image
-              src={withBase(item.image)}
-              alt=""
-              fill
-              sizes="(max-width: 900px) 100vw, 48vw"
-            />
-          </div>
-          <div className="split-copy he-category-copy">
-            {item.intro[lang].map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-muted">
-        <div className="wrap">
-          <div className="section-head">
-            <h2>{lang === "en" ? "Applications" : "Uygulamalar"}</h2>
-          </div>
-          <ul className="he-checklist he-checklist-wide">
-            {item.applications[lang].map((app) => (
-              <li key={app}>{app}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="section section-dark">
-        <div className="wrap">
-          <div className="section-head">
-            <h2>{lang === "en" ? "More Machinery" : "Diğer Makineler"}</h2>
-          </div>
-          <ul className="he-related he-related-cards">
-            {heavyEquipmentCategories
-              .filter((category) => category.slug !== item.slug)
-              .map((category) => (
-                <li key={category.slug}>
-                  <Link href={`/is-makineleri/${category.slug}`} className="he-related-card">
-                    <span className="he-related-card-media">
-                      <Image
-                        src={withBase(category.image)}
-                        alt=""
-                        fill
-                        sizes="200px"
-                      />
-                    </span>
-                    <span>{category.title[lang]}</span>
+      <section className="corp-section">
+        <div className="wrap corp-layout">
+          <aside className="corp-aside" aria-label={tr ? "Kategoriler" : "Categories"}>
+            <div className="corp-aside-block">
+              <p className="corp-aside-title">{tr ? "İş makineleri" : "Construction equipment"}</p>
+              <ul className="corp-aside-nav">
+                {heavyEquipmentCategories.map((category) => (
+                  <li key={category.slug}>
+                    <Link
+                      href={`/is-makineleri/${category.slug}`}
+                      aria-current={category.slug === item.slug ? "page" : undefined}
+                    >
+                      {category.name[lang]}
+                      <em>{category.products.length}</em>
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link href={`/is-makineleri/${heavyEquipmentExport.slug}`}>
+                    {tr ? "İhracat ve sevkiyat" : "Export and shipping"}
                   </Link>
                 </li>
-              ))}
-            <li>
-              <Link href={`/is-makineleri/${heavyEquipmentExport.slug}`} className="he-related-card">
-                <span className="he-related-card-media">
-                  <Image
-                    src={withBase(heavyEquipmentImage(heavyEquipmentExport.slug))}
-                    alt=""
-                    fill
-                    sizes="200px"
-                  />
-                </span>
-                <span>{lang === "en" ? "Export & Shipping" : "İhracat Ve Sevkiyat"}</span>
-              </Link>
-            </li>
-          </ul>
+              </ul>
+            </div>
+          </aside>
+
+          <div className="corp-main">
+            <div className="corp-overview">
+              <div className="corp-overview-media">
+                <Image src={withBase(item.image)} alt="" fill sizes="(max-width: 900px) 100vw, 520px" />
+              </div>
+              <div className="corp-prose">
+                {item.intro[lang].map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+                <h2 className="corp-mini-title">{tr ? "Kullanım alanları" : "Applications"}</h2>
+                <ul className="corp-list corp-list--check">
+                  {item.applications.map((app) => (
+                    <li key={app.en}>{app[lang]}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div>
+              <div className="corp-group-head">
+                <h2>{tr ? "Modeller" : "Models"}</h2>
+                <p>
+                  {item.products.length} {tr ? "model" : "models"}
+                </p>
+              </div>
+              <ul className="corp-grid">
+                {item.products.map((product) => (
+                  <li key={product.slug}>
+                    <Link href={`/is-makineleri/${item.slug}/${product.slug}`} className="corp-card">
+                      <span className="corp-card-media">
+                        <Image
+                          src={withBase(product.images[0] ?? item.image)}
+                          alt=""
+                          fill
+                          sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 300px"
+                        />
+                      </span>
+                      <span className="corp-card-body">
+                        <span className="corp-card-title">{product.name}</span>
+                        <span className="corp-card-text">{product.summary[lang]}</span>
+                        <span className="corp-card-foot">
+                          <span>New Holland</span>
+                          <span className="corp-arrow" aria-hidden="true">
+                            →
+                          </span>
+                        </span>
+                      </span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         </div>
       </section>
+
+      <CorpCta />
     </>
   );
 }

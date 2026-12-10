@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryCatalog } from "@/components/CategoryCatalog";
+import { findAgriProduct } from "@/lib/agri-products";
 import { catalog, findCategory } from "@/lib/catalog";
-import { canonicalPath } from "@/lib/paths";
+import { pageMetadata, siteKeywords } from "@/lib/seo";
 
 export function generateStaticParams() {
   return catalog.map((category) => ({ kategori: category.slug }));
@@ -19,11 +20,12 @@ export async function generateMetadata({
   const category = findCategory(kategori);
   if (!category) return {};
 
-  return {
+  return pageMetadata({
     title: category.name,
-    description: `${category.name}. Hectare AŞ tarafından tedarik edilir.`,
-    alternates: { canonical: canonicalPath(`/urunler/${category.slug}`) },
-  };
+    description: `${category.name} — Hectare AŞ tarım makineleri tedariki. LEMKEN ve FIELDKING Türkiye distribütörü olarak toptan çözümler sunuyoruz.`,
+    path: `/urunler/${category.slug}`,
+    keywords: [...siteKeywords, category.name, "tarım makineleri", "Hectare katalog"],
+  });
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ kategori: string }> }) {
@@ -33,7 +35,19 @@ export default async function CategoryPage({ params }: { params: Promise<{ kateg
 
   return (
     <main id="icerik" tabIndex={-1}>
-      <CategoryCatalog category={category} />
+      <CategoryCatalog
+        category={category}
+        items={category.products.map((item) => {
+          const data = findAgriProduct(item.code);
+          return {
+            code: item.code,
+            name: data?.name ?? { tr: item.name, en: item.name },
+            summary: data?.summary,
+            variants: data?.variants.length ?? 1,
+            hasSheet: Boolean(data),
+          };
+        })}
+      />
     </main>
   );
 }

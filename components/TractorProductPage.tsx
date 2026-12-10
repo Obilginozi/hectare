@@ -1,0 +1,260 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
+import { CorpCta } from "@/components/CorpCta";
+import { useLocale } from "@/components/Locale";
+import { company } from "@/lib/content";
+import {
+  findTractorSeries,
+  tractorFamilyGroups,
+  tractorFamilyOf,
+  type NhTractorSeries,
+} from "@/lib/newholland";
+import { withBase } from "@/lib/paths";
+
+const fallback = "/media/newholland/tractors/tractors-hero.jpg";
+
+export function TractorProductPage({ slug }: { slug: string }) {
+  const { lang, t } = useLocale();
+  const tr = lang === "tr";
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const series = findTractorSeries(slug) as NhTractorSeries | undefined;
+
+  const models = series?.models ?? [];
+  const queryModel = searchParams.get("model") ?? undefined;
+  const defaultSlug = useMemo(() => {
+    if (queryModel && models.some((m) => m.slug === queryModel)) return queryModel;
+    return models[0]?.slug ?? "";
+  }, [queryModel, models]);
+
+  const [modelSlug, setModelSlug] = useState(defaultSlug);
+
+  useEffect(() => {
+    setModelSlug(defaultSlug);
+  }, [defaultSlug]);
+
+  if (!series || models.length === 0) return null;
+
+  const product = models.find((m) => m.slug === modelSlug) ?? models[0];
+  const hero = product.images[0] ?? series.image ?? fallback;
+  const multi = models.length > 1;
+  const family = tractorFamilyOf(series);
+  const siblings = (tractorFamilyGroups().find((g) => g.family === family)?.series ?? [])
+    .filter((s) => s.slug !== series.slug)
+    .slice(0, 4);
+
+  const quoteSubject = encodeURIComponent(`Hectare: ${product.name}`);
+  const quoteBody = encodeURIComponent(
+    tr
+      ? `${series.name} / ${product.name} için teklif almak istiyorum.`
+      : `I would like a quotation for ${series.name} / ${product.name}.`,
+  );
+
+  const onSelectModel = (next: string) => {
+    setModelSlug(next);
+    const url = next === models[0].slug ? `/traktorler/${series.slug}` : `/traktorler/${series.slug}?model=${next}`;
+    router.replace(url, { scroll: false });
+  };
+
+  return (
+    <>
+      <section className="corp-product">
+        <div className="wrap">
+          <nav className="corp-crumbs" aria-label="Breadcrumb">
+            <ol>
+              <li>
+                <Link href="/">{tr ? "Ana Sayfa" : "Home"}</Link>
+              </li>
+              <li>
+                <Link href="/traktorler">{tr ? "Traktörler" : "Tractors"}</Link>
+              </li>
+              <li>
+                <span aria-current="page">{series.name}</span>
+              </li>
+            </ol>
+          </nav>
+
+          <div className="corp-product-grid">
+            <div className="corp-product-media corp-product-media--cover">
+              <Image src={withBase(hero)} alt={product.name} fill priority sizes="(max-width: 900px) 100vw, 640px" />
+            </div>
+
+            <div className="corp-product-info">
+              <p className="corp-eyebrow">New Holland · {family}</p>
+              <h1>{series.name}</h1>
+              {series.tagline ? <p className="corp-product-code">{series.tagline[lang]}</p> : null}
+
+              {multi ? (
+                <label className="corp-model-select">
+                  <span>{tr ? "Model" : "Model"}</span>
+                  <select value={product.slug} onChange={(e) => onSelectModel(e.target.value)}>
+                    {models.map((m) => (
+                      <option key={m.slug} value={m.slug}>
+                        {m.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              ) : (
+                <p className="corp-product-code">
+                  {tr ? "Model" : "Model"}: <strong>{product.name}</strong>
+                </p>
+              )}
+
+              <p className="corp-product-summary">{product.summary[lang]}</p>
+
+              {product.highlights?.length ? (
+                <>
+                  <h2 className="corp-mini-title">{tr ? "Öne çıkan özellikler" : "Key features"}</h2>
+                  <ul className="corp-list corp-list--check">
+                    {product.highlights.map((item) => (
+                      <li key={item.en}>{item[lang]}</li>
+                    ))}
+                  </ul>
+                </>
+              ) : null}
+
+              <div className="corp-product-actions">
+                <a className="btn btn-primary" href={`mailto:${company.email}?subject=${quoteSubject}&body=${quoteBody}`}>
+                  {t.quote}
+                </a>
+                <Link className="btn btn-outline" href="/iletisim">
+                  {tr ? "Satış Ekibiyle Görüşün" : "Talk To Sales"}
+                </Link>
+              </div>
+              <p className="corp-product-alt">
+                <a href={`tel:${company.phoneTel}`}>{company.phoneDisplay}</a>
+                <span aria-hidden="true">·</span>
+                <a href={`mailto:${company.email}`}>{company.email}</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <nav className="corp-tabs" aria-label={tr ? "Sayfa bölümleri" : "Page sections"}>
+        <div className="wrap">
+          <ul>
+            <li>
+              <a href="#teknik-ozellikler">{tr ? "Teknik Özellikler" : "Specifications"}</a>
+            </li>
+            <li>
+              <a href="#ozellikler">{tr ? "Özellikler" : "Features"}</a>
+            </li>
+            {siblings.length ? (
+              <li>
+                <a href="#diger-seriler">{tr ? "Diğer Seriler" : "Other Series"}</a>
+              </li>
+            ) : null}
+          </ul>
+        </div>
+      </nav>
+
+      <section className="corp-section" id="teknik-ozellikler" key={`specs-${product.slug}`}>
+        <div className="wrap">
+          <div className="corp-section-head">
+            <h2>{tr ? "Teknik Özellikler" : "Technical Specifications"}</h2>
+            <p>
+              {product.name}
+              {" · "}
+              {tr
+                ? "Nihai konfigürasyon teklif aşamasında netleştirilir."
+                : "Final configuration is confirmed at quotation."}
+            </p>
+          </div>
+          {product.specs.length ? (
+            <div className="corp-specs">
+              {product.specs.map((section) => (
+                <div key={`${product.slug}-${section.title.en}`} className="corp-panel">
+                  <h3>{section.title[lang]}</h3>
+                  <table>
+                    <tbody>
+                      {section.rows.map((row) => (
+                        <tr key={`${section.title.en}-${row.label.en}`}>
+                          <th scope="row">{row.label[lang]}</th>
+                          <td>{typeof row.value === "string" ? row.value : row.value[lang]}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="corp-prose">
+              {tr
+                ? "Bu model için ayrıntılı teknik tablo teklif sürecinde paylaşılır. İhtiyacınız olan donanımı bize iletin."
+                : "A detailed table for this model is shared during quotation. Tell us the equipment you need."}
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section className="corp-section corp-section--muted" id="ozellikler">
+        <div className="wrap">
+          <div className="corp-section-head">
+            <h2>{tr ? "Seri Özellikleri" : "Series Features"}</h2>
+            <p>{series.summary[lang]}</p>
+          </div>
+          {series.features?.length ? (
+            <ul className="corp-features">
+              {series.features.map((feature) => (
+                <li key={feature.title.en}>
+                  <h3>{feature.title[lang]}</h3>
+                  <p>{feature.body[lang]}</p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
+      </section>
+
+      {siblings.length ? (
+        <section className="corp-section" id="diger-seriler">
+          <div className="wrap">
+            <div className="corp-section-head corp-section-head--row">
+              <h2>{tr ? `Diğer ${family} serileri` : `Other ${family} series`}</h2>
+              <Link className="corp-link" href="/traktorler">
+                {tr ? "Tüm traktörler" : "All tractors"}
+              </Link>
+            </div>
+            <ul className="corp-grid corp-grid--4">
+              {siblings.map((item) => (
+                <li key={item.slug}>
+                  <Link href={`/traktorler/${item.slug}`} className="corp-card">
+                    <span className="corp-card-media">
+                      <Image src={withBase(item.image ?? fallback)} alt="" fill sizes="(max-width: 700px) 50vw, 280px" />
+                    </span>
+                    <span className="corp-card-body">
+                      <span className="corp-card-title">{item.name}</span>
+                      <span className="corp-card-foot">
+                        <span>
+                          {item.models.length} {tr ? "model" : "models"}
+                        </span>
+                        <span className="corp-arrow" aria-hidden="true">
+                          →
+                        </span>
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      <CorpCta
+        title={{ tr: "Traktörünüz için teklif alın", en: "Get a quotation for your tractor" }}
+        text={{
+          tr: "Model, donanım ve teslim süresi için satış ekibimiz size en kısa sürede dönüş yapar.",
+          en: "Our sales team will come back to you with model, specification and lead-time options.",
+        }}
+      />
+    </>
+  );
+}

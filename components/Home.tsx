@@ -4,14 +4,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { HomeCatalogRail } from "@/components/HomeCatalogRail";
 import { LaneVideo } from "@/components/LaneVideo";
-import { ScrollFilm } from "@/components/ScrollFilm";
+import { HomeHero } from "@/components/HomeHero";
 import { useLocale } from "@/components/Locale";
 import { catalogGroups, categoriesIn } from "@/lib/catalog";
-import { homeScrollFilm, trade } from "@/lib/content";
+import { trade } from "@/lib/content";
 import {
   heavyEquipmentCategories,
   heavyEquipmentExport,
 } from "@/lib/heavy-equipment";
+import { tractorModelCount, tractorSeries } from "@/lib/newholland";
+import { agriProducts } from "@/lib/agri-products";
+import { TradeWorldMap } from "@/components/TradeWorldMap";
+import { ProductionBand } from "@/components/ProductionBand";
+import { partnerOf } from "@/lib/partners";
 import { countryName, groupName, navName } from "@/lib/i18n";
 import { withBase } from "@/lib/paths";
 
@@ -27,39 +32,62 @@ const homeGroups = [...catalogGroups]
   })
   .sort((a, b) => b.productCount - a.productCount || b.categories.length - a.categories.length);
 
+const homeTractorSeries = tractorSeries.slice(0, 8);
+
 export function Home() {
   const { lang, t } = useLocale();
   const tr = lang === "tr";
+  const named = trade.filter((item) => item.works.length > 0);
+  const partnerCount = named.reduce((sum, item) => sum + item.works.length, 0);
+  const heavyModels = heavyEquipmentCategories.reduce((sum, item) => sum + item.products.length, 0);
+  const figures = [
+    { n: "30+", t: tr ? "Yıllık sektör tecrübesi" : "Years in the sector" },
+    { n: String(trade.length), t: tr ? "Ülkede ticari faaliyet" : "Countries traded with" },
+    { n: `${partnerCount}+`, t: tr ? "Kurumsal iş ortağı" : "Corporate partners" },
+    { n: String(agriProducts.length + tractorModelCount + heavyModels), t: tr ? "Ürün ve model portföyü" : "Products and models" },
+    { n: "4", t: tr ? "Kıtaya uzanan ticaret ağı" : "Continents in our network" },
+  ];
+  const strengths = tr
+    ? [
+        ["Uluslararası tedarik ağı", "Avrupa'dan Orta Asya'ya, Afrika'dan Uzak Doğu'ya üretici ve alıcıları buluşturan güçlü bir ticaret altyapısı."],
+        ["Distribütörlük gücü", "2022'den bu yana LEMKEN ve FIELDKING Türkiye distribütörlüğü; New Holland traktör, iş makinesi ve hassas tarım ürünleri."],
+        ["Proje bazlı çözümler", "Agropark kurulumundan filo yenilemeye kadar ölçeğe göre makine seçimi, finansman ve teslim planlaması."],
+        ["Lojistik ve satış sonrası", "Gümrük, sevkiyat ve belgelendirme süreçleri; yedek parça, teknik destek ve operatör eğitimi."],
+      ]
+    : [
+        ["International supply network", "A trade infrastructure connecting manufacturers and buyers from Europe to Central Asia, Africa and the Far East."],
+        ["Distribution strength", "Turkey distributor of LEMKEN and FIELDKING since 2022; New Holland tractors, construction equipment and precision technology."],
+        ["Project-based solutions", "From agropark set-up to fleet renewal: machine selection, financing and delivery planning to scale."],
+        ["Logistics and after-sales", "Customs, shipping and documentation; spare parts, technical support and operator training."],
+      ];
 
   return (
     <main>
-      <ScrollFilm
-        className="scroll-film--home"
-        frames={homeScrollFilm.frames}
-        poster={homeScrollFilm.poster}
-        label={tr ? "Tanıtım" : "Introduction"}
-        hint={tr ? "Aşağı kaydır" : "Scroll down"}
-      >
-        <h1>{tr ? "Tedarikte yönü belirliyoruz." : "We set the direction of supply."}</h1>
-        <p className="hero-lede">
-          {tr
-            ? "Tarım makineleri ve iş makinelerinde otuz yılı aşkın tedarik, uluslararası ticaret ve distribütörlük."
-            : "Agricultural and construction machinery — wholesale supply, international trade and distributorships with more than thirty years of experience."}
-        </p>
-      </ScrollFilm>
+      <HomeHero />
 
       <div id="icerik" tabIndex={-1}>
+        <section className="co-figures" aria-label={tr ? "Rakamlarla Hectare" : "Hectare in figures"}>
+          <ul className="wrap">
+            {figures.map((f) => (
+              <li key={f.t}>
+                <strong>{f.n}</strong>
+                <span>{f.t}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="section">
           <div className="wrap">
             <div className="section-head">
-              <h2>{tr ? "İki Hat, Tek Tedarik Ortağı." : "Two Lines, One Supply Partner."}</h2>
+              <h2>{tr ? "Üç Hat, Tek Tedarik Ortağı." : "Three Lines, One Supply Partner."}</h2>
               <p className="lede">
                 {tr
-                  ? "Tarım ekipmanları ve iş makinelerinde toptan tedarik ile ihracat."
-                  : "Wholesale supply and export across agricultural equipment and construction machinery."}
+                  ? "Tarım ekipmanları, New Holland traktörler ve iş makinelerinde toptan tedarik ile ihracat."
+                  : "Wholesale supply and export across agricultural equipment, New Holland tractors and construction machinery."}
               </p>
             </div>
-            <div className="lane-grid">
+            <div className="lane-grid lane-grid-3">
               <Link className="lane-panel" href="/urunler">
                 <LaneVideo src="/media/lanes/tarim.mp4" poster="/media/video4-poster.jpg" />
                 <h3>{tr ? "Tarım Ekipmanları" : "Agricultural Equipment"}</h3>
@@ -70,13 +98,26 @@ export function Home() {
                 </p>
                 <span>{tr ? "Kataloğa Git" : "Open Catalogue"}</span>
               </Link>
+              <Link className="lane-panel" href="/traktorler">
+                <LaneVideo
+                  src="/media/lanes/traktor.mp4"
+                  poster="/media/newholland/tractors/tractors-hero.jpg"
+                />
+                <h3>{tr ? "Traktörler" : "Tractors"}</h3>
+                <p>
+                  {tr
+                    ? "Kompakt bahçe traktörlerinden yüksek güçlü tarla traktörlerine New Holland serileri."
+                    : "New Holland series from compact orchard tractors to high-power field tractors."}
+                </p>
+                <span>{tr ? "Serileri Gör" : "Browse Series"}</span>
+              </Link>
               <Link className="lane-panel" href="/is-makineleri">
                 <LaneVideo src="/media/lanes/is-makineleri.mp4" poster="/media/heavy/hero-poster.jpg" />
                 <h3>{tr ? "İş Makineleri" : "Heavy Equipment"}</h3>
                 <p>
                   {tr
-                    ? "Ekskavatörden forklifte ihracat ve sevkiyat."
-                    : "From excavators to forklifts — export and shipping."}
+                    ? `New Holland ${heavyEquipmentCategories.length} ürün grubu, ${heavyModels} model.`
+                    : `New Holland: ${heavyEquipmentCategories.length} product groups, ${heavyModels} models.`}
                 </p>
                 <span>{tr ? "Makineyi Seç" : "Browse Machines"}</span>
               </Link>
@@ -84,7 +125,44 @@ export function Home() {
           </div>
         </section>
 
-        <section className="section section-muted home-catalog" aria-label={t.productsLink}>
+        <section className="section section-muted home-intro">
+          <div className="wrap co-about">
+            <div className="co-about-copy">
+              <p className="corp-eyebrow">Hectare AŞ · Hectare Foreign Trade</p>
+              <h2>
+                {tr
+                  ? "Tarım ve iş makinelerinde uluslararası ölçekte tedarik ortağınız"
+                  : "Your supply partner in agricultural and construction machinery, at international scale"}
+              </h2>
+              <p>
+                {tr
+                  ? "İstanbul merkezli Hectare; tarım holdinglerine, agroparklara, distribütörlere ve kiralama şirketlerine dört kıtada makine, traktör ve yedek parça tedarik ediyor. Otuz yılı aşkın sektör tecrübemizi, güçlü üretici ilişkilerimiz ve uluslararası lojistik altyapımızla birleştiriyoruz."
+                  : "Istanbul-based Hectare supplies machinery, tractors and spare parts to agri-food holdings, agroparks, distributors and rental companies on four continents, combining over thirty years of experience with strong manufacturer relationships and international logistics."}
+              </p>
+              <div className="hero-actions">
+                <Link className="btn btn-dark" href="/kurumsal">
+                  {tr ? "Kurumsal" : "Corporate"}
+                </Link>
+                <Link className="btn btn-primary" href="/iletisim">
+                  {tr ? "Teklif İsteyin" : "Request a Quote"}
+                </Link>
+              </div>
+            </div>
+            <ul className="home-strengths">
+              {strengths.map(([title, text], i) => (
+                <li key={title}>
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <ProductionBand />
+
+        <section className="section home-catalog" aria-label={t.productsLink}>
           <div className="wrap">
             <div className="section-head">
               <h2>{tr ? "Tarım Ekipmanları." : "Agricultural Equipment."}</h2>
@@ -105,14 +183,54 @@ export function Home() {
           </div>
         </section>
 
+        <section className="section section-muted" aria-label={navName(lang, "/traktorler", "Traktörler")}>
+          <div className="wrap">
+            <div className="section-head">
+              <h2>{tr ? "New Holland Traktörler." : "New Holland Tractors."}</h2>
+              <p className="lede">
+                {tr
+                  ? "Her ihtiyaca uygun New Holland traktör serileri; modelleri ve teknik özellikleri inceleyin."
+                  : "New Holland tractor series for every need; review models and specifications."}
+              </p>
+            </div>
+            <ul className="nh-model-grid nh-model-grid--home">
+              {homeTractorSeries.map((item) => (
+                <li key={item.slug}>
+                  <Link href={`/traktorler/${item.slug}`} className="nh-model-card">
+                    <span className="nh-model-card-media">
+                      <Image
+                        src={withBase(item.image ?? "/media/newholland/tractors/tractors-hero.jpg")}
+                        alt=""
+                        fill
+                        sizes="(max-width: 900px) 50vw, 25vw"
+                      />
+                    </span>
+                    <span className="nh-model-card-body">
+                      <span className="nh-model-brand">New Holland</span>
+                      <strong>{item.name}</strong>
+                      <span className="tile-meta">{t.productCount(item.models.length)}</span>
+                      <span className="tile-more">{t.view}</span>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="action-row">
+              <Link className="btn btn-dark" href="/traktorler">
+                {tr ? "Tüm Traktör Serileri" : "All Tractor Series"}
+              </Link>
+            </div>
+          </div>
+        </section>
+
         <section className="section" aria-label={navName(lang, "/is-makineleri", "İş Makineleri")}>
           <div className="wrap">
             <div className="section-head">
-              <h2>{tr ? "İş Makineleri." : "Heavy Equipment."}</h2>
+              <h2>{tr ? "New Holland İş Makineleri." : "New Holland Heavy Equipment."}</h2>
               <p className="lede">
                 {tr
-                  ? "Ekskavatör, beko loder, lastik yükleyici, mini ekskavatör ve forklift tedariki; Türkiye’den uluslararası sevkiyat."
-                  : "Excavators, backhoe loaders, wheel loaders, mini excavators and forklifts — sourced in Türkiye and shipped worldwide."}
+                  ? "Kompakt lastikli yükleyicilerden mini paletli ekskavatörlere, tedarik ve ihracat."
+                  : "From compact wheel loaders to mini crawler excavators, supply and export."}
               </p>
             </div>
             <ul className="he-machine-grid">
@@ -128,9 +246,11 @@ export function Home() {
                       />
                     </span>
                     <span className="he-machine-card-body">
-                      <h3>{item.title[lang]}</h3>
+                      <h3>{item.name[lang]}</h3>
                       <p>{item.card[lang]}</p>
-                      <span>{tr ? "Detayları Gör" : "View Details"}</span>
+                      <span>
+                        {item.products.length} {tr ? "model" : "models"}
+                      </span>
                     </span>
                   </Link>
                 </li>
@@ -147,7 +267,37 @@ export function Home() {
           </div>
         </section>
 
-        <section className="section section-muted">
+        <section className="section section-muted home-precision">
+          <div className="wrap co-about">
+            <div className="co-about-media">
+              <Image src={withBase("/media/precision/hero.jpg")} alt="" fill sizes="(max-width: 980px) 100vw, 50vw" />
+            </div>
+            <div className="co-about-copy">
+              <p className="corp-eyebrow">New Holland Intelligence™</p>
+              <h2>{tr ? "Akıllı tarım ve hassas tarım teknolojileri" : "Smart and precision farming technology"}</h2>
+              <p>
+                {tr
+                  ? "IntelliView™ ekranlar, IntelliSteer® otomatik dümenleme, RTK+ düzeltme sinyalleri, ISOBUS uygulamaları ve FieldOps™ bağlantılı çiftlik platformu. New Holland'ın sunduğu tüm hassas tarım çözümlerini tedarik ediyor, kurulum ve eğitimle destekliyoruz."
+                  : "IntelliView™ displays, IntelliSteer® auto-guidance, RTK+ correction, ISOBUS applications and the FieldOps™ connected-farm platform. We supply New Holland's full precision portfolio, with installation and training."}
+              </p>
+              <ul className="home-precision-list">
+                {(tr
+                  ? ["1,5 cm'ye varan tekrarlanabilir hassasiyet", "Traktör, biçerdöver, silaj ve balya makinelerinde", "Uzaktan filo ve veri yönetimi"]
+                  : ["Repeatable accuracy down to 1.5 cm", "Across tractors, combines, foragers and balers", "Remote fleet and data management"]
+                ).map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+              <div className="hero-actions">
+                <Link className="btn btn-dark" href="/urunler/akt">
+                  {tr ? "Akıllı Tarım Çözümleri" : "Smart Farming Solutions"}
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section">
           <div className="wrap">
             <div className="section-head">
               <h2>{tr ? "Türkiye Distribütörlükleri" : "Turkey Distributorships"}</h2>
@@ -204,24 +354,33 @@ export function Home() {
           </div>
         </section>
 
-        <section className="section">
+        <section className="section section-muted home-trade">
           <div className="wrap">
             <div className="section-head">
-              <h2>{tr ? "Ticaret Coğrafyası" : "Trade Geography"}</h2>
+              <h2>{tr ? "Dört Kıtada Ticaret Ağı" : "A Trade Network on Four Continents"}</h2>
               <p className="lede">
                 {tr
-                  ? "Pazarlar, üreticiler ve tedarik kanalları arasında kurduğumuz ticari ilişkiler."
-                  : "Commercial relationships across markets, manufacturers and supply channels."}
+                  ? `${trade.length} ülkede tarım holdingleri, agroparklar, distribütörler ve kiralama şirketleriyle ticaret yapıyoruz.`
+                  : `We trade with agri-food holdings, agroparks, distributors and rental companies in ${trade.length} countries.`}
               </p>
             </div>
-            <ul className="geo-list">
-              {trade.map((item) => (
-                <li key={item.country}>{countryName(lang, item.country)}</li>
-              ))}
+            <TradeWorldMap />
+            <ul className="home-partner-strip">
+              {named.flatMap((item) =>
+                item.works.map((name) => {
+                  const info = partnerOf(name);
+                  return (
+                    <li key={`${item.country}-${name}`}>
+                      <strong>{info.display ?? name}</strong>
+                      <span>{countryName(lang, item.country)}</span>
+                    </li>
+                  );
+                }),
+              )}
             </ul>
-            <div style={{ marginTop: "1.5rem" }}>
+            <div className="action-row">
               <Link className="btn btn-dark" href="/kurumsal#ticaret">
-                {tr ? "Ticaret Ağını Gör" : "See Trade Network"}
+                {tr ? "İş Ortaklarımızı Tanıyın" : "Meet Our Partners"}
               </Link>
             </div>
           </div>
@@ -229,15 +388,18 @@ export function Home() {
 
         <section className="close-band">
           <div className="wrap">
-            <h2>{tr ? "İletişime Geçin." : "Get In Touch."}</h2>
+            <h2>{tr ? "Bir Sonraki Projeniz İçin Hazırız." : "Ready for Your Next Project."}</h2>
             <p>
               {tr
-                ? "Tarım ekipmanı veya iş makineleri hakkında sorularınız için bize ulaşın."
-                : "Reach out with questions about agricultural equipment or heavy machinery."}
+                ? "Filo yenileme, agropark kurulumu, ihracat veya distribütörlük görüşmeleri için kurumsal satış ekibimize ulaşın."
+                : "Contact our corporate sales team about fleet renewal, agropark projects, export or distribution."}
             </p>
             <div className="hero-actions">
               <Link className="btn btn-primary" href="/iletisim">
-                {tr ? "İletişim" : "Contact"}
+                {tr ? "Teklif İsteyin" : "Request a Quote"}
+              </Link>
+              <Link className="btn btn-dark" href="/kurumsal">
+                {tr ? "Kurumsal" : "Corporate"}
               </Link>
             </div>
           </div>

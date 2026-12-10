@@ -38,6 +38,7 @@ export const homeScrollFilm = {
 export const navLinks = [
   { href: "/", label: "Ana Sayfa" },
   { href: "/urunler", label: "Ürünler" },
+  { href: "/traktorler", label: "Traktörler" },
   { href: "/is-makineleri", label: "İş Makineleri" },
   { href: "/kurumsal", label: "Kurumsal" },
   { href: "/iletisim", label: "İletişim" },

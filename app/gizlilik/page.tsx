@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import { LegalDoc } from "@/components/LegalDoc";
 import { getLegalPage } from "@/lib/legal/pages";
-import { canonicalPath } from "@/lib/paths";
+import { pageMetadata } from "@/lib/seo";
 
 const page = getLegalPage("gizlilik-politikasi")!;
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: page.title.tr,
   description: page.intro?.tr ?? page.title.tr,
-  alternates: { canonical: canonicalPath("/yasal/gizlilik-politikasi") },
-};
+  path: "/yasal/gizlilik-politikasi",
+  keywords: ["Hectare AŞ", "gizlilik politikası", "KVKK", "kişisel veriler"],
+});
 
 export default function GizlilikPage() {
   return (

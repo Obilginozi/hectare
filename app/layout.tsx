@@ -6,7 +6,12 @@ import { LocaleProvider, SkipLink } from "@/components/Locale";
 import { Navigation } from "@/components/Navigation";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { company, description } from "@/lib/content";
-import { withBase } from "@/lib/paths";
+import {
+  defaultTitle,
+  ogImagePath,
+  siteKeywords,
+  siteOrigin,
+} from "@/lib/seo";
 import "./globals.css";
 
 const display = Barlow_Condensed({
@@ -30,34 +35,57 @@ const body = IBM_Plex_Sans({
   variable: "--font-body-face",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(siteOrigin),
   title: {
-    default: "Hectare AŞ | Tarım Makineleri ve İş Makineleri",
+    default: defaultTitle,
     template: "%s | Hectare AŞ",
   },
   description,
   applicationName: company.name,
+  authors: [{ name: company.name, url: siteOrigin }],
+  creator: company.name,
+  publisher: company.name,
+  category: "business",
+  keywords: [...siteKeywords],
   openGraph: {
     type: "website",
     locale: "tr_TR",
     siteName: company.name,
-    ...(siteUrl
-      ? {
-          images: [
-            {
-              url: withBase("/media/unver-hero-poster.jpg"),
-              width: 1920,
-              height: 1080,
-              alt: "Hectare AŞ tarım makineleri",
-            },
-          ],
-        }
-      : {}),
+    title: defaultTitle,
+    description,
+    url: siteOrigin,
+    images: [
+      {
+        url: ogImagePath,
+        width: 1920,
+        height: 1080,
+        alt: "Hectare AŞ tarım makineleri",
+      },
+    ],
   },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description,
+    images: [ogImagePath],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
 };
 
 export const viewport: Viewport = {
@@ -68,18 +96,68 @@ export const viewport: Viewport = {
 
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  name: company.name,
-  description,
-  email: company.email,
-  telephone: company.phoneTel,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: company.street,
-    addressLocality: company.locality,
-    addressRegion: company.region,
-    addressCountry: "TR",
-  },
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteOrigin}/#organization`,
+      name: company.name,
+      legalName: "Hectare AŞ",
+      url: siteOrigin,
+      logo: `${siteOrigin}/media/hectare-logo.png`,
+      description,
+      email: company.email,
+      telephone: company.phoneTel,
+      sameAs: [company.instagram, company.facebook],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: company.street,
+        addressLocality: company.locality,
+        addressRegion: company.region,
+        addressCountry: "TR",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: company.phoneTel,
+        contactType: "sales",
+        email: company.email,
+        areaServed: "TR",
+        availableLanguage: ["Turkish", "English"],
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteOrigin}/#website`,
+      url: siteOrigin,
+      name: company.name,
+      description,
+      inLanguage: "tr-TR",
+      publisher: { "@id": `${siteOrigin}/#organization` },
+    },
+    {
+      "@type": "LocalBusiness",
+      "@id": `${siteOrigin}/#localbusiness`,
+      name: company.name,
+      image: `${siteOrigin}${ogImagePath}`,
+      url: siteOrigin,
+      telephone: company.phoneTel,
+      email: company.email,
+      description,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: company.street,
+        addressLocality: company.locality,
+        addressRegion: company.region,
+        addressCountry: "TR",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 41.0418,
+        longitude: 28.9995,
+      },
+      priceRange: "$$",
+      parentOrganization: { "@id": `${siteOrigin}/#organization` },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

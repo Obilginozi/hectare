@@ -21,7 +21,10 @@ export function BottomBar() {
   const { lang, t } = useLocale();
   const current = (href: string) => {
     const path = href.split("#")[0];
-    return pathname === path || (path !== "/" && pathname.startsWith(`${path}/`)) ? "page" : undefined;
+    return pathname === path ||
+      (path !== "/" && pathname.startsWith(`${path}/`))
+      ? "page"
+      : undefined;
   };
   const blurb =
     lang === "en"
@@ -36,55 +39,99 @@ export function BottomBar() {
       ? `${company.addressLines[0]}, ${company.addressLines[1]}, ${company.locality} / Istanbul`
       : `${company.addressLines[0]}, ${company.addressLines[1]}, ${company.addressLines[2]}`;
 
+  const year = new Date().getFullYear();
+  const tr = lang !== "en";
+
   return (
-    <footer className="footer">
-      <div className="wrap footer-grid">
-        <div className="footer-brand">
-          <Image src={withBase("/media/hectare-logo.png")} alt="" width={220} height={42} />
+    <footer className="ft">
+      <div className="wrap ft-grid">
+        <div className="ft-brand">
+          <Image
+            src={withBase("/media/hectare-logo.png")}
+            alt={company.name}
+            width={220}
+            height={42}
+          />
           <p>{blurb}</p>
-          <SocialLinks className="social-links--footer" />
+          <SocialLinks className="social-links--ft" />
         </div>
 
-        <div className="footer-col">
-          <p className="footer-label">{t.pagesLabel}</p>
-          <nav aria-label={t.footerLabel}>
+        <div className="ft-col">
+          <p className="ft-label">{t.pagesLabel}</p>
+          <nav aria-label={t.footerLabel} className="ft-pages">
             {footerLinks.map((link) => (
-              <Link key={link.href} href={link.href} aria-current={current(link.href)}>
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={current(link.href)}
+              >
                 {labelFor(link.href, link.label)}
               </Link>
             ))}
           </nav>
         </div>
 
-        <div className="footer-col">
-          <p className="footer-label">{t.contactLabel}</p>
-          <ul>
-            <li>
-              <a href={`tel:${company.phoneTel}`}>{company.phoneDisplay}</a>
-            </li>
-            <li>
-              <a href={`mailto:${company.email}`}>{company.email}</a>
-            </li>
-            <li>
-              <address className="footer-address">{address}</address>
-            </li>
-          </ul>
+        <div className="ft-col">
+          <p className="ft-label">{t.contactLabel}</p>
+          <dl className="ft-contact">
+            <div>
+              <dt>{t.phone}</dt>
+              <dd>
+                <a href={`tel:${company.phoneTel}`}>{company.phoneDisplay}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>{t.email}</dt>
+              <dd>
+                <a href={`mailto:${company.email}`}>{company.email}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>{t.address}</dt>
+              <dd>
+                <address>{address}</address>
+              </dd>
+            </div>
+          </dl>
+          <Link className="ft-cta" href="/iletisim#teklif">
+            {tr ? "Teklif İsteyin" : "Request a Quote"} →
+          </Link>
         </div>
 
-        <div className="footer-col footer-col-legal">
-          <p className="footer-label">{t.legalLabel}</p>
-          <nav aria-label={t.legalLabel}>
+        <div className="ft-col">
+          <p className="ft-label">{t.legalLabel}</p>
+          <nav aria-label={t.legalLabel} className="ft-legal">
             {legalLinks.map((link) => (
-              <Link key={link.href} href={link.href} aria-current={current(link.href)}>
+              <Link
+                key={link.href}
+                href={link.href}
+                aria-current={current(link.href)}
+              >
                 {navName(lang, link.href, link.label)}
               </Link>
             ))}
           </nav>
         </div>
+      </div>
 
-        <p className="footer-copy" lang="en">
-          © {company.name} · Hectare Foreign Trade
-        </p>
+      <div className="ft-bottom">
+        <div className="wrap ft-bottom-row">
+          <p>
+            © {year} {company.name} ·{" "}
+            <span lang="en">Hectare Foreign Trade</span>.{" "}
+            {tr ? "Tüm hakları saklıdır." : "All rights reserved."}
+          </p>
+          <a
+            href="#"
+            className="ft-top"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          >
+            {tr ? "Başa dön" : "Back to top"} ↑
+          </a>
+        </div>
       </div>
     </footer>
   );

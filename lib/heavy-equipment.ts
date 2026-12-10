@@ -1,15 +1,18 @@
-export type HeavyEquipmentSlug =
-  | "ekskavatorler"
-  | "beko-loderler"
-  | "mini-ekskavatorler"
-  | "lastik-yukleyiciler"
-  | "forkliftler"
-  | "ihracat";
+import {
+  constructionCategories,
+  constructionCategorySlugs,
+  findConstructionCategory,
+  type NhConstructionCategory,
+} from "@/lib/newholland";
+
+export type HeavyEquipmentSlug = (typeof constructionCategorySlugs)[number] | "ihracat";
 
 type Localized = { tr: string; en: string };
 
-export function heavyEquipmentImage(slug: HeavyEquipmentSlug | string) {
-  return `/media/heavy/${slug}.jpg`;
+export function heavyEquipmentImage(slug: string) {
+  if (slug === "ihracat") return "/media/heavy/ihracat.jpg";
+  const category = findConstructionCategory(slug);
+  return category?.image ?? `/media/newholland/construction/${slug}.jpg`;
 }
 
 export const heavyEquipmentHero = {
@@ -28,290 +31,8 @@ export const heavyEquipmentScrollFilm = {
   },
 } as const;
 
-export const heavyEquipmentCategories = [
-  {
-    slug: "ekskavatorler" as const,
-    image: "/media/heavy/ekskavatorler.jpg",
-    title: {
-      tr: "Ekskavatörler",
-      en: "Excavators",
-    } satisfies Localized,
-    card: {
-      tr: "Zorlu kazı, toprak işleme ve inşaat projeleri için güçlü ve çok yönlü makineler.",
-      en: "Powerful and versatile machines designed for demanding excavation, earthmoving and construction projects.",
-    } satisfies Localized,
-    saleTitle: {
-      tr: "Satılık Ekskavatörler",
-      en: "Excavators for Sale",
-    } satisfies Localized,
-    tagline: {
-      tr: "Zorlu Projeler İçin Güçlü Performans",
-      en: "Powerful Performance For Demanding Projects",
-    } satisfies Localized,
-    intro: {
-      tr: [
-        "İnşaat, altyapı, madencilik, yıkım ve toprak işleme uygulamaları için tasarlanmış ekskavatör yelpazemizi keşfedin.",
-        "Uluslararası alıcılara, proje gereksinimlerine uygun farklı çalışma ağırlıkları, konfigürasyonlar ve teknik özelliklerde güvenilir ekskavatör tedarikinde yardımcı oluyoruz.",
-        "Ağır hizmet operasyonları için paletli bir ekskavatöre veya genel inşaat için çok yönlü bir makineye ihtiyacınız olsun, ihtiyaçlarınıza göre şekillenen tedarik çözümleri sunuyoruz.",
-      ],
-      en: [
-        "Explore our range of excavators designed for construction, infrastructure, mining, demolition and earthmoving applications.",
-        "We help international buyers source reliable excavators in different operating weights, configurations and specifications to meet their project requirements.",
-        "Whether you need a crawler excavator for heavy-duty operations or a versatile machine for general construction, we offer sourcing solutions tailored to your needs.",
-      ],
-    },
-    applications: {
-      tr: [
-        "Toprak İşleme Ve Kazı",
-        "Yol Ve Altyapı İnşaatı",
-        "Taş Ocağı Ve Madencilik",
-        "Yıkım Ve Saha Hazırlığı",
-        "Altyapı Ve Drenaj Çalışmaları",
-      ],
-      en: [
-        "Earthmoving And Excavation",
-        "Road And Infrastructure Construction",
-        "Quarrying And Mining",
-        "Demolition And Site Preparation",
-        "Utility And Drainage Works",
-      ],
-    },
-    cta: {
-      tr: "Ekskavatör mü arıyorsunuz? Mevcut modeller, teknik özellikler ve ihracat fiyatlandırması için ekibimizle iletişime geçin.",
-      en: "Looking for an Excavator? Contact our team for available models, specifications and export pricing.",
-    } satisfies Localized,
-    ctaLabel: {
-      tr: "Ekskavatör Teklifi Alın",
-      en: "Request an Excavator Quote",
-    } satisfies Localized,
-  },
-  {
-    slug: "beko-loderler" as const,
-    image: "/media/heavy/beko-loderler.jpg",
-    title: {
-      tr: "Beko Loderler",
-      en: "Backhoe Loaders",
-    } satisfies Localized,
-    card: {
-      tr: "Kazı ve yükleme yeteneklerini bir araya getiren, inşaat, altyapı ve altyapı uygulamaları için çok yönlü makineler.",
-      en: "Versatile machines combining digging and loading capabilities for construction, infrastructure and utility applications.",
-    } satisfies Localized,
-    saleTitle: {
-      tr: "Satılık Beko Loderler",
-      en: "Backhoe Loaders for Sale",
-    } satisfies Localized,
-    tagline: {
-      tr: "İki Temel Fonksiyon. Tek Çok Yönlü Makine.",
-      en: "Two Essential Functions. One Versatile Machine.",
-    } satisfies Localized,
-    intro: {
-      tr: [
-        "Beko loderler, ön yükleyici ve arka ekskavatör yeteneklerini birleştirerek geniş bir inşaat ve altyapı proje yelpazesi için yüksek düzeyde çok yönlü makineler sunar.",
-        "Esneklik ve verimlilik için tasarlanan bu makineler, aynı şantiyede farklı işleri yürütebilecek çok amaçlı bir makineye ihtiyaç duyan müteahhitler için uygundur.",
-        "Müşterilerimize teknik gereksinimleri, çalışma koşulları ve bütçelerine göre beko loder tedarikinde yardımcı oluyoruz.",
-      ],
-      en: [
-        "Backhoe loaders combine the capabilities of a front-end loader and a rear excavator, making them highly versatile machines for a wide range of construction and infrastructure projects.",
-        "Designed for flexibility and productivity, they are suitable for contractors who need a multi-purpose machine capable of handling different tasks on the same job site.",
-        "We help customers source backhoe loaders according to their technical requirements, operating conditions and budget.",
-      ],
-    },
-    applications: {
-      tr: [
-        "Kazı Ve Hendek Açma",
-        "Malzeme Yükleme Ve Taşıma",
-        "Yol İnşaatı Ve Bakımı",
-        "Peyzaj Ve Altyapı Çalışmaları",
-        "Belediye Ve Altyapı Projeleri",
-      ],
-      en: [
-        "Excavation And Trenching",
-        "Material Loading And Handling",
-        "Road Construction And Maintenance",
-        "Landscaping And Utility Works",
-        "Municipal And Infrastructure Projects",
-      ],
-    },
-    cta: {
-      tr: "Teknik gereksinimlerinize uygun beko loder tedariki için bizimle iletişime geçin.",
-      en: "Contact us to source a backhoe loader that matches your technical requirements.",
-    } satisfies Localized,
-    ctaLabel: {
-      tr: "Beko Loder Teklifi İsteyin",
-      en: "Request a Backhoe Loader Quote",
-    } satisfies Localized,
-  },
-  {
-    slug: "mini-ekskavatorler" as const,
-    image: "/media/heavy/mini-ekskavatorler.jpg",
-    title: {
-      tr: "Mini Ekskavatörler",
-      en: "Mini Excavators",
-    } satisfies Localized,
-    card: {
-      tr: "Kentsel inşaat, peyzaj ve dar çalışma alanları için kompakt, verimli ve manevra kabiliyeti yüksek makineler.",
-      en: "Compact, efficient and manoeuvrable machines ideal for urban construction, landscaping and confined working spaces.",
-    } satisfies Localized,
-    saleTitle: {
-      tr: "Satılık Mini Ekskavatörler",
-      en: "Mini Excavators for Sale",
-    } satisfies Localized,
-    tagline: {
-      tr: "Kompakt Boyut. Maksimum Çok Yönlülük.",
-      en: "Compact Size. Maximum Versatility.",
-    } satisfies Localized,
-    intro: {
-      tr: [
-        "Mini ekskavatörler; alan, hassasiyet ve manevra kabiliyetinin önemli olduğu projeler için etkili bir çözüm sunar.",
-        "Kompakt boyutları ve çok yönlü ataşmanları sayesinde kentsel inşaat, peyzaj, konut projeleri ve altyapı kurulumları için uygundurlar.",
-        "Farklı çalışma ağırlığı sınıfları ve konfigürasyonlarda mini ekskavatör tedarik çözümleri sunuyoruz.",
-      ],
-      en: [
-        "Mini excavators provide an effective solution for projects where space, precision and manoeuvrability matter.",
-        "Their compact dimensions and versatile attachments make them suitable for urban construction, landscaping, residential projects and utility installations.",
-        "We offer sourcing solutions for mini excavators in different operating weight classes and configurations.",
-      ],
-    },
-    applications: {
-      tr: [
-        "Peyzaj Ve Bahçecilik",
-        "Konut İnşaatı",
-        "Hendek Açma Ve Altyapı Kurulumu",
-        "Kapalı Ve Dar Alan Çalışmaları",
-        "Küçük Ölçekli Yıkım",
-        "Tarımsal Uygulamalar",
-      ],
-      en: [
-        "Landscaping And Gardening",
-        "Residential Construction",
-        "Trenching And Utility Installation",
-        "Indoor And Confined-Space Work",
-        "Small-Scale Demolition",
-        "Agricultural Applications",
-      ],
-    },
-    cta: {
-      tr: "Uluslararası makine tedarik hizmetimizle işletmenize uygun mini ekskavatörü bulun.",
-      en: "Find the right mini excavator for your business with our international machinery sourcing service.",
-    } satisfies Localized,
-    ctaLabel: {
-      tr: "Mevcut Mini Ekskavatörleri İnceleyin",
-      en: "Explore Available Mini Excavators",
-    } satisfies Localized,
-  },
-  {
-    slug: "lastik-yukleyiciler" as const,
-    image: "/media/heavy/lastik-yukleyiciler.jpg",
-    title: {
-      tr: "Lastik Yükleyiciler",
-      en: "Wheel Loaders",
-    } satisfies Localized,
-    card: {
-      tr: "Malzeme taşıma, yükleme, stoklama ve ağır hizmet operasyonları için güvenilir makineler.",
-      en: "Reliable machines designed for material handling, loading, stockpiling and heavy-duty operations.",
-    } satisfies Localized,
-    saleTitle: {
-      tr: "Satılık Lastik Yükleyiciler",
-      en: "Wheel Loaders for Sale",
-    } satisfies Localized,
-    tagline: {
-      tr: "Verimlilik Ve Ağır Hizmet Operasyonları İçin Tasarlandı",
-      en: "Built For Productivity And Heavy-Duty Operations",
-    } satisfies Localized,
-    intro: {
-      tr: [
-        "Lastik yükleyiciler; inşaat, madencilik, taş ocağı, tarım ve endüstriyel malzeme taşımada kritik bir rol oynar.",
-        "Büyük hacimli malzemeleri verimli şekilde taşımak için tasarlanan bu makineler, zorlu çalışma ortamlarında çok yönlülük sunar.",
-        "Uluslararası müşterilere farklı çalışma kapasiteleri, kepçe konfigürasyonları ve teknik özelliklerde lastik yükleyici tedarikinde yardımcı oluyoruz.",
-      ],
-      en: [
-        "Wheel loaders play a vital role in construction, mining, quarrying, agriculture and industrial material handling.",
-        "Designed to move large volumes of material efficiently, they offer versatility across demanding working environments.",
-        "We help international customers source wheel loaders with different operating capacities, bucket configurations and technical specifications.",
-      ],
-    },
-    applications: {
-      tr: [
-        "Toplu Malzeme Yükleme Ve Taşıma",
-        "Taş Ocağı Ve Madencilik Operasyonları",
-        "Şantiye Malzeme Taşıma",
-        "Agrega Ve Stok Yönetimi",
-        "Tarımsal Ve Endüstriyel Operasyonlar",
-      ],
-      en: [
-        "Loading And Transporting Bulk Materials",
-        "Quarry And Mining Operations",
-        "Construction Site Material Handling",
-        "Aggregate And Stockpile Management",
-        "Agricultural And Industrial Operations",
-      ],
-    },
-    cta: {
-      tr: "Lastik yükleyici gereksinimlerinizi görüşmek ve size özel teklif almak için bizimle iletişime geçin.",
-      en: "Contact us to discuss your wheel loader requirements and receive a tailored quotation.",
-    } satisfies Localized,
-    ctaLabel: {
-      tr: "Lastik Yükleyici Teklifi Alın",
-      en: "Get a Wheel Loader Quote",
-    } satisfies Localized,
-  },
-  {
-    slug: "forkliftler" as const,
-    image: "/media/heavy/forkliftler.jpg",
-    title: {
-      tr: "Forkliftler",
-      en: "Forklifts",
-    } satisfies Localized,
-    card: {
-      tr: "Depolar, sanayi tesisleri, lojistik merkezleri ve şantiyeler için verimli malzeme taşıma çözümleri.",
-      en: "Efficient material handling solutions for warehouses, industrial facilities, logistics centres and construction sites.",
-    } satisfies Localized,
-    saleTitle: {
-      tr: "Satılık Forkliftler",
-      en: "Forklifts for Sale",
-    } satisfies Localized,
-    tagline: {
-      tr: "Her Sektör İçin Verimli Malzeme Taşıma",
-      en: "Efficient Material Handling For Every Industry",
-    } satisfies Localized,
-    intro: {
-      tr: [
-        "Forkliftler; güvenli, verimli ve güvenilir malzeme taşıma ihtiyacı olan işletmeler için vazgeçilmezdir.",
-        "Depolar, dağıtım merkezleri, üretim tesisleri, lojistik operasyonları ve inşaat ortamları için forklift tedarikinde şirketlere yardımcı oluyoruz.",
-        "Operasyonel ihtiyaçlara göre müşteriler farklı kaldırma kapasiteleri, mast konfigürasyonları, yakıt türleri ve ekipman özelliklerini değerlendirebilir.",
-      ],
-      en: [
-        "Forklifts are essential for businesses that require safe, efficient and reliable material handling.",
-        "We help companies source forklifts for warehouses, distribution centres, manufacturing facilities, logistics operations and construction environments.",
-        "Depending on operational needs, customers can explore different lifting capacities, mast configurations, fuel types and equipment specifications.",
-      ],
-    },
-    applications: {
-      tr: [
-        "Depolama Ve Dağıtım",
-        "Üretim Ve Endüstriyel Tesisler",
-        "Lojistik Ve Yük Operasyonları",
-        "İnşaat Ve Yapı Malzemeleri",
-        "Liman Ve Kargo Elleçleme",
-      ],
-      en: [
-        "Warehousing And Distribution",
-        "Manufacturing And Industrial Facilities",
-        "Logistics And Freight Operations",
-        "Construction And Building Materials",
-        "Port And Cargo Handling",
-      ],
-    },
-    cta: {
-      tr: "Uluslararası makine ticaret ağımız aracılığıyla işletmenize uygun forklift çözümlerini bulun.",
-      en: "Find suitable forklift solutions for your business through our international machinery trading network.",
-    } satisfies Localized,
-    ctaLabel: {
-      tr: "Forklift Teklifi İsteyin",
-      en: "Request a Forklift Quote",
-    } satisfies Localized,
-  },
-] as const;
+/** New Holland construction categories (replaces former generic machine lines). */
+export const heavyEquipmentCategories: readonly NhConstructionCategory[] = constructionCategories;
 
 export const heavyEquipmentExport = {
   slug: "ihracat" as const,
@@ -326,11 +47,11 @@ export const heavyEquipmentExport = {
   } satisfies Localized,
   intro: {
     tr: [
-      "Uluslararası müşterilerin Türkiye’den inşaat makineleri tedarik etmesine ve ihracat sürecinin hedef ülkeye kadar koordinasyonuna yardımcı oluyoruz.",
+      "New Holland iş makineleri ve tarım ekipmanlarının uluslararası tedarikinde; ihracat belgelerinden sevkiyata kadar süreci koordine ediyoruz.",
       "İhracat hizmetimiz; ilk taleplerden sevkiyat düzenlemelerine kadar uluslararası makine alımını daha anlaşılır hale getirmek için tasarlanmıştır.",
     ],
     en: [
-      "We help international customers source construction machinery from Türkiye and coordinate the export process to their destination countries.",
+      "We coordinate international supply of New Holland construction and agricultural equipment — from export documentation through to shipping.",
       "Our export service is designed to make international machinery purchasing more straightforward, from initial enquiries to shipping arrangements.",
     ],
   },
@@ -343,8 +64,8 @@ export const heavyEquipmentExport = {
       n: "01",
       title: { tr: "Gereksinimlerinizi Paylaşın", en: "Share Your Requirements" },
       text: {
-        tr: "İhtiyacınız olan makineyi; tercih ettiğiniz marka, model, teknik özellikler ve hedef ülke ile birlikte bize bildirin.",
-        en: "Tell us which machine you need, including your preferred brand, model, specifications and destination country.",
+        tr: "İhtiyacınız olan New Holland modelini; teknik özellikler ve hedef ülke ile birlikte bize bildirin.",
+        en: "Tell us which New Holland model you need, including specifications and destination country.",
       },
     },
     {
@@ -387,11 +108,11 @@ export const heavyEquipmentExport = {
   markets: {
     tr: [
       "Avrupa, Afrika, Orta Doğu, Orta Asya ve diğer uluslararası pazarlardaki müşterilere hizmet etmeyi hedefliyoruz.",
-      "Tek bir makine satın alıyor olun veya daha büyük bir filo için ekipman tedarik ediyor olun, ekibimiz gereksinimlerinizi görüşmeye hazırdır.",
+      "Tek bir New Holland makinesi veya daha büyük bir filo için ekibimiz gereksinimlerinizi görüşmeye hazırdır.",
     ],
     en: [
       "We aim to serve customers across Europe, Africa, the Middle East, Central Asia and other international markets.",
-      "Whether you are purchasing a single machine or sourcing equipment for a larger fleet, our team is ready to discuss your requirements.",
+      "Whether you are purchasing a single New Holland machine or sourcing a larger fleet, our team is ready to discuss your requirements.",
     ],
   },
   ctaTitle: {
@@ -409,71 +130,74 @@ export const heavyEquipmentExport = {
 } as const;
 
 export const heavyEquipmentPage = {
-  eyebrow: { tr: "İş Makineleri · Küresel Çözümler", en: "Heavy Equipment. Global Solutions." },
+  eyebrow: {
+    tr: "New Holland · Resmi Satıcı",
+    en: "New Holland · Authorised Dealer",
+  },
   hero: {
-    tr: "Güvenilir İnşaat Makineleri, Dünya Çapında Teslimat.",
-    en: "Reliable Construction Machinery, Delivered Worldwide.",
+    tr: "New Holland İş Makineleri. Güvenilir Tedarik.",
+    en: "New Holland Construction Equipment. Reliable Supply.",
   },
   intro: {
     tr: [
-      "Türkiye’den dünyanın dört bir yanındaki pazarlara yüksek kaliteli inşaat makineleri tedarik ediyor ve ihraç ediyoruz. Ekskavatörler ve beko loderlerden lastik yükleyicilere, mini ekskavatörlere ve forkliftlere kadar işletmeleri projelerine uygun ekipmanla buluşturuyoruz.",
-      "Kalite, rekabetçi fiyatlandırma ve güvenilir uluslararası ticarete odaklanarak ağır iş makineleri tedarikini basit ve verimli hale getiriyoruz.",
+      "Hectare olarak New Holland resmi satıcısıyız. Kompakt lastik yükleyicilerden mini ve midi ekskavatörlere, skid steer ve paletli yükleyicilere kadar orijinal New Holland modellerini sunuyoruz.",
+      "Teknik özellikler, görseller ve ihracat desteğiyle işletmenize uygun makineyi bulmanıza yardımcı oluyoruz.",
     ],
     en: [
-      "We supply and export high-quality construction machinery from Türkiye to markets around the world. From excavators and backhoe loaders to wheel loaders, mini excavators and forklifts, we connect businesses with the right equipment for their projects.",
-      "With a focus on quality, competitive pricing and reliable international trade, we make sourcing heavy equipment straightforward and efficient.",
+      "Hectare is an authorised New Holland dealer. We offer original New Holland models from compact wheel loaders to mini and midi excavators, skid steers and track loaders.",
+      "With specifications, imagery and export support, we help you find the right machine for your business.",
     ],
   },
-  primaryCta: { tr: "Makinelerimizi Keşfedin", en: "Explore Our Machinery" },
+  primaryCta: { tr: "Ürün Gruplarını Keşfedin", en: "Explore Product Groups" },
   secondaryCta: { tr: "Teklif İsteyin", en: "Request a Quote" },
   partnerTitle: {
-    tr: "Ağır İş Makineleri Ticaretinde Güvenilir Ortağınız",
-    en: "Your Trusted Partner In Heavy Equipment Trading",
+    tr: "New Holland İş Makinelerinde Güvenilir Ortağınız",
+    en: "Your Trusted Partner For New Holland Construction Equipment",
   },
   partnerText: {
-    tr: "Doğru makineyi bulmak basit olmalıdır. İnşaat şirketleri, müteahhitler, bayiler ve ekipman alıcılarına; operasyonel gereksinimlerine ve bütçelerine uygun güvenilir makineler tedarik etmelerinde yardımcı oluyoruz.",
-    en: "Finding the right machinery should be simple. We help construction companies, contractors, dealers and equipment buyers source reliable machinery that meets their operational requirements and budget.",
+    tr: "Üreticinin orijinal model isimleri ve teknik verileriyle; Compact Wheel Loaders’dan Mini Crawler Excavators’a kadar 8 ürün grubu ve 39 model sunuyoruz.",
+    en: "Using the manufacturer’s original model names and technical data, we offer 8 product groups and 39 models — from Compact Wheel Loaders to Mini Crawler Excavators.",
   },
   partnerPoints: {
     tr: [
-      "Geniş İnşaat Makinesi Yelpazesi",
-      "Rekabetçi Uluslararası Fiyatlandırma",
-      "Dünya Çapında İhracat Ve Lojistik Koordinasyonu",
-      "Profesyonel Satış Desteği",
-      "Esnek Tedarik Çözümleri",
+      "New Holland resmi satıcılık",
+      "8 ürün grubu · 39 model",
+      "İki dilli teknik özellikler",
+      "Dünya çapında ihracat ve lojistik",
+      "Profesyonel satış desteği",
     ],
     en: [
-      "Wide Range Of Construction Machinery",
-      "Competitive International Pricing",
-      "Worldwide Export And Logistics Coordination",
-      "Professional Sales Support",
-      "Flexible Sourcing Solutions",
+      "Authorised New Holland dealership",
+      "8 product groups · 39 models",
+      "Bilingual technical specifications",
+      "Worldwide export and logistics",
+      "Professional sales support",
     ],
   },
-  machineryTitle: { tr: "Makinelerimiz", en: "Our Machinery" },
+  machineryTitle: { tr: "Ürün Gruplarımız", en: "Our Product Groups" },
   machineryLede: {
-    tr: "İnşaat ve malzeme taşıma ekipmanı yelpazemizi keşfedin.",
-    en: "Discover our range of construction and material handling equipment.",
+    tr: "New Holland iş makineleri yelpazesini keşfedin.",
+    en: "Explore the New Holland construction equipment range.",
   },
   bridgeTitle: {
     tr: "Türkiye’yi Küresel Pazarlara Bağlıyoruz",
     en: "Connecting Türkiye to Global Markets",
   },
   bridgeText: {
-    tr: "Türkiye merkezli olarak, uluslararası alıcılara geniş bir inşaat makinesi yelpazesine erişim sağlıyoruz. Müşterilerimizin ekipmanı güvenle satın almasına yardımcı olmak için tedarik, satış ve ihracat sürecini koordine ediyoruz.",
-    en: "Based in Türkiye, we provide international buyers with access to a diverse range of construction machinery. We coordinate the sourcing, sales and export process to help our customers purchase equipment with confidence.",
+    tr: "Türkiye merkezli olarak New Holland iş makinelerinin tedarik, satış ve ihracat sürecini koordine ediyoruz.",
+    en: "Based in Türkiye, we coordinate sourcing, sales and export of New Holland construction equipment.",
   },
   bridgeCta: {
     tr: "İhracat Ve Sevkiyat",
     en: "Export & Shipping",
   },
   closeTitle: {
-    tr: "Doğru Makineyi mi Arıyorsunuz?",
-    en: "Looking for the Right Machine?",
+    tr: "Doğru New Holland Modelini mi Arıyorsunuz?",
+    en: "Looking for the Right New Holland Model?",
   },
   closeText: {
-    tr: "Hangi ekipmana ihtiyacınız olduğunu bize söyleyin; ekibimiz uygun çözümü bulmanıza yardımcı olsun.",
-    en: "Tell us what equipment you need, and our team will help you find a suitable solution.",
+    tr: "İhtiyacınız olan modeli bize söyleyin; ekibimiz uygun çözümü bulmanıza yardımcı olsun.",
+    en: "Tell us which model you need, and our team will help you find a suitable solution.",
   },
   contactCta: {
     tr: "Satış Ekibimizle İletişime Geçin",
@@ -485,18 +209,13 @@ export const heavyEquipmentPage = {
   },
 } as const;
 
-export function findHeavyEquipmentCategory(slug: string) {
-  return heavyEquipmentCategories.find((item) => item.slug === slug);
-}
+export { findConstructionCategory as findHeavyEquipmentCategory };
 
 export function isHeavyEquipmentSlug(slug: string): slug is HeavyEquipmentSlug {
-  return (
-    slug === heavyEquipmentExport.slug ||
-    heavyEquipmentCategories.some((item) => item.slug === slug)
-  );
+  return slug === heavyEquipmentExport.slug || constructionCategorySlugs.includes(slug as never);
 }
 
 export const heavyEquipmentSlugs: HeavyEquipmentSlug[] = [
-  ...heavyEquipmentCategories.map((item) => item.slug),
+  ...constructionCategorySlugs,
   heavyEquipmentExport.slug,
 ];

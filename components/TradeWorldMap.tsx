@@ -1,10 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "@/components/Locale";
 import { trade } from "@/lib/content";
 import { countryName } from "@/lib/i18n";
-import { withBase } from "@/lib/paths";
+import { partnerOf } from "@/lib/partners";
+import { worldLandPath } from "@/lib/world-map-path";
 
 /** Approximate capital/center coordinates for trade countries. */
 const coords: Record<string, { lng: number; lat: number }> = {
@@ -61,14 +62,6 @@ function toPercent(point: { x: number; y: number }) {
   };
 }
 
-function tipClass(left: string, top: string) {
-  const x = Number.parseFloat(left);
-  const y = Number.parseFloat(top);
-  const xAlign = x < 16 ? "is-start" : x > 84 ? "is-end" : "is-mid";
-  const yAlign = y < 28 ? "is-below" : "is-above";
-  return `trade-map-tip ${xAlign} ${yAlign}`;
-}
-
 function arcPath(from: { x: number; y: number }, to: { x: number; y: number }) {
   const dist = Math.hypot(to.x - from.x, to.y - from.y);
   const mx = (from.x + to.x) / 2;
@@ -79,7 +72,7 @@ function arcPath(from: { x: number; y: number }, to: { x: number; y: number }) {
 type MapPoint = {
   key: string;
   name: string;
-  active: boolean;
+  partners: string[];
   index: number;
   x: number;
   y: number;
@@ -88,9 +81,21 @@ type MapPoint = {
   path: string;
 };
 
+function cardPlacement(point: MapPoint) {
+  const x = Number.parseFloat(point.left);
+  const y = Number.parseFloat(point.top);
+  const side = x > 58 ? "is-left" : "is-right";
+  const v = y < 30 ? "is-top" : y > 70 ? "is-bottom" : "is-middle";
+  return `${side} ${v}`;
+}
+
 export function TradeWorldMap() {
   const { lang } = useLocale();
-  const [hovered, setHovered] = useState<string | null>(null);
+  const tr = lang === "tr";
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const [pinned, setPinned] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const rootRef = useRef<HTMLElement | null>(null);
   const hubPoint = useMemo(() => project(hub.lng, hub.lat), []);
 
   const points = useMemo(() => {
@@ -102,7 +107,7 @@ export function TradeWorldMap() {
         return {
           key: item.country,
           name: countryName(lang, item.country),
-          active: item.works.length > 0,
+          partners: item.works.map((w) => partnerOf(w).display ?? w),
           index,
           ...point,
           ...toPercent(point),
@@ -112,96 +117,263 @@ export function TradeWorldMap() {
       .filter(Boolean) as MapPoint[];
   }, [lang, hubPoint]);
 
-  const active = hovered ? points.find((p) => p.key === hovered) : null;
-  const title = lang === "en" ? "Trade Geography" : "Ticaret Coğrafyası";
-  const hubLabel = lang === "en" ? "Istanbul · Hectare" : "İstanbul · Hectare";
+  const partnerCountries = points.filter((p) => p.partners.length > 0).length;
+
+  const cancelClose = useCallback(() => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  }, []);
+
+  const open = useCallback(
+    (key: string) => {
+      cancelClose();
+      setOpenKey(key);
+    },
+    [cancelClose],
+  );
+
+  const scheduleClose = useCallback(() => {
+    if (pinned) return;
+    cancelClose();
+    closeTimer.current = setTimeout(() => setOpenKey(null), 180);
+  }, [pinned, cancelClose]);
+
+  useEffect(() => {
+    if (!openKey) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpenKey(null);
+        setPinned(false);
+      }
+    };
+    const onDown = (e: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) {
+        setOpenKey(null);
+        setPinned(false);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
+  }, [openKey]);
+
+  useEffect(() => cancelClose, [cancelClose]);
+
+  const active = openKey
+    ? (points.find((p) => p.key === openKey) ?? null)
+    : null;
+  const title = tr ? "Ticaret Coğrafyası" : "Trade Geography";
 
   return (
-    <figure className="trade-map" aria-labelledby="trade-map-title">
+    <figure
+      className="trade-map"
+      aria-labelledby="trade-map-title"
+      ref={rootRef}
+    >
       <figcaption id="trade-map-title" className="sr-only">
         {title}
       </figcaption>
 
       <div className="trade-map-stage">
-        <svg className="trade-map-svg" viewBox={`0 ${CROP_TOP} ${W} ${VIEW_H}`} aria-hidden="true">
-          <image
-            href={withBase("/media/world-map.svg")}
-            width={W}
-            height={H}
-            preserveAspectRatio="none"
-          />
-          <g className="trade-map-arcs">
-            {points.map((point) => (
-              <path
-                key={`arc-${point.key}`}
-                d={point.path}
-                className={[
-                  "trade-map-arc",
-                  point.active ? "is-active" : "",
-                  hovered && hovered !== point.key ? "is-dim" : "",
-                  hovered === point.key ? "is-hot" : "",
-                ]
-                  .filter(Boolean)
-                  .join(" ")}
-                style={{ animationDelay: `${0.08 + point.index * 0.05}s` }}
-              />
-            ))}
-          </g>
-          <g className="trade-map-hub">
-            <circle cx={hubPoint.x} cy={hubPoint.y} r="14" className="trade-map-hub-ring" />
-            <circle cx={hubPoint.x} cy={hubPoint.y} r="5" className="trade-map-hub-dot" />
-          </g>
-        </svg>
-
-        <div
-          className="trade-map-hub-badge"
-          style={toPercent(hubPoint)}
-        >
-          {hubLabel}
-        </div>
-
-        <ul className="trade-map-pin-list">
-          {points.map((point) => {
-            const isHot = hovered === point.key;
-            return (
-              <li key={point.key} style={{ left: point.left, top: point.top }}>
-                <button
-                  type="button"
+        <div className="trade-map-canvas">
+          <svg
+            className="trade-map-svg"
+            viewBox={`0 ${CROP_TOP} ${W} ${VIEW_H}`}
+            aria-hidden="true"
+          >
+            <defs>
+              <pattern
+                id="trade-map-grid"
+                width="25"
+                height="25"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M 25 0 L 0 0 0 25"
+                  fill="none"
+                  className="trade-map-grid-line"
+                />
+              </pattern>
+            </defs>
+            <rect
+              x="0"
+              y={CROP_TOP}
+              width={W}
+              height={VIEW_H}
+              fill="url(#trade-map-grid)"
+            />
+            <path d={worldLandPath} className="trade-map-land" />
+            <g className="trade-map-arcs">
+              {points.map((point) => (
+                <path
+                  key={`arc-${point.key}`}
+                  d={point.path}
                   className={[
-                    "trade-map-pin",
-                    point.active ? "is-active" : "",
-                    isHot ? "is-hover" : "",
-                    hovered && !isHot ? "is-dim" : "",
+                    "trade-map-arc",
+                    point.partners.length ? "is-active" : "",
+                    openKey && openKey !== point.key ? "is-dim" : "",
+                    openKey === point.key ? "is-hot" : "",
                   ]
                     .filter(Boolean)
                     .join(" ")}
-                  style={{ animationDelay: `${0.2 + point.index * 0.05}s` }}
-                  aria-label={point.name}
-                  aria-expanded={isHot}
-                  onPointerEnter={() => setHovered(point.key)}
-                  onPointerLeave={() => setHovered(null)}
-                  onFocus={() => setHovered(point.key)}
-                  onBlur={() => setHovered(null)}
+                />
+              ))}
+            </g>
+            <g className="trade-map-hub">
+              <circle
+                cx={hubPoint.x}
+                cy={hubPoint.y}
+                r="13"
+                className="trade-map-hub-pulse"
+              />
+              <circle
+                cx={hubPoint.x}
+                cy={hubPoint.y}
+                r="7"
+                className="trade-map-hub-ring"
+              />
+              <circle
+                cx={hubPoint.x}
+                cy={hubPoint.y}
+                r="3.5"
+                className="trade-map-hub-dot"
+              />
+            </g>
+          </svg>
+
+          <ul className="trade-map-pin-list">
+            {points.map((point) => {
+              const isOpen = openKey === point.key;
+              return (
+                <li
+                  key={point.key}
+                  style={{
+                    left: point.left,
+                    top: point.top,
+                    zIndex: isOpen ? 3 : 1,
+                  }}
                 >
-                  <svg className="trade-map-pin-shape" viewBox="0 0 24 34" aria-hidden="true">
-                    <path d="M12 0C6.5 0 2 4.5 2 10.1C2 17.2 12 34 12 34S22 17.2 22 10.1C22 4.5 17.5 0 12 0Z" />
-                    <circle cx="12" cy="10" r="4" />
-                  </svg>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+                  <button
+                    type="button"
+                    className={[
+                      "trade-map-dot",
+                      point.partners.length ? "is-partner" : "",
+                      isOpen ? "is-open" : "",
+                      openKey && !isOpen ? "is-dim" : "",
+                    ]
+                      .filter(Boolean)
+                      .join(" ")}
+                    aria-label={point.name}
+                    aria-expanded={isOpen}
+                    aria-controls={isOpen ? "trade-map-card" : undefined}
+                    onPointerEnter={(e) => {
+                      if (e.pointerType === "mouse") open(point.key);
+                    }}
+                    onPointerLeave={(e) => {
+                      if (e.pointerType === "mouse") scheduleClose();
+                    }}
+                    onFocus={() => open(point.key)}
+                    onClick={() => {
+                      if (isOpen && pinned) {
+                        setPinned(false);
+                        setOpenKey(null);
+                      } else {
+                        setPinned(true);
+                        open(point.key);
+                      }
+                    }}
+                  >
+                    <span aria-hidden="true" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div
+            className="trade-map-hub-badge"
+            style={toPercent(hubPoint)}
+            aria-hidden="true"
+          >
+            {tr ? "İstanbul" : "Istanbul"}
+          </div>
+        </div>
 
         {active ? (
           <div
-            className={tipClass(active.left, active.top)}
+            id="trade-map-card"
+            className={`trade-map-card ${cardPlacement(active)}`}
             style={{ left: active.left, top: active.top }}
-            role="tooltip"
+            role="dialog"
+            aria-label={active.name}
+            onPointerEnter={cancelClose}
+            onPointerLeave={(e) => {
+              if (e.pointerType === "mouse") scheduleClose();
+            }}
           >
-            <strong>{active.name}</strong>
+            <button
+              type="button"
+              className="trade-map-card-close"
+              aria-label={tr ? "Kapat" : "Close"}
+              onClick={() => {
+                setPinned(false);
+                setOpenKey(null);
+              }}
+            >
+              ×
+            </button>
+            <p className="trade-map-card-kicker">
+              {active.partners.length
+                ? tr
+                  ? `${active.partners.length} iş ortağı`
+                  : `${active.partners.length} partner${active.partners.length > 1 ? "s" : ""}`
+                : tr
+                  ? "Ticaret bağlantısı"
+                  : "Trade link"}
+            </p>
+            <h3>{active.name}</h3>
+            {active.partners.length ? (
+              <ul>
+                {active.partners.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="trade-map-card-text">
+                {tr
+                  ? "Hectare Foreign Trade ihracat ve tedarik ağında yer alan pazar."
+                  : "A market within Hectare Foreign Trade's export and supply network."}
+              </p>
+            )}
           </div>
         ) : null}
+      </div>
+
+      <div className="trade-map-legend">
+        <span className="trade-map-legend-item">
+          <i className="is-hub" aria-hidden="true" />
+          {tr ? "İstanbul merkez" : "Istanbul head office"}
+        </span>
+        <span className="trade-map-legend-item">
+          <i className="is-partner" aria-hidden="true" />
+          {tr
+            ? `İş ortağı bulunan ülke (${partnerCountries})`
+            : `Country with partners (${partnerCountries})`}
+        </span>
+        <span className="trade-map-legend-item">
+          <i aria-hidden="true" />
+          {tr
+            ? `Ticaret bağlantısı (${points.length - partnerCountries})`
+            : `Trade link (${points.length - partnerCountries})`}
+        </span>
+        <span className="trade-map-legend-hint">
+          {tr
+            ? "Ayrıntı için ülkelerin üzerine gelin veya dokunun."
+            : "Hover or tap a country for details."}
+        </span>
       </div>
     </figure>
   );

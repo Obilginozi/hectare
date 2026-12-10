@@ -1,13 +1,18 @@
-import type { Metadata } from "next";
 import { Corporate } from "@/components/Corporate";
-import { canonicalPath } from "@/lib/paths";
+import { pageMetadata, siteKeywords } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Kurumsal",
   description:
     "Hectare AŞ, otuz yılı aşkın tecrübesiyle tarım makineleri ve iş makinelerinde toptan tedarik çözümleri sunar. 2022’den bu yana LEMKEN ve FIELDKING Türkiye distribütörüdür.",
-  alternates: { canonical: canonicalPath("/kurumsal") },
-};
+  path: "/kurumsal",
+  keywords: [
+    ...siteKeywords,
+    "Hectare kurumsal",
+    "LEMKEN distribütör",
+    "FIELDKING distribütör",
+  ],
+});
 
 export default function KurumsalPage() {
   return (

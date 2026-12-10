@@ -1,13 +1,22 @@
-import type { Metadata } from "next";
 import { HeavyEquipment } from "@/components/HeavyEquipment";
-import { canonicalPath } from "@/lib/paths";
+import { constructionProductCount } from "@/lib/newholland";
+import { pageMetadata, siteKeywords } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "İş Makineleri",
+export const metadata = pageMetadata({
+  title: "New Holland İş Makineleri",
   description:
-    "Türkiye’den dünyaya inşaat makineleri: ekskavatör, beko loder, mini ekskavatör, lastik yükleyici ve forklift tedariki ile ihracat.",
-  alternates: { canonical: canonicalPath("/is-makineleri") },
-};
+    "New Holland resmi satıcısı Hectare: Compact Wheel Loaders, Wheel Loaders, Backhoe Loaders, Skid Steer, Track Loaders ve ekskavatörler — 8 ürün grubu, 39 model.",
+  path: "/is-makineleri",
+  keywords: [
+    ...siteKeywords,
+    "New Holland",
+    "iş makineleri",
+    "compact wheel loaders",
+    "backhoe loaders",
+    "mini excavators",
+    `${constructionProductCount} model`,
+  ],
+});
 
 export default function IsMakineleriPage() {
   return (

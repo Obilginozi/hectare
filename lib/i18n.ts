@@ -15,7 +15,7 @@ export const messages = {
     scroll: "Kaydır",
     contactLabel: "İletişim",
     pagesLabel: "Sayfalar",
-    legalLabel: "Gizlilik Sözleşmeleri",
+    legalLabel: "Yasal Bilgiler",
     socialLabel: "Sosyal Medya",
     phone: "Telefon",
     email: "E-posta",
@@ -39,7 +39,7 @@ export const messages = {
     scroll: "Scroll",
     contactLabel: "Contact",
     pagesLabel: "Pages",
-    legalLabel: "Privacy & Policies",
+    legalLabel: "Legal",
     socialLabel: "Social Media",
     phone: "Phone",
     email: "Email",
@@ -55,10 +55,11 @@ const nav: Record<string, Record<Lang, string>> = {
   "/": { tr: "Ana Sayfa", en: "Home" },
   "/kurumsal": { tr: "Kurumsal", en: "Corporate" },
   "/urunler": { tr: "Ürünler", en: "Products" },
+  "/traktorler": { tr: "Traktörler", en: "Tractors" },
   "/is-makineleri": { tr: "İş Makineleri", en: "Heavy Equipment" },
   "/iletisim": { tr: "İletişim", en: "Contact" },
   "/yasal/iptal-ve-iade": {
-    tr: "İptal Ve İade Koşulları",
+    tr: "İptal ve İade Koşulları",
     en: "Cancellation and Returns",
   },
   "/yasal/mesafeli-satis": {
@@ -74,7 +75,7 @@ const nav: Record<string, Record<Lang, string>> = {
     en: "Personal Data Protection",
   },
   "/yasal/uyelik-ve-kullanim": {
-    tr: "Üyelik Ve Kullanım Sözleşmesi",
+    tr: "Üyelik ve Kullanım Sözleşmesi",
     en: "Membership and Terms of Use",
   },
   "/yasal/cerez-politikasi": {
@@ -143,29 +144,13 @@ const titles: Record<string, Record<Lang, string>> = {
   },
   "/kurumsal": { tr: "Kurumsal | Hectare AŞ", en: "Corporate | Hectare AŞ" },
   "/urunler": { tr: "Ürünler | Hectare AŞ", en: "Products | Hectare AŞ" },
+  "/traktorler": {
+    tr: "New Holland Traktörler | Hectare AŞ",
+    en: "New Holland Tractors | Hectare AŞ",
+  },
   "/is-makineleri": {
-    tr: "İş Makineleri | Hectare AŞ",
-    en: "Heavy Equipment | Hectare AŞ",
-  },
-  "/is-makineleri/ekskavatorler": {
-    tr: "Satılık Ekskavatörler | Hectare AŞ",
-    en: "Excavators for Sale | Hectare AŞ",
-  },
-  "/is-makineleri/beko-loderler": {
-    tr: "Satılık Beko Loderler | Hectare AŞ",
-    en: "Backhoe Loaders for Sale | Hectare AŞ",
-  },
-  "/is-makineleri/mini-ekskavatorler": {
-    tr: "Satılık Mini Ekskavatörler | Hectare AŞ",
-    en: "Mini Excavators for Sale | Hectare AŞ",
-  },
-  "/is-makineleri/lastik-yukleyiciler": {
-    tr: "Satılık Lastik Yükleyiciler | Hectare AŞ",
-    en: "Wheel Loaders for Sale | Hectare AŞ",
-  },
-  "/is-makineleri/forkliftler": {
-    tr: "Satılık Forkliftler | Hectare AŞ",
-    en: "Forklifts for Sale | Hectare AŞ",
+    tr: "New Holland İş Makineleri | Hectare AŞ",
+    en: "New Holland Heavy Equipment | Hectare AŞ",
   },
   "/is-makineleri/ihracat": {
     tr: "Makine İhracatı ve Sevkiyat | Hectare AŞ",
@@ -173,7 +158,7 @@ const titles: Record<string, Record<Lang, string>> = {
   },
   "/iletisim": { tr: "İletişim | Hectare AŞ", en: "Contact | Hectare AŞ" },
   "/yasal/iptal-ve-iade": {
-    tr: "İptal Ve İade Koşulları | Hectare AŞ",
+    tr: "İptal ve İade Koşulları | Hectare AŞ",
     en: "Cancellation and Returns | Hectare AŞ",
   },
   "/yasal/mesafeli-satis": {
@@ -189,7 +174,7 @@ const titles: Record<string, Record<Lang, string>> = {
     en: "Personal Data Protection | Hectare AŞ",
   },
   "/yasal/uyelik-ve-kullanim": {
-    tr: "Üyelik Ve Kullanım Sözleşmesi | Hectare AŞ",
+    tr: "Üyelik ve Kullanım Sözleşmesi | Hectare AŞ",
     en: "Membership and Terms of Use | Hectare AŞ",
   },
   "/yasal/cerez-politikasi": {
@@ -202,12 +187,17 @@ export function navName(lang: Lang, href: string, fallback: string) {
   return nav[href]?.[lang] ?? fallback;
 }
 
+/** Turkish title case keeps conjunctions lower-case ("Ekim ve Bakım"). */
+function trTitle(name: string) {
+  return name.replace(/ (Ve|İle) /g, (m) => m.toLocaleLowerCase("tr"));
+}
+
 export function groupName(lang: Lang, name: string) {
-  return lang === "en" ? (groups[name] ?? name) : name;
+  return lang === "en" ? (groups[name] ?? name) : trTitle(name);
 }
 
 export function categoryName(lang: Lang, slug: string, name: string) {
-  return lang === "en" ? (categories[slug] ?? name) : name;
+  return lang === "en" ? (categories[slug] ?? name) : trTitle(name);
 }
 
 export function countryName(lang: Lang, name: string) {
@@ -221,6 +211,16 @@ export function pageTitle(lang: Lang, pathname: string) {
   if (category) {
     const name = categories[category[1]];
     if (name) return lang === "en" ? `${name} | Hectare AŞ` : undefined;
+  }
+  if (path.startsWith("/traktorler")) {
+    return lang === "en"
+      ? "New Holland Tractors | Hectare AŞ"
+      : "New Holland Traktörler | Hectare AŞ";
+  }
+  if (path.startsWith("/is-makineleri/") && path !== "/is-makineleri/ihracat") {
+    return lang === "en"
+      ? "New Holland Heavy Equipment | Hectare AŞ"
+      : "New Holland İş Makineleri | Hectare AŞ";
   }
   return undefined;
 }

@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { Contact } from "@/components/Contact";
-import { canonicalPath } from "@/lib/paths";
+import { pageMetadata, siteKeywords } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "İletişim",
   description:
     "Hectare iletişim: Beşiktaş, 0 533 381 42 18, team@hectare.com.tr.",
-  alternates: { canonical: canonicalPath("/iletisim") },
-};
+  path: "/iletisim",
+  keywords: [...siteKeywords, "Hectare iletişim", "Hectare Beşiktaş", "tarım makineleri iletişim"],
+});
 
 export default function IletisimPage() {
   return (
