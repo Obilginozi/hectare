@@ -30,6 +30,7 @@ export function Navigation() {
   const machineModelCount = heavyEquipmentCategories.reduce((n, c) => n + c.products.length, 0);
   const [mobileCatalog, setMobileCatalog] = useState(false);
   const [mobileTractors, setMobileTractors] = useState(false);
+  const [mobileMachines, setMobileMachines] = useState(false);
   const productsMegaId = useId();
   const tractorsMegaId = useId();
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -58,6 +59,7 @@ export function Navigation() {
     setOpen(false);
     setMobileCatalog(false);
     setMobileTractors(false);
+    setMobileMachines(false);
   }, [pathname]);
 
   useEffect(() => {
@@ -438,6 +440,56 @@ export function Navigation() {
                           ))}
                         </section>
                       ))}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            }
+
+            if (link.href === "/is-makineleri") {
+              return (
+                <div key={link.href} className={`mobile-catalog${mobileMachines ? " is-open" : ""}`}>
+                  <div className="mobile-catalog-head">
+                    <Link href={link.href} aria-current={current(link.href)} onClick={() => setOpen(false)}>
+                      {navName(lang, link.href, link.label)}
+                    </Link>
+                    <button
+                      type="button"
+                      className="mobile-catalog-toggle"
+                      aria-expanded={mobileMachines}
+                      aria-label={lang === "en" ? "Construction equipment groups" : "İş makinesi grupları"}
+                      onClick={() => setMobileMachines((value) => !value)}
+                    >
+                      <span>{mobileMachines ? "−" : "+"}</span>
+                    </button>
+                  </div>
+                  {mobileMachines ? (
+                    <div className="mobile-catalog-body">
+                      <section>
+                        <h3>{lang === "en" ? "Product groups" : "Ürün grupları"}</h3>
+                        {heavyEquipmentCategories.map((category) => (
+                          <div key={category.slug} className="mobile-series">
+                            <Link href={`/is-makineleri/${category.slug}`} onClick={() => setOpen(false)}>
+                              <span>{category.name[lang]}</span>
+                              <em>{category.products.length}</em>
+                            </Link>
+                            {category.products.length > 0 ? (
+                              <ul className="mobile-codes">
+                                {category.products.map((model) => (
+                                  <li key={model.slug}>
+                                    <Link
+                                      href={`/is-makineleri/${category.slug}/${model.slug}`}
+                                      onClick={() => setOpen(false)}
+                                    >
+                                      {model.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            ) : null}
+                          </div>
+                        ))}
+                      </section>
                     </div>
                   ) : null}
                 </div>
