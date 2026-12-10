@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryCatalog } from "@/components/CategoryCatalog";
-import { findAgriProduct } from "@/lib/agri-products";
+import { findAgriProduct, productSlug } from "@/lib/agri-products";
 import { catalog, findCategory } from "@/lib/catalog";
-import { pageMetadata, siteKeywords } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { categoryInfo } from "@/lib/category-info";
+import { breadcrumbLd, itemListLd, ogImages, pageMetadata, siteKeywords } from "@/lib/seo";
 
 export function generateStaticParams() {
   return catalog.map((category) => ({ kategori: category.slug }));
@@ -22,8 +24,9 @@ export async function generateMetadata({
 
   return pageMetadata({
     title: category.name,
-    description: `${category.name} — Hectare AŞ tarım makineleri tedariki. LEMKEN ve FIELDKING Türkiye distribütörü olarak toptan çözümler sunuyoruz.`,
+    description: `${category.name}: ${categoryInfo[category.slug]?.tr ?? "Hectare tarım makineleri kataloğu."} ${category.products.length} ürün, teknik veriler ve teknik föyler.`,
     path: `/urunler/${category.slug}`,
+    image: category.slug === "akt" ? ogImages.precision : ogImages.products,
     keywords: [...siteKeywords, category.name, "tarım makineleri", "Hectare katalog"],
   });
 }
@@ -47,6 +50,23 @@ export default async function CategoryPage({ params }: { params: Promise<{ kateg
             hasSheet: Boolean(data),
           };
         })}
+      />
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            { name: "Ürünler", path: "/urunler" },
+            { name: category.name, path: `/urunler/${category.slug}` },
+          ]),
+          itemListLd(
+            category.name,
+            category.products
+              .filter((item) => findAgriProduct(item.code))
+              .map((item) => ({
+                name: findAgriProduct(item.code)?.name.tr ?? item.name,
+                path: `/urunler/${category.slug}/${productSlug(item.code)}`,
+              })),
+          ),
+        ]}
       />
     </main>
   );

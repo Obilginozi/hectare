@@ -5,10 +5,14 @@ import { BottomBar } from "@/components/BottomBar";
 import { LocaleProvider, SkipLink } from "@/components/Locale";
 import { Navigation } from "@/components/Navigation";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
-import { company, description } from "@/lib/content";
+import { company, trade } from "@/lib/content";
+import { countryName } from "@/lib/i18n";
 import {
+  assetUrl,
+  defaultDescription as description,
   defaultTitle,
-  ogImagePath,
+  ogImages,
+  organizationId,
   siteKeywords,
   siteOrigin,
 } from "@/lib/seo";
@@ -48,19 +52,21 @@ export const metadata: Metadata = {
   publisher: company.name,
   category: "business",
   keywords: [...siteKeywords],
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "tr_TR",
+    alternateLocale: ["en_US"],
     siteName: company.name,
     title: defaultTitle,
     description,
     url: siteOrigin,
     images: [
       {
-        url: ogImagePath,
-        width: 1920,
-        height: 1080,
-        alt: "Hectare AŞ tarım makineleri",
+        url: assetUrl(ogImages.default),
+        width: 1200,
+        height: 630,
+        alt: "Hectare AŞ · tarım ve iş makineleri tedariki",
       },
     ],
   },
@@ -68,7 +74,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: defaultTitle,
     description,
-    images: [ogImagePath],
+    images: [assetUrl(ogImages.default)],
   },
   robots: {
     index: true,
@@ -86,6 +92,10 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
+  other: {
+    "geo.region": "TR-34",
+    "geo.placename": "Beşiktaş, İstanbul",
+  },
 };
 
 export const viewport: Viewport = {
@@ -94,68 +104,83 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+const postalAddress = {
+  "@type": "PostalAddress",
+  streetAddress: company.street,
+  addressLocality: company.locality,
+  addressRegion: company.region,
+  postalCode: "34357",
+  addressCountry: "TR",
+};
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      "@id": `${siteOrigin}/#organization`,
+      "@id": organizationId,
       name: company.name,
       legalName: "Hectare AŞ",
+      alternateName: ["Hectare", "Hectare Foreign Trade"],
       url: siteOrigin,
-      logo: `${siteOrigin}/media/hectare-logo.png`,
+      logo: {
+        "@type": "ImageObject",
+        url: assetUrl("/media/hectare-logo.png"),
+        width: 300,
+        height: 58,
+      },
+      image: assetUrl(ogImages.default),
       description,
       email: company.email,
       telephone: company.phoneTel,
       sameAs: [company.instagram, company.facebook],
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: company.street,
-        addressLocality: company.locality,
-        addressRegion: company.region,
-        addressCountry: "TR",
-      },
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: company.phoneTel,
-        contactType: "sales",
-        email: company.email,
-        areaServed: "TR",
-        availableLanguage: ["Turkish", "English"],
-      },
+      address: postalAddress,
+      areaServed: trade.map((item) => ({ "@type": "Country", name: countryName("en", item.country) })),
+      knowsAbout: [
+        "Agricultural machinery",
+        "New Holland tractors",
+        "Construction equipment",
+        "Precision farming",
+        "Agricultural equipment export",
+      ],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: company.phoneTel,
+          contactType: "sales",
+          email: company.email,
+          availableLanguage: ["Turkish", "English"],
+        },
+      ],
     },
     {
       "@type": "WebSite",
       "@id": `${siteOrigin}/#website`,
       url: siteOrigin,
       name: company.name,
+      alternateName: "Hectare",
       description,
-      inLanguage: "tr-TR",
-      publisher: { "@id": `${siteOrigin}/#organization` },
+      inLanguage: ["tr-TR", "en"],
+      publisher: { "@id": organizationId },
     },
     {
       "@type": "LocalBusiness",
       "@id": `${siteOrigin}/#localbusiness`,
       name: company.name,
-      image: `${siteOrigin}${ogImagePath}`,
+      image: assetUrl(ogImages.corporate),
+      logo: assetUrl("/media/hectare-logo.png"),
       url: siteOrigin,
       telephone: company.phoneTel,
       email: company.email,
       description,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: company.street,
-        addressLocality: company.locality,
-        addressRegion: company.region,
-        addressCountry: "TR",
-      },
+      address: postalAddress,
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 41.0418,
-        longitude: 28.9995,
+        latitude: 41.0432,
+        longitude: 29.0006,
       },
-      priceRange: "$$",
-      parentOrganization: { "@id": `${siteOrigin}/#organization` },
+      hasMap: company.mapsLink,
+      parentOrganization: { "@id": organizationId },
     },
   ],
 };
@@ -173,7 +198,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         </LocaleProvider>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
       </body>
     </html>

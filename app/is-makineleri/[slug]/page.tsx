@@ -9,7 +9,8 @@ import {
   heavyEquipmentSlugs,
   isHeavyEquipmentSlug,
 } from "@/lib/heavy-equipment";
-import { pageMetadata, siteKeywords } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd, itemListLd, ogImages, pageMetadata, siteKeywords } from "@/lib/seo";
 import { withBase } from "@/lib/paths";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: heavyEquipmentExport.title.tr,
       description: heavyEquipmentExport.intro.tr[0],
       path: `/is-makineleri/${slug}`,
+      image: ogImages.construction,
       keywords: [
         ...siteKeywords,
         "New Holland",
@@ -41,8 +43,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!category) return {};
 
   return pageMetadata({
-    title: `${category.name.tr} | New Holland`,
-    description: category.card.tr,
+    title: `New Holland ${category.name.tr}`,
+    description: `New Holland ${category.name.tr}: ${category.card.tr} ${category.products.length} model, teknik özellikler ve Hectare teklif desteği.`,
     path: `/is-makineleri/${slug}`,
     image: withBase(heavyEquipmentImage(slug)),
     imageAlt: category.name.tr,
@@ -59,6 +61,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function IsMakineleriSlugPage({ params }: Props) {
   const { slug } = await params;
   if (!isHeavyEquipmentSlug(slug)) notFound();
+  const category = findHeavyEquipmentCategory(slug);
+  const crumbName = category ? `New Holland ${category.name.tr}` : heavyEquipmentExport.title.tr;
 
   return (
     <main id="icerik" tabIndex={-1}>
@@ -67,6 +71,22 @@ export default async function IsMakineleriSlugPage({ params }: Props) {
       ) : (
         <HeavyEquipmentCategory slug={slug} />
       )}
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            { name: "İş Makineleri", path: "/is-makineleri" },
+            { name: crumbName, path: `/is-makineleri/${slug}` },
+          ]),
+          ...(category
+            ? [
+                itemListLd(
+                  crumbName,
+                  category.products.map((p) => ({ name: p.name, path: `/is-makineleri/${slug}/${p.slug}` })),
+                ),
+              ]
+            : []),
+        ]}
+      />
     </main>
   );
 }

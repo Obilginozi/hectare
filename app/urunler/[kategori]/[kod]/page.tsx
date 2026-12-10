@@ -4,7 +4,8 @@ import { AgriProductDetail } from "@/components/AgriProductDetail";
 import { findAgriProduct, productSlug } from "@/lib/agri-products";
 import { catalog, findCategory } from "@/lib/catalog";
 import { productPhoto } from "@/lib/product-photos";
-import { pageMetadata, siteKeywords } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd, fitTitle, pageMetadata, productLd, siteKeywords } from "@/lib/seo";
 import { withBase } from "@/lib/paths";
 
 type Props = { params: Promise<{ kategori: string; kod: string }> };
@@ -35,8 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const photo = productPhoto(product.code);
 
   return pageMetadata({
-    title: `${product.name.tr} | ${product.code}`,
-    description: product.summary.tr,
+    title: fitTitle(product.name.tr, `(${product.code})`),
+    description: `${product.name.tr}: ${product.summary.tr}`,
     path: `/urunler/${category.slug}/${productSlug(product.code)}`,
     image: photo ? withBase(photo) : undefined,
     imageAlt: product.name.tr,
@@ -69,6 +70,24 @@ export default async function AgriProductPage({ params }: Props) {
         category={{ slug: category.slug, name: category.name }}
         photo={productPhoto(product.code)}
         related={related}
+      />
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            { name: "Ürünler", path: "/urunler" },
+            { name: category.name, path: `/urunler/${category.slug}` },
+            { name: product.name.tr, path: `/urunler/${category.slug}/${productSlug(product.code)}` },
+          ]),
+          productLd({
+            name: product.name.tr,
+            description: product.summary.tr,
+            path: `/urunler/${category.slug}/${productSlug(product.code)}`,
+            image: productPhoto(product.code),
+            brand: "Hectare",
+            sku: product.code,
+            category: category.name,
+          }),
+        ]}
       />
     </main>
   );

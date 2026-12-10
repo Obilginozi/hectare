@@ -1,11 +1,12 @@
 import { Products } from "@/components/Products";
-import { pageMetadata, siteKeywords } from "@/lib/seo";
+import { ogImages, pageMetadata, siteKeywords } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Ürünler",
+  title: "Tarım Makineleri Kataloğu",
   description:
-    "Hectare AŞ tarım makineleri kataloğu. Ekim, toprak işleme, ot hasadı ve traktör ekipmanları.",
+    "Hectare tarım makineleri kataloğu: ekim makineleri, toprak işleme, gübreleme, ot hasadı, balya ve traktör ekipmanları. Teknik veriler ve indirilebilir föyler.",
   path: "/urunler",
+  image: ogImages.products,
   keywords: [
     ...siteKeywords,
     "tarım makineleri kataloğu",

@@ -1,11 +1,13 @@
 import { Corporate } from "@/components/Corporate";
-import { pageMetadata, siteKeywords } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { absoluteUrl, breadcrumbLd, ogImages, organizationId, pageMetadata, siteKeywords } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "Kurumsal",
   description:
-    "Hectare AŞ, otuz yılı aşkın tecrübesiyle tarım makineleri ve iş makinelerinde toptan tedarik çözümleri sunar. 2022’den bu yana LEMKEN ve FIELDKING Türkiye distribütörüdür.",
+    "Hectare AŞ hakkında: 30 yılı aşkın tecrübe, 24 ülkeye uzanan ticaret ağı, LEMKEN ve FIELDKING Türkiye distribütörlüğü ve New Holland tedariki.",
   path: "/kurumsal",
+  image: ogImages.corporate,
   keywords: [
     ...siteKeywords,
     "Hectare kurumsal",
@@ -18,6 +20,19 @@ export default function KurumsalPage() {
   return (
     <main id="icerik" tabIndex={-1}>
       <Corporate />
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: "Kurumsal", path: "/kurumsal" }]),
+          {
+            "@context": "https://schema.org",
+            "@type": "AboutPage",
+            url: absoluteUrl("/kurumsal"),
+            name: "Hectare AŞ Kurumsal",
+            about: { "@id": organizationId },
+            inLanguage: "tr-TR",
+          },
+        ]}
+      />
     </main>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { findCategory } from "@/lib/catalog";
 import { messages, pageTitle, type Lang } from "@/lib/i18n";
@@ -22,8 +22,18 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     if (stored === "en" || stored === "tr") setLangState(stored);
   }, []);
 
+  // Server-rendered (SEO) Turkish title for the current page; restored when switching back to TR.
+  const serverTitle = useRef<{ path: string; title: string } | null>(null);
+
   useEffect(() => {
     document.documentElement.lang = lang;
+    if (serverTitle.current?.path !== pathname) {
+      serverTitle.current = { path: pathname, title: document.title };
+    }
+    if (lang === "tr") {
+      document.title = serverTitle.current.title;
+      return;
+    }
     const titled = pageTitle(lang, pathname);
     if (titled) {
       document.title = titled;
@@ -32,7 +42,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     const slug = pathname.replace(/\/$/, "").split("/").at(-1);
     const category = slug ? findCategory(slug) : undefined;
     if (category && pathname.includes("/urunler/")) {
-      document.title = `${category.name} | Hectare AŞ`;
+      document.title = `${category.name} | Hectare AŞ`; // category names are Turkish-only
     }
   }, [lang, pathname]);
 

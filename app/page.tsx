@@ -7,8 +7,10 @@ export const metadata = pageMetadata({
   keywords: [
     ...siteKeywords,
     "tarım makineleri satışı",
+    "New Holland bayi",
     "LEMKEN Türkiye",
     "FIELDKING Türkiye",
+    "hassas tarım",
   ],
 });
 

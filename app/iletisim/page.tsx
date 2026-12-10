@@ -1,10 +1,11 @@
 import { Contact } from "@/components/Contact";
-import { pageMetadata, siteKeywords } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { absoluteUrl, breadcrumbLd, organizationId, pageMetadata, siteKeywords } from "@/lib/seo";
 
 export const metadata = pageMetadata({
   title: "İletişim",
   description:
-    "Hectare iletişim: Beşiktaş, 0 533 381 42 18, team@hectare.com.tr.",
+    "Hectare AŞ iletişim: Akaretler, Beşiktaş / İstanbul. Telefon ve WhatsApp 0 533 381 42 18, e-posta team@hectare.com.tr. Teklif talebinizi iletin.",
   path: "/iletisim",
   keywords: [...siteKeywords, "Hectare iletişim", "Hectare Beşiktaş", "tarım makineleri iletişim"],
 });
@@ -13,6 +14,19 @@ export default function IletisimPage() {
   return (
     <main id="icerik" tabIndex={-1}>
       <Contact />
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: "İletişim", path: "/iletisim" }]),
+          {
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            url: absoluteUrl("/iletisim"),
+            name: "Hectare AŞ İletişim",
+            about: { "@id": organizationId },
+            inLanguage: "tr-TR",
+          },
+        ]}
+      />
     </main>
   );
 }

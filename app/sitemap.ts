@@ -4,7 +4,6 @@ import { catalog } from "@/lib/catalog";
 import { heavyEquipmentSlugs } from "@/lib/heavy-equipment";
 import {
   allConstructionModelParams,
-  allTractorModelParams,
   allTractorSeriesParams,
 } from "@/lib/newholland";
 import { getLegalSlugs } from "@/lib/legal/pages";
@@ -65,15 +64,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const tractorModelRoutes: MetadataRoute.Sitemap = allTractorModelParams().map(
-    ({ seri, model }) => ({
-      url: absoluteUrl(`/traktorler/${seri}/${model}`),
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    }),
-  );
-
   const legalRoutes: MetadataRoute.Sitemap = getLegalSlugs().map((slug) => ({
     url: absoluteUrl(`/yasal/${slug}`),
     lastModified: now,
@@ -88,7 +78,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...heavyRoutes,
     ...heavyModelRoutes,
     ...tractorSeriesRoutes,
-    ...tractorModelRoutes,
     ...legalRoutes,
   ];
 }

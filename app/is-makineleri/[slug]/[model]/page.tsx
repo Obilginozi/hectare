@@ -5,7 +5,8 @@ import {
   allConstructionModelParams,
   findConstructionProduct,
 } from "@/lib/newholland";
-import { pageMetadata, siteKeywords } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbLd, fitTitle, pageMetadata, productLd, siteKeywords } from "@/lib/seo";
 import { withBase } from "@/lib/paths";
 
 type Props = { params: Promise<{ slug: string; model: string }> };
@@ -23,8 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const image = match.product.images[0] ?? match.category.image;
   return pageMetadata({
-    title: `${match.product.name} | New Holland`,
-    description: match.product.summary.tr,
+    title: fitTitle(`New Holland ${match.product.name.replace(/^New Holland\s*/i, "")}`, match.category.name.tr),
+    description: `New Holland ${match.product.name.replace(/^New Holland\s*/i, "")}: ${match.product.summary.tr}`,
     path: `/is-makineleri/${slug}/${model}`,
     image: withBase(image),
     imageAlt: match.product.name,
@@ -63,6 +64,24 @@ export default async function ConstructionModelPage({ params }: Props) {
           { href: `/is-makineleri/${category.slug}`, label: category.name },
         ]}
         related={related}
+      />
+      <JsonLd
+        data={[
+          breadcrumbLd([
+            { name: "İş Makineleri", path: "/is-makineleri" },
+            { name: `New Holland ${category.name.tr}`, path: `/is-makineleri/${category.slug}` },
+            { name: product.name, path: `/is-makineleri/${category.slug}/${product.slug}` },
+          ]),
+          productLd({
+            name: `New Holland ${product.name.replace(/^New Holland\s*/i, "")}`,
+            description: product.summary.tr,
+            path: `/is-makineleri/${category.slug}/${product.slug}`,
+            image: product.images.length ? product.images.slice(0, 3) : category.image,
+            brand: "New Holland",
+            model: product.name,
+            category: category.name.tr,
+          }),
+        ]}
       />
     </main>
   );
