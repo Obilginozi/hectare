@@ -1,4 +1,4 @@
-:HL["/hectare/_next/static/chunks/0s80dy_9soiq2.css","style"]
+:HL["/hectare/_next/static/chunks/3fqy76vo1hpqv.css","style"]
 :HL["/hectare/_next/static/media/066ba92c8fc1c222-s.p.3lj349bs9hfu1.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/hectare/_next/static/media/13355f8808aafd40-s.p.198xu-2bu0foz.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/hectare/_next/static/media/2da4f60ed3b00b11-s.p.0xxdg0o7uh536.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -13,4 +13,4 @@
 3:[["children",{"s":{"n":"kod","t":"d","k":"hct-top-020","s":[]},"h":65632,"c":"$Q4"}]]
 2:[["children",{"s":{"n":"kategori","t":"d","k":"top","s":[]},"h":196704,"c":"$Q3"}]]
 1:[["children",{"s":"urunler","h":131136,"c":"$Q2"}]]
-0:{"b":"OIh7DvVjSDjVCnsKM1CDv","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"sOCz7nL0n1fNt77qVhby5","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
