@@ -5429,13 +5429,14 @@ article.corp-card {
   padding: 0;
   list-style: none;
 }
-.home-hero-tabs li { border-left: 1px solid var(--line-light); }
+.home-hero-tabs li { display: flex; border-left: 1px solid var(--line-light); }
 .home-hero-tabs li:last-child { border-right: 1px solid var(--line-light); }
 .home-hero-tabs button {
   position: relative;
   display: flex;
   gap: 0.85rem;
   width: 100%;
+  height: 100%;
   padding: 1.15rem 1.1rem 1.35rem;
   border: 0;
   background: transparent;
