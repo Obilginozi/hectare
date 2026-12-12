@@ -22,8 +22,8 @@ const slides: Slide[] = [
   },
   {
     image: "/media/video1-poster.jpg",
-    label: { tr: "Uluslararası ticaret", en: "International trade" },
-    caption: { tr: "Dört kıtada tedarik ve ihracat", en: "Supply and export on four continents" },
+    label: { tr: "Dünya çapında projeler", en: "Projects worldwide" },
+    caption: { tr: "Dört kıtada başarıyla teslim", en: "Delivered on four continents" },
   },
   {
     image: "/media/newholland/tractors/tractors-hero.jpg",

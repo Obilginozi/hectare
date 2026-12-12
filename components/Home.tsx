@@ -39,10 +39,16 @@ export function Home() {
   const tr = lang === "tr";
   const named = trade.filter((item) => item.works.length > 0);
   const partnerCount = named.reduce((sum, item) => sum + item.works.length, 0);
+  const references = named.flatMap((item) =>
+    item.works.map((name) => ({ key: `${item.country}-${name}`, name: partnerOf(name).display ?? name, country: item.country })),
+  );
+  const featured = ["Azersun", "Ağsu Agropark T8.380 FR500", "GT Group", "Utirom"]
+    .map((key) => ({ key, country: named.find((item) => (item.works as readonly string[]).includes(key))?.country, info: partnerOf(key) }))
+    .filter((f) => f.country && f.info.text);
   const heavyModels = heavyEquipmentCategories.reduce((sum, item) => sum + item.products.length, 0);
   const figures = [
     { n: "30+", t: tr ? "Yıllık sektör tecrübesi" : "Years in the sector" },
-    { n: String(trade.length), t: tr ? "Ülkede ticari faaliyet" : "Countries traded with" },
+    { n: String(trade.length), t: tr ? "Ülkede tamamlanan projeler" : "Countries with completed projects" },
     { n: `${partnerCount}+`, t: tr ? "Kurumsal iş ortağı" : "Corporate partners" },
     { n: String(agriProducts.length + tractorModelCount + heavyModels), t: tr ? "Ürün ve model portföyü" : "Products and models" },
     { n: "4", t: tr ? "Kıtaya uzanan ticaret ağı" : "Continents in our network" },
@@ -75,6 +81,23 @@ export function Home() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="home-refs" aria-label={tr ? "Referanslarımız" : "Our references"}>
+          <div className="wrap home-refs-head">
+            <p>{tr ? "Dört kıtada bize güvenen kurumlar" : "Trusted by companies on four continents"}</p>
+            <a href="#projeler">{tr ? "Tüm projeler" : "All projects"}</a>
+          </div>
+          <div className="home-refs-track">
+            <ul>
+              {[...references, ...references].map((r, i) => (
+                <li key={`${r.key}-${i}`} aria-hidden={i >= references.length ? true : undefined}>
+                  <strong>{r.name}</strong>
+                  <span>{countryName(lang, r.country)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section className="section">
@@ -147,6 +170,17 @@ export function Home() {
                   : `On four continents and in ${trade.length} countries we have run projects with agri-food holdings, agroparks, distributors and rental companies, and completed every one of them.`}
               </p>
             </div>
+            <ul className="home-featured">
+              {featured.map((f) => (
+                <li key={f.key}>
+                  <p className="home-featured-country">{countryName(lang, f.country!)}</p>
+                  <h3>{f.info.display ?? f.key}</h3>
+                  <p className="home-featured-sector">{f.info.sector[lang]}</p>
+                  <p>{f.info.text![lang]}</p>
+                  <span className="home-featured-badge">{tr ? "✓ Başarıyla tamamlandı" : "✓ Successfully delivered"}</span>
+                </li>
+              ))}
+            </ul>
             <TradeWorldMap />
             <ul className="home-partner-strip">
               {named.flatMap((item) =>
