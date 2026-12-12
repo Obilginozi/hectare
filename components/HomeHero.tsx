@@ -93,23 +93,29 @@ export function HomeHero() {
           <h1>
             {tr ? (
               <>
-                Tarladan şantiyeye,
+                Dünyanın dört bir yanında
                 <br />
-                dünya ölçeğinde tedarik.
+                başarıyla tamamlanan projeler.
               </>
             ) : (
               <>
-                From field to job site,
+                Projects all over the world,
                 <br />
-                supply at global scale.
+                every one delivered.
               </>
             )}
           </h1>
           <p className="home-hero-lede">
             {tr
-              ? `Tarım makineleri, New Holland traktörler, iş makineleri ve hassas tarım teknolojilerinde otuz yılı aşkın tecrübe; ${trade.length} ülkeye uzanan ticaret ağı.`
-              : `Over thirty years in agricultural machinery, New Holland tractors, construction equipment and precision technology, with a trade network spanning ${trade.length} countries.`}
+              ? `Dört kıtada, ${trade.length} ülkede tarım holdingleri, agroparklar ve kiralama şirketleriyle yürüttüğümüz projelerin tamamını başarıyla teslim ettik. Otuz yılı aşkın tecrübeyle tarım makineleri, traktör ve iş makinesi tedarik ediyoruz.`
+              : `Across four continents and ${trade.length} countries, we have delivered every project we took on for agri-food holdings, agroparks and rental companies, backed by over thirty years supplying farm machinery, tractors and construction equipment.`}
           </p>
+          <a className="home-hero-proof" href="#projeler">
+            <span>{tr ? `${trade.length} ülke` : `${trade.length} countries`}</span>
+            <span>{tr ? "4 kıta" : "4 continents"}</span>
+            <span>{tr ? "Başarıyla teslim" : "Delivered in full"}</span>
+            <strong>{tr ? "Projelerimizi görün" : "See our projects"}</strong>
+          </a>
         </div>
       </div>
 

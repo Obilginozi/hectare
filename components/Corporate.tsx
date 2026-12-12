@@ -220,11 +220,11 @@ export function Corporate() {
             <h2>{tr ? "Markalar ve distribütörlükler" : "Brands and distributorships"}</h2>
             <p>
               {tr
-                ? "Hectare AŞ, 2022 yılından bu yana LEMKEN ve FIELDKING markalarının Türkiye distribütörlüğünü yürütmektedir."
-                : "Since 2022, Hectare AŞ has held the Turkey distributorships of LEMKEN and FIELDKING."}
+                ? "Hectare AŞ, 2022 yılından bu yana LEMKEN ve FIELDKING markalarının Türkiye distribütörlüğünü yürütmekte ve CNH'nin iş ortağıdır."
+                : "Since 2022, Hectare AŞ has held the Turkey distributorships of LEMKEN and FIELDKING, and it is a CNH partner."}
             </p>
           </div>
-          <div className="corp-two">
+          <div className="corp-two corp-two--3">
             {[
               {
                 name: "LEMKEN",
@@ -239,6 +239,13 @@ export function Corporate() {
                 text: tr
                   ? "1978'de kurulmuş tarım ekipmanı üreticisi. Türkiye distribütörlüğü 2022'den bu yana Hectare AŞ'dedir. ISO 9001:2008 sertifikası FIELDKING'e aittir."
                   : "Agricultural equipment manufacturer founded in 1978. Hectare AŞ has held its Turkey distributorship since 2022. The ISO 9001:2008 certificate belongs to FIELDKING.",
+              },
+              {
+                name: "CNH",
+                image: "/media/newholland/tractors/tractors-hero.jpg",
+                text: tr
+                  ? "New Holland, Case IH ve CASE markalarının sahibi olan küresel tarım ve iş makineleri şirketi. Hectare AŞ, CNH'nin iş ortağıdır."
+                  : "Global agricultural and construction equipment company behind New Holland, Case IH and CASE. Hectare AŞ is a CNH partner.",
               },
             ].map((b) => (
               <article key={b.name} className="corp-panel co-brand">
