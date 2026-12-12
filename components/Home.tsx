@@ -87,7 +87,7 @@ export function Home() {
                   : "Wholesale supply and export across agricultural equipment, New Holland tractors and construction machinery."}
               </p>
             </div>
-            <div className="lane-grid lane-grid-3">
+            <div className="lane-grid lane-grid-3 lane-grid-4">
               <Link className="lane-panel" href="/urunler">
                 <LaneVideo src="/media/lanes/tarim.mp4" poster="/media/video4-poster.jpg" />
                 <h3>{tr ? "Tarım Ekipmanları" : "Agricultural Equipment"}</h3>
@@ -120,6 +120,18 @@ export function Home() {
                     : `New Holland: ${heavyEquipmentCategories.length} product groups, ${heavyModels} models.`}
                 </p>
                 <span>{tr ? "Makineyi Seç" : "Browse Machines"}</span>
+              </Link>
+              <Link className="lane-panel lane-panel--brands" href="#distributorlukler">
+                <div className="lane-panel-media" aria-hidden="true">
+                  <Image src={withBase("/media/products/zirkon-side.jpg")} alt="" fill sizes="(max-width: 980px) 100vw, 25vw" />
+                </div>
+                <h3>{tr ? "Distribütörlükler" : "Distributorships"}</h3>
+                <p>
+                  {tr
+                    ? "2022’den bu yana LEMKEN ve FIELDKING Türkiye distribütörü."
+                    : "Turkey distributor of LEMKEN and FIELDKING since 2022."}
+                </p>
+                <span>{tr ? "Markaları Gör" : "View Brands"}</span>
               </Link>
             </div>
           </div>
@@ -297,7 +309,7 @@ export function Home() {
           </div>
         </section>
 
-        <section className="section">
+        <section className="section" id="distributorlukler">
           <div className="wrap">
             <div className="section-head">
               <h2>{tr ? "Türkiye Distribütörlükleri" : "Turkey Distributorships"}</h2>

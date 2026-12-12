@@ -2,9 +2,9 @@
   --ground: #141618;
   --forest: #2a3d32;
   --field: #3d5c4a;
-  --brass: #d4892a;
-  --brass-soft: #e8b56a;
-  --amber: #d4892a;
+  --brass: #f4a900; /* RAL 1028 */
+  --brass-soft: #ffc84d;
+  --amber: #f4a900;
   --paper: #f3f4f3;
   --paper-deep: #e6e8e6;
   --ink: #141618;
@@ -330,7 +330,7 @@ input {
 }
 
 .nav-cta:hover {
-  background: #e09a3d;
+  background: #ffb81c;
   color: var(--ground) !important;
 }
 
@@ -636,6 +636,23 @@ input {
 
 .lane-grid-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lane-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.lane-grid-4 .lane-panel {
+  padding: 1.5rem;
+}
+
+.lane-grid-4 .lane-panel h3 {
+  font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+  overflow-wrap: anywhere;
+}
+
+.lane-panel--brands .lane-panel-media img {
+  object-position: center;
 }
 
 .lane-panel {
@@ -1106,7 +1123,7 @@ input {
 }
 
 .btn-primary:hover {
-  background: #e09a3d;
+  background: #ffb81c;
   color: var(--ground);
 }
 
@@ -2395,8 +2412,8 @@ input {
   height: auto;
 }
 
-.trade-map-grid-line { stroke: rgba(232, 181, 106, 0.06); stroke-width: 0.6; }
-.trade-map-land { fill: #3b5646; stroke: rgba(232, 181, 106, 0.3); stroke-width: 0.5; }
+.trade-map-grid-line { stroke: rgba(255, 200, 77, 0.06); stroke-width: 0.6; }
+.trade-map-land { fill: #3b5646; stroke: rgba(255, 200, 77, 0.3); stroke-width: 0.5; }
 
 .trade-map-arc {
   fill: none;
@@ -2405,12 +2422,12 @@ input {
   stroke-dasharray: 3 5;
   transition: stroke 0.2s, opacity 0.2s;
 }
-.trade-map-arc.is-active { stroke: rgba(232, 181, 106, 0.45); }
+.trade-map-arc.is-active { stroke: rgba(255, 200, 77, 0.45); }
 .trade-map-arc.is-dim { opacity: 0.25; }
 .trade-map-arc.is-hot { stroke: var(--brass); stroke-width: 1.8; stroke-dasharray: none; opacity: 1; }
 
-.trade-map-hub-pulse { fill: rgba(212, 137, 42, 0.18); transform-box: fill-box; transform-origin: center; animation: trade-map-pulse 2.6s ease-out infinite; }
-.trade-map-hub-ring { fill: rgba(212, 137, 42, 0.25); stroke: var(--brass); stroke-width: 1.2; }
+.trade-map-hub-pulse { fill: rgba(244, 169, 0, 0.18); transform-box: fill-box; transform-origin: center; animation: trade-map-pulse 2.6s ease-out infinite; }
+.trade-map-hub-ring { fill: rgba(244, 169, 0, 0.25); stroke: var(--brass); stroke-width: 1.2; }
 .trade-map-hub-dot { fill: var(--brass-soft); }
 @keyframes trade-map-pulse { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
 
@@ -2458,9 +2475,9 @@ input {
   box-shadow: 0 0 0 1px rgba(243, 244, 243, 0.5);
   transition: transform 0.18s, background 0.18s, box-shadow 0.18s, opacity 0.18s;
 }
-.trade-map-dot.is-partner span { width: 0.75rem; height: 0.75rem; background: var(--brass); box-shadow: 0 0 0 1px rgba(232, 181, 106, 0.7), 0 0 10px rgba(212, 137, 42, 0.55); }
+.trade-map-dot.is-partner span { width: 0.75rem; height: 0.75rem; background: var(--brass); box-shadow: 0 0 0 1px rgba(255, 200, 77, 0.7), 0 0 10px rgba(244, 169, 0, 0.55); }
 .trade-map-dot:hover span,
-.trade-map-dot.is-open span { transform: scale(1.45); background: var(--brass-soft); box-shadow: 0 0 0 4px rgba(212, 137, 42, 0.3); }
+.trade-map-dot.is-open span { transform: scale(1.45); background: var(--brass-soft); box-shadow: 0 0 0 4px rgba(244, 169, 0, 0.3); }
 .trade-map-dot.is-dim span { opacity: 0.45; }
 .trade-map-dot:focus-visible { outline: 2px solid var(--brass-soft); outline-offset: 1px; }
 
@@ -2518,7 +2535,7 @@ input {
 .trade-map-legend-item { display: inline-flex; align-items: center; gap: 0.5rem; }
 .trade-map-legend-item i { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #9fb0a5; }
 .trade-map-legend-item i.is-partner { background: var(--brass); }
-.trade-map-legend-item i.is-hub { width: 0.75rem; height: 0.75rem; background: var(--brass-soft); box-shadow: 0 0 0 3px rgba(212, 137, 42, 0.3); }
+.trade-map-legend-item i.is-hub { width: 0.75rem; height: 0.75rem; background: var(--brass-soft); box-shadow: 0 0 0 3px rgba(244, 169, 0, 0.3); }
 .trade-map-legend-hint { margin-left: auto; font-style: italic; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3207,6 +3224,10 @@ input {
 }
 
 @media (max-width: 1100px) {
+  .lane-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .nh-model-grid--home {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
