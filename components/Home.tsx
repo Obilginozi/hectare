@@ -80,11 +80,11 @@ export function Home() {
         <section className="section">
           <div className="wrap">
             <div className="section-head">
-              <h2>{tr ? "Üç Hat, Tek Tedarik Ortağı." : "Three Lines, One Supply Partner."}</h2>
+              <h2>{tr ? "Dört Alan, Tek Tedarik Ortağı." : "Four Areas, One Supply Partner."}</h2>
               <p className="lede">
                 {tr
-                  ? "Tarım ekipmanları, New Holland traktörler ve iş makinelerinde toptan tedarik ile ihracat."
-                  : "Wholesale supply and export across agricultural equipment, New Holland tractors and construction machinery."}
+                  ? "Tarım ekipmanları, New Holland traktörler ve iş makinelerinde toptan tedarik ile ihracat; LEMKEN ve FIELDKING Türkiye distribütörlüğü."
+                  : "Wholesale supply and export across agricultural equipment, New Holland tractors and construction machinery; Turkey distributor of LEMKEN and FIELDKING."}
               </p>
             </div>
             <div className="lane-grid lane-grid-3 lane-grid-4">

@@ -4,6 +4,7 @@
   --field: #3d5c4a;
   --brass: #f4a900; /* RAL 1028 */
   --brass-soft: #ffc84d;
+  --brass-ink: #9e6c00; /* RAL 1028 darkened for small text on light backgrounds */
   --amber: #f4a900;
   --paper: #f3f4f3;
   --paper-deep: #e6e8e6;
@@ -2011,7 +2012,7 @@ input {
 }
 
 .tech-n {
-  color: var(--brass);
+  color: var(--brass-ink);
   font-family: var(--font-body);
   font-size: 0.85rem;
   font-weight: 700;
@@ -2501,7 +2502,7 @@ input {
 .trade-map-card.is-left.is-top { transform: translate(-100%, -1.25rem); }
 .trade-map-card.is-left.is-bottom { transform: translate(-100%, calc(-100% + 1.25rem)); }
 @keyframes trade-map-card-in { from { opacity: 0; } to { opacity: 1; } }
-.trade-map-card-kicker { margin: 0; color: var(--brass); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.trade-map-card-kicker { margin: 0; color: var(--brass-ink); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .trade-map-card h3 { margin: 0.2rem 0 0.55rem; padding-right: 1.5rem; font-family: var(--font-body); font-size: 1.12rem; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
 .trade-map-card ul { display: grid; gap: 0.3rem; margin: 0; padding: 0.55rem 0 0; border-top: 1px solid var(--line); list-style: none; }
 .trade-map-card li { position: relative; padding-left: 0.9rem; font-size: 0.88rem; line-height: 1.35; }
@@ -3173,7 +3174,7 @@ input {
 
 .he-process-n {
   display: block;
-  color: var(--brass);
+  color: var(--brass-ink);
   font-family: var(--font-body);
   font-size: 0.72rem;
   font-weight: 700;
@@ -3911,7 +3912,7 @@ input {
   display: inline-block;
   margin-top: 0.5rem;
   font-size: 0.8rem;
-  color: var(--brass);
+  color: var(--brass-ink);
   font-weight: 600;
 }
 @media (max-width: 900px) {
@@ -4575,7 +4576,7 @@ article.corp-card {
   width: auto;
   height: auto;
   background: none;
-  color: var(--brass);
+  color: var(--brass-ink);
   font-weight: 700;
 }
 
@@ -5110,7 +5111,7 @@ article.corp-card {
 .co-process span {
   display: block;
   margin-bottom: 1.1rem;
-  color: var(--brass);
+  color: var(--brass-ink);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -5243,7 +5244,7 @@ article.corp-card {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.co-partner-card .co-partner-sector { color: var(--brass); font-weight: 600; font-size: 0.8rem; }
+.co-partner-card .co-partner-sector { color: var(--brass-ink); font-weight: 600; font-size: 0.8rem; }
 .co-partner-card .co-partner-supplied { color: var(--ink); }
 .co-partner-card a {
   color: var(--forest);
@@ -5298,7 +5299,7 @@ article.corp-card {
 .home-strengths span {
   display: block;
   margin-bottom: 0.9rem;
-  color: var(--brass);
+  color: var(--brass-ink);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -5559,7 +5560,7 @@ article.corp-card {
 .ct-channel-label { color: var(--mist); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .ct-channel-value { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; overflow-wrap: anywhere; }
 .ct-channel-action { margin-top: 0.4rem; color: var(--forest); font-size: 0.88rem; font-weight: 600; }
-.ct-channel:hover .ct-channel-action { color: var(--brass); }
+.ct-channel:hover .ct-channel-action { color: var(--brass-ink); }
 
 .ct-layout {
   display: grid;
@@ -5596,7 +5597,7 @@ article.corp-card {
 .ct-form-note { margin: 0; padding: 0.75rem 1rem; border-left: 3px solid var(--brass); background: var(--paper); font-size: 0.9rem; }
 
 .ct-office { display: flex; flex-direction: column; gap: 1rem; }
-.ct-office-eyebrow { margin: 0; color: var(--brass); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.ct-office-eyebrow { margin: 0; color: var(--brass-ink); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
 .ct-office-name { margin: 0; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
 .ct-office-name span { display: block; margin-top: 0.15rem; color: var(--mist); font-size: 0.92rem; font-weight: 400; }
 .ct-office address { display: grid; gap: 0.15rem; font-style: normal; line-height: 1.55; }
@@ -5730,7 +5731,7 @@ article.corp-card {
 .trade-map-card-sector { color: var(--forest); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .trade-map-card-partners p { margin: 0.1rem 0 0; color: var(--mist); font-size: 0.83rem; line-height: 1.45; }
 .trade-map-card-partners a { color: var(--forest); font-size: 0.82rem; font-weight: 600; text-decoration: none; }
-.trade-map-card-partners a:hover { color: var(--brass); }
+.trade-map-card-partners a:hover { color: var(--brass-ink); }
 
 /* ---------- Mobile review (Dec 2026) ---------- */
 @media (max-width: 640px) {
