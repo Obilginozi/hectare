@@ -11,8 +11,8 @@ export const categoryInfo: Record<string, Localized> = {
     en: "Inter-row hoeing, weed control and soil aeration equipment.",
   },
   gub: {
-    tr: "Granül gübrelerin geniş iş genişliğinde homojen dağıtımı.",
-    en: "Even spreading of granular fertiliser across wide working widths.",
+    tr: "Granül gübre dağıtıcıları, katı gübre römorkları ve vakumlu sıvı gübre tankerleri.",
+    en: "Granular fertiliser spreaders, solid manure spreaders and vacuum slurry tankers.",
   },
   akt: {
     tr: "New Holland Intelligence™ hassas tarım portföyünün tamamı: ekranlar, GNSS alıcıları, otomatik dümenleme, ISOBUS, hasat otomasyonu ve FieldOps™.",
@@ -55,8 +55,8 @@ export const categoryInfo: Record<string, Localized> = {
     en: "Wrappers that seal round bales in stretch film.",
   },
   sil: {
-    tr: "Yem bitkisini biçip parçalayan silaj makineleri.",
-    en: "Forage harvesters that cut and chop in one pass.",
+    tr: "Mısır ve ot silajı için tek ve çift sıralı, toplayıcılı silaj makineleri.",
+    en: "Single-row, two-row and pick-up forage harvesters for maize and grass silage.",
   },
   kaz: {
     tr: "Traktöre takılan, yana kaydırmalı ve orta pivotlu kazıcılar.",
@@ -65,5 +65,17 @@ export const categoryInfo: Record<string, Localized> = {
   yuk: {
     tr: "Farklı traktör sınıfları için ön yükleyiciler ve ataşmanlar.",
     en: "Front loaders and attachments for every tractor class.",
+  },
+  rom: {
+    tr: "1,5–20 ton tek, çift ve tandem dingilli damperli römorklar, havuz kasa, saman ve balya römorkları.",
+    en: "1.5–20 t single, twin and tandem-axle tipping trailers, tub-body, straw and bale trailers.",
+  },
+  tnk: {
+    tr: "3–20 ton galvaniz kaplı, tek ve tandem dingilli su tankerleri.",
+    en: "3–20 t galvanised single and tandem-axle water tankers.",
+  },
+  yem: {
+    tr: "1–8 m³ dikey ve yatay helezonlu yem karma ve dağıtma makineleri.",
+    en: "1–8 m³ vertical and horizontal-auger feed mixer wagons.",
   },
 };

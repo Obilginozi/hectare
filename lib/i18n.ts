@@ -88,6 +88,8 @@ const groups: Record<string, string> = {
   "Ekim Ve Bakım": "Seeding And Care",
   "Toprak İşleme": "Tillage",
   "Ot Hasadı": "Forage Harvesting",
+  "Hayvancılık": "Livestock",
+  "Römork Ve Tankerler": "Trailers And Tankers",
   "Traktör Ekipmanları": "Tractor Equipment",
 };
 
@@ -108,6 +110,9 @@ const categories: Record<string, string> = {
   sil: "Forage Harvesters",
   kaz: "Tractor Rear Excavators",
   yuk: "Tractor Front Loaders",
+  rom: "Farm Trailers",
+  tnk: "Water Tankers",
+  yem: "Feed Mixer Wagons",
 };
 
 const countries: Record<string, string> = {

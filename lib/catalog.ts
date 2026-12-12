@@ -57,7 +57,12 @@ export const catalog: readonly CatalogCategory[] = [
     slug: "gub",
     name: "Gübre Dağıtma Makineleri",
     group: "Ekim Ve Bakım",
-    products: [item("HCT-GUB-001", "Tek Diskli Santrifüj Gübre Dağıtma Makinesi")],
+    products: [
+      item("HCT-GUB-001", "Tek Diskli Santrifüj Gübre Dağıtma Makinesi"),
+      item("HCT-GUB-002", "Katı Gübre Dağıtma Römorku"),
+      item("HCT-GUB-003", "Tek Dingil Vakumlu Sıvı Gübre Tankeri"),
+      item("HCT-GUB-004", "Tandem Dingil Vakumlu Sıvı Gübre Tankeri"),
+    ],
   },
   {
     code: "AKT",
@@ -144,6 +149,9 @@ export const catalog: readonly CatalogCategory[] = [
       item("HCT-BIC-007", "Sarkaçlı Şartlandırıcılı Diskli Biçme Makinesi"),
       item("HCT-BIC-008", "Çekilir Şartlandırıcılı Diskli Biçme Makinesi"),
       item("HCT-BIC-009", "Merkezi Pivot Bağlantılı Çekilir Biçme Makinesi"),
+      item("HCT-BIC-010", "Arkadan Asılır Tamburlu Çayır Biçme Makinesi"),
+      item("HCT-BIC-011", "Bahçe Tipi Tamburlu Çayır Biçme Makinesi"),
+      item("HCT-BIC-012", "Şartlandırıcılı Tamburlu Çayır Biçme Makinesi"),
     ],
   },
   {
@@ -174,6 +182,7 @@ export const catalog: readonly CatalogCategory[] = [
       item("HCT-OTR-005", "Profesyonel Çift Rotorlu Ot Tırmığı"),
       item("HCT-OTR-006", "Yüksek Kapasiteli Çift Rotorlu Ot Tırmığı"),
       item("HCT-OTR-007", "Profesyonel Çift Rotorlu Ot Toplama Makinesi"),
+      item("HCT-OTR-008", "Şanzımanlı Tek Rotorlu Ot Toplama Tırmığı"),
     ],
   },
   {
@@ -192,6 +201,7 @@ export const catalog: readonly CatalogCategory[] = [
       item("HCT-YTR-008", "Arka Mafsallı V Tipi Ot Tırmığı"),
       item("HCT-YTR-009", "Profesyonel Arka Mafsallı V Tipi Ot Tırmığı"),
       item("HCT-YTR-010", "Yüksek Kapasiteli Arka Mafsallı V Tipi Ot Tırmığı"),
+      item("HCT-YTR-011", "Yıldız Tipi Ot Toplama Tırmığı"),
     ],
   },
   {
@@ -221,7 +231,12 @@ export const catalog: readonly CatalogCategory[] = [
     slug: "sil",
     name: "Silaj Makineleri",
     group: "Ot Hasadı",
-    products: [item("HCT-SIL-001", "Profesyonel Yem Bitkisi Biçme Ve Parçalama Makinesi")],
+    products: [
+      item("HCT-SIL-001", "Profesyonel Yem Bitkisi Biçme Ve Parçalama Makinesi"),
+      item("HCT-SIL-002", "Çift Sıralı Mısır Silaj Makinesi"),
+      item("HCT-SIL-003", "Tek Sıralı Mısır Silaj Makinesi"),
+      item("HCT-SIL-004", "Toplayıcılı Ot Silaj Makinesi"),
+    ],
   },
   {
     code: "KAZ",
@@ -244,9 +259,44 @@ export const catalog: readonly CatalogCategory[] = [
       item("HCT-YUK-003", "Ağır Hizmet Tipi Traktör Ön Yükleyici"),
     ],
   },
+  {
+    code: "ROM",
+    slug: "rom",
+    name: "Tarım Römorkları",
+    group: "Römork Ve Tankerler",
+    products: [
+      item("HCT-ROM-001", "Tek Dingil Damperli Tarım Römorku"),
+      item("HCT-ROM-002", "Çift Dingil Damperli Tarım Römorku"),
+      item("HCT-ROM-003", "Tandem Dingil Damperli Tarım Römorku"),
+      item("HCT-ROM-004", "Tek Dingil Havuz Kasa Damperli Römork"),
+      item("HCT-ROM-005", "Tandem Dingil Havuz Kasa Damperli Römork"),
+      item("HCT-ROM-006", "Saman Taşıma Römorku"),
+      item("HCT-ROM-007", "Balya Taşıma Römorku"),
+    ],
+  },
+  {
+    code: "TNK",
+    slug: "tnk",
+    name: "Su Tankerleri",
+    group: "Römork Ve Tankerler",
+    products: [
+      item("HCT-TNK-001", "Tek Dingil Su Tankeri"),
+      item("HCT-TNK-002", "Tandem Dingil Su Tankeri"),
+    ],
+  },
+  {
+    code: "YEM",
+    slug: "yem",
+    name: "Yem Karma Ve Dağıtma Makineleri",
+    group: "Hayvancılık",
+    products: [
+      item("HCT-YEM-001", "Dikey Yem Karma Ve Dağıtma Makinesi"),
+      item("HCT-YEM-002", "Yatay Yem Karma Ve Dağıtma Makinesi"),
+    ],
+  },
 ];
 
-export const catalogGroups = ["Ekim Ve Bakım", "Toprak İşleme", "Ot Hasadı", "Traktör Ekipmanları"] as const;
+export const catalogGroups = ["Ekim Ve Bakım", "Toprak İşleme", "Ot Hasadı", "Hayvancılık", "Römork Ve Tankerler", "Traktör Ekipmanları"] as const;
 
 export function categoriesIn(group: string) {
   return catalog.filter((category) => category.group === group);

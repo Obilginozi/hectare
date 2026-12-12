@@ -34,8 +34,8 @@ export function Corporate() {
       image: "/media/video5-poster.jpg",
       title: tr ? "Tarım makineleri" : "Agricultural machinery",
       text: tr
-        ? "Toprak işlemeden hasada 16 kategoride, Hectare teknik föylü 108 ürün."
-        : "108 products with Hectare datasheets in 16 categories, from tillage to harvest.",
+        ? "Toprak işlemeden hasada ve hayvancılığa 19 kategoride, Hectare teknik föylü 130 ürün."
+        : "130 products with Hectare datasheets in 19 categories, from tillage to harvest and livestock.",
     },
     {
       href: "/traktorler",
