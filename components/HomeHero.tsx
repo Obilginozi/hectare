@@ -14,11 +14,12 @@ type Slide = {
 };
 
 // Slide image sources (1920x1080):
-// 2 hero-combine.jpg: user-supplied New Holland CR combine photo.
-// 3 hero-tractor-t7.jpg: New Holland Agriculture (agriculture.newholland.com, en-us T7 page),
+// 2 hero-combine-flip.jpg: user-supplied New Holland CR combine photo, mirrored.
+// 3 hero-tractor-t7-flip.jpg (mirrored): New Holland Agriculture (agriculture.newholland.com, en-us T7 page),
 //   Content Hub asset d5a084b1baa54c0f819e7ad8cb59df15.
-// 4 hero-construction-e65d.jpg: New Holland E65D mini excavator (agriculture.newholland.com
-//   construction page), Content Hub asset 63e833c053f54441bbfb783ed3801177.
+// 4 hero-construction-w170d.jpg: New Holland W170D Forage Power wheel loader (agriculture.newholland.com
+//   /en-gb/europe/products/construction/wheel-loaders-w170d-forage-power), Content Hub asset
+//   ba3194bc45874dab94ac18d9d3da0447.
 // 5 hero-precision-cab.jpg: New Holland precision technology page (agriculture.newholland.com),
 //   Content Hub asset 9fd5558ca012494eb6719daca6f29afc.
 const slides: Slide[] = [
@@ -29,21 +30,21 @@ const slides: Slide[] = [
     position: "64% center",
   },
   {
-    image: "/media/home/hero-combine.jpg",
+    image: "/media/home/hero-combine-flip.jpg",
     label: { tr: "Dünya çapında projeler", en: "Projects worldwide" },
     caption: { tr: "Dört kıtada teslim", en: "Delivered on 4 continents" },
   },
   {
-    image: "/media/home/hero-tractor-t7.jpg",
+    image: "/media/home/hero-tractor-t7-flip.jpg",
     label: { tr: "New Holland traktörler", en: "New Holland tractors" },
     caption: { tr: "Bahçeden tarlaya", en: "Orchard to field" },
     position: "center 40%",
   },
   {
-    image: "/media/home/hero-construction-e65d.jpg",
+    image: "/media/home/hero-construction-w170d.jpg",
     label: { tr: "İş makineleri", en: "Construction equipment" },
     caption: { tr: "Yükleyici ve ekskavatör", en: "Loaders and excavators" },
-    position: "center 35%",
+    position: "center 45%",
   },
   {
     image: "/media/home/hero-precision-cab.jpg",
