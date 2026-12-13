@@ -118,11 +118,11 @@ export function Corporate() {
             {(tr
               ? [
                   "Hectare AŞ; tarım makineleri, traktörler, iş makineleri ve yedek parça alanlarında toptan tedarik ve dış ticaret yapan bir İstanbul şirketidir. Otuz yılı aşkın sektörel birikimimizi, Hectare Foreign Trade bünyesinde on yılı aşkın uluslararası ticaret deneyimimizle birleştiriyoruz.",
-                  "Avrupa, Kafkasya, Orta Asya, Orta Doğu, Afrika ve Uzak Doğu'da 24 ülkede tarım holdingleri, agroparklar, distribütörler ve ekipman kiralama şirketleriyle çalışıyoruz. 2022'den bu yana LEMKEN ve FIELDKING markalarının Türkiye distribütörlüğünü yürütüyor, New Holland traktör, iş makinesi ve hassas tarım ürünlerini tedarik ediyoruz.",
+                  "Avrupa, Kafkasya, Orta Asya, Orta Doğu, Afrika ve Uzak Doğu'da 24 ülkede tarım holdingleri, agroparklar, distribütörler ve ekipman kiralama şirketleriyle çalışıyoruz. LEMKEN, FIELDKING ve CNH markalarının Türkiye distribütörlüğünü yürütüyor, New Holland traktör, iş makinesi ve hassas tarım ürünlerini tedarik ediyoruz.",
                 ]
               : [
                   "Hectare AŞ is an Istanbul company in wholesale supply and foreign trade of agricultural machinery, tractors, construction equipment and spare parts. We combine more than thirty years of sector expertise with over a decade of international trade under Hectare Foreign Trade.",
-                  "We work with agri-food holdings, agroparks, distributors and equipment rental companies in 24 countries across Europe, the Caucasus, Central Asia, the Middle East, Africa and the Far East. Since 2022 we have been the Turkey distributor of LEMKEN and FIELDKING, and we supply New Holland tractors, construction equipment and precision technology.",
+                  "We work with agri-food holdings, agroparks, distributors and equipment rental companies in 24 countries across Europe, the Caucasus, Central Asia, the Middle East, Africa and the Far East. We are the Turkey distributor of LEMKEN, FIELDKING and CNH, and we supply New Holland tractors, construction equipment and precision technology.",
                 ]
             ).map((p) => (
               <p key={p}>{p}</p>
@@ -220,8 +220,8 @@ export function Corporate() {
             <h2>{tr ? "Markalar ve distribütörlükler" : "Brands and distributorships"}</h2>
             <p>
               {tr
-                ? "Hectare AŞ, 2022 yılından bu yana LEMKEN ve FIELDKING markalarının Türkiye distribütörlüğünü yürütmekte ve CNH'nin iş ortağıdır."
-                : "Since 2022, Hectare AŞ has held the Turkey distributorships of LEMKEN and FIELDKING, and it is a CNH partner."}
+                ? "Hectare AŞ, LEMKEN, FIELDKING ve CNH markalarının Türkiye distribütörlüğünü yürütmektedir."
+                : "Hectare AŞ holds the Turkey distributorships of LEMKEN, FIELDKING and CNH."}
             </p>
           </div>
           <div className="corp-two corp-two--3">
@@ -244,8 +244,8 @@ export function Corporate() {
                 name: "CNH",
                 image: "/media/newholland/tractors/tractors-hero.jpg",
                 text: tr
-                  ? "New Holland, Case IH ve CASE markalarının sahibi olan küresel tarım ve iş makineleri şirketi. Hectare AŞ, CNH'nin iş ortağıdır."
-                  : "Global agricultural and construction equipment company behind New Holland, Case IH and CASE. Hectare AŞ is a CNH partner.",
+                  ? "New Holland, Case IH ve CASE markalarının sahibi olan küresel tarım ve iş makineleri şirketi. Türkiye distribütörlüğü Hectare AŞ'dedir."
+                  : "Global agricultural and construction equipment company behind New Holland, Case IH and CASE. Hectare AŞ holds its Turkey distributorship.",
               },
             ].map((b) => (
               <article key={b.name} className="corp-panel co-brand">

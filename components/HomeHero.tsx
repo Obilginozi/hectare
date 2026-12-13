@@ -13,36 +13,48 @@ type Slide = {
   position?: string;
 };
 
+// Slide image sources (1920x1080):
+// 2 hero-combine.jpg: user-supplied New Holland CR combine photo.
+// 3 hero-tractor-t7.jpg: New Holland Agriculture (agriculture.newholland.com, en-us T7 page),
+//   Content Hub asset d5a084b1baa54c0f819e7ad8cb59df15.
+// 4 hero-construction-e65d.jpg: New Holland E65D mini excavator (agriculture.newholland.com
+//   construction page), Content Hub asset 63e833c053f54441bbfb783ed3801177.
+// 5 hero-precision-cab.jpg: New Holland precision technology page (agriculture.newholland.com),
+//   Content Hub asset 9fd5558ca012494eb6719daca6f29afc.
 const slides: Slide[] = [
   {
     image: "/media/home/harvest-hero.jpg",
     label: { tr: "Tarım ekipmanları", en: "Farm equipment" },
-    caption: { tr: "Toprak işlemeden hasada", en: "From tillage to harvest" },
+    caption: { tr: "Toprak işlemeden hasada", en: "Tillage to harvest" },
     position: "64% center",
   },
   {
-    image: "/media/video1-poster.jpg",
+    image: "/media/home/hero-combine.jpg",
     label: { tr: "Dünya çapında projeler", en: "Projects worldwide" },
-    caption: { tr: "Dört kıtada başarıyla teslim", en: "Delivered on four continents" },
+    caption: { tr: "Dört kıtada teslim", en: "Delivered on 4 continents" },
   },
   {
-    image: "/media/newholland/tractors/tractors-hero.jpg",
+    image: "/media/home/hero-tractor-t7.jpg",
     label: { tr: "New Holland traktörler", en: "New Holland tractors" },
-    caption: { tr: "Bahçe traktörlerinden 440 hp'ye", en: "From orchard tractors to 440 hp" },
+    caption: { tr: "Bahçeden tarlaya", en: "Orchard to field" },
+    position: "center 40%",
   },
   {
-    image: "/media/newholland/construction/construction-hero.jpg",
+    image: "/media/home/hero-construction-e65d.jpg",
     label: { tr: "İş makineleri", en: "Construction equipment" },
-    caption: { tr: "Yükleyiciler ve ekskavatörler", en: "Loaders and excavators" },
+    caption: { tr: "Yükleyici ve ekskavatör", en: "Loaders and excavators" },
+    position: "center 35%",
   },
   {
-    image: "/media/precision/hero.jpg",
+    image: "/media/home/hero-precision-cab.jpg",
     label: { tr: "Akıllı tarım", en: "Smart farming" },
-    caption: { tr: "Otomatik dümenleme ve veri", en: "Auto-guidance and farm data" },
+    caption: { tr: "Dümenleme ve veri", en: "Guidance and data" },
+    position: "center 45%",
   },
 ];
 
 const DURATION = 6500;
+const partnerCount = trade.reduce((sum, item) => sum + item.works.length, 0);
 
 export function HomeHero() {
   const { lang } = useLocale();
@@ -87,33 +99,33 @@ export function HomeHero() {
 
       <div className="wrap home-hero-inner">
         <div className="home-hero-copy">
-          <p className="home-hero-eyebrow" lang="en">
-            Hectare AŞ <span aria-hidden="true">·</span> Hectare Foreign Trade
-          </p>
           <h1>
             {tr ? (
               <>
-                Dünyanın dört bir yanında
+                Dünyanın
                 <br />
-                başarıyla tamamlanan projeler.
+                dört bir yanında
+                <br />
+                başarıyla
+                <br />
+                tamamlanan projeler.
               </>
             ) : (
               <>
-                Projects all over the world,
+                Projects
                 <br />
-                every one delivered.
+                all over the world,
+                <br />
+                every one
+                <br />
+                delivered.
               </>
             )}
           </h1>
-          <p className="home-hero-lede">
-            {tr
-              ? `Dört kıtada, ${trade.length} ülkede tarım holdingleri, agroparklar ve kiralama şirketleriyle yürüttüğümüz projelerin tamamını başarıyla teslim ettik. Otuz yılı aşkın tecrübeyle tarım makineleri, traktör ve iş makinesi tedarik ediyoruz.`
-              : `Across four continents and ${trade.length} countries, we have delivered every project we took on for agri-food holdings, agroparks and rental companies, backed by over thirty years supplying farm machinery, tractors and construction equipment.`}
-          </p>
           <a className="home-hero-proof" href="#projeler">
-            <span>{tr ? `${trade.length} ülke` : `${trade.length} countries`}</span>
             <span>{tr ? "4 kıta" : "4 continents"}</span>
-            <span>{tr ? "Başarıyla teslim" : "Delivered in full"}</span>
+            <span>{tr ? `${trade.length} ülke` : `${trade.length} countries`}</span>
+            <span>{tr ? `${partnerCount}+ iş ortağı` : `${partnerCount}+ partners`}</span>
             <strong>{tr ? "Projelerimizi görün" : "See our projects"}</strong>
           </a>
         </div>

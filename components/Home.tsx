@@ -47,22 +47,22 @@ export function Home() {
     .filter((f) => f.country && f.info.text);
   const heavyModels = heavyEquipmentCategories.reduce((sum, item) => sum + item.products.length, 0);
   const figures = [
-    { n: "30+", t: tr ? "Yıllık sektör tecrübesi" : "Years in the sector" },
-    { n: String(trade.length), t: tr ? "Ülkede tamamlanan projeler" : "Countries with completed projects" },
-    { n: `${partnerCount}+`, t: tr ? "Kurumsal iş ortağı" : "Corporate partners" },
-    { n: String(agriProducts.length + tractorModelCount + heavyModels), t: tr ? "Ürün ve model portföyü" : "Products and models" },
-    { n: "4", t: tr ? "Kıtaya uzanan ticaret ağı" : "Continents in our network" },
+    { n: "30+", t: tr ? "Yıl tecrübe" : "Years of experience" },
+    { n: String(trade.length), t: tr ? "Ülkede proje" : "Countries" },
+    { n: `${partnerCount}+`, t: tr ? "İş ortağı" : "Partners" },
+    { n: String(agriProducts.length + tractorModelCount + heavyModels), t: tr ? "Ürün ve model" : "Products & models" },
+    { n: "4", t: tr ? "Kıta" : "Continents" },
   ];
   const strengths = tr
     ? [
         ["Uluslararası tedarik ağı", "Avrupa'dan Orta Asya'ya, Afrika'dan Uzak Doğu'ya üretici ve alıcıları buluşturan güçlü bir ticaret altyapısı."],
-        ["Distribütörlük gücü", "2022'den bu yana LEMKEN ve FIELDKING Türkiye distribütörlüğü; New Holland traktör, iş makinesi ve hassas tarım ürünleri."],
+        ["Distribütörlük gücü", "LEMKEN, FIELDKING ve CNH Türkiye distribütörlüğü; New Holland traktör, iş makinesi ve hassas tarım ürünleri."],
         ["Proje bazlı çözümler", "Agropark kurulumundan filo yenilemeye kadar ölçeğe göre makine seçimi, finansman ve teslim planlaması."],
         ["Lojistik ve satış sonrası", "Gümrük, sevkiyat ve belgelendirme süreçleri; yedek parça, teknik destek ve operatör eğitimi."],
       ]
     : [
         ["International supply network", "A trade infrastructure connecting manufacturers and buyers from Europe to Central Asia, Africa and the Far East."],
-        ["Distribution strength", "Turkey distributor of LEMKEN and FIELDKING since 2022; New Holland tractors, construction equipment and precision technology."],
+        ["Distribution strength", "Turkey distributor of LEMKEN, FIELDKING and CNH; New Holland tractors, construction equipment and precision technology."],
         ["Project-based solutions", "From agropark set-up to fleet renewal: machine selection, financing and delivery planning to scale."],
         ["Logistics and after-sales", "Customs, shipping and documentation; spare parts, technical support and operator training."],
       ];
@@ -72,7 +72,7 @@ export function Home() {
       <HomeHero />
 
       <div id="icerik" tabIndex={-1}>
-        <section className="co-figures" aria-label={tr ? "Rakamlarla Hectare" : "Hectare in figures"}>
+        <section className="co-figures co-figures--compact" aria-label={tr ? "Rakamlarla Hectare" : "Hectare in figures"}>
           <ul className="wrap">
             {figures.map((f) => (
               <li key={f.t}>
@@ -103,11 +103,11 @@ export function Home() {
         <section className="section">
           <div className="wrap">
             <div className="section-head">
-              <h2>{tr ? "Dört Alan, Tek Tedarik Ortağı." : "Four Areas, One Supply Partner."}</h2>
-              <p className="lede">
+              <h2>{tr ? "Dört Alan, Tek Tedarik Ortağı. Hectare." : "Four Areas, One Supply Partner. Hectare."}</h2>
+              <p className="lede lede--wide">
                 {tr
-                  ? "Tarım ekipmanları, New Holland traktörler ve iş makinelerinde toptan tedarik ile ihracat; LEMKEN, FIELDKING ve CNH ortaklıkları."
-                  : "Wholesale supply and export across agricultural equipment, New Holland tractors and construction machinery; LEMKEN, FIELDKING and CNH partnerships."}
+                  ? `Dört kıtada, ${trade.length} ülkede tarım holdingleri, agroparklar ve kiralama şirketleriyle yürüttüğümüz projelerin tamamını başarıyla teslim ettik. Otuz yılı aşkın tecrübeyle tarım ekipmanları, New Holland traktörler ve iş makinelerinde toptan tedarik ile ihracat yapıyor; LEMKEN, FIELDKING ve CNH distribütörlüklerini yürütüyoruz.`
+                  : `Across four continents and ${trade.length} countries, we have delivered every project we took on for agri-food holdings, agroparks and rental companies. With over thirty years of experience we supply and export agricultural equipment, New Holland tractors and construction machinery, and hold the LEMKEN, FIELDKING and CNH distributorships.`}
               </p>
             </div>
             <div className="lane-grid lane-grid-3 lane-grid-4">
@@ -123,8 +123,8 @@ export function Home() {
               </Link>
               <Link className="lane-panel" href="/traktorler">
                 <LaneVideo
-                  src="/media/lanes/traktor.mp4"
-                  poster="/media/newholland/tractors/tractors-hero.jpg"
+                  src="/media/lanes/traktor-nh.mp4"
+                  poster="/media/lanes/traktor-nh-poster.jpg"
                 />
                 <h3>{tr ? "Traktörler" : "Tractors"}</h3>
                 <p>
@@ -135,7 +135,10 @@ export function Home() {
                 <span>{tr ? "Serileri Gör" : "Browse Series"}</span>
               </Link>
               <Link className="lane-panel" href="/is-makineleri">
-                <LaneVideo src="/media/lanes/is-makineleri.mp4" poster="/media/heavy/hero-poster.jpg" />
+                {/* Source: Pexels video 38889069 by 23 Audiovisual, first 5 s (no visible brands)
+                    https://www.pexels.com/video/excavator-loading-rocks-at-construction-site-38889069/
+                    License: Pexels License (free for commercial use, no attribution required) https://www.pexels.com/license/ */}
+                <LaneVideo src="/media/lanes/is-makineleri-v2.mp4" poster="/media/lanes/is-makineleri-v2-poster.jpg" />
                 <h3>{tr ? "İş Makineleri" : "Heavy Equipment"}</h3>
                 <p>
                   {tr
@@ -151,8 +154,8 @@ export function Home() {
                 <h3>{tr ? "Distribütörlükler" : "Distributorships"}</h3>
                 <p>
                   {tr
-                    ? "LEMKEN ve FIELDKING Türkiye distribütörü, CNH iş ortağı."
-                    : "Turkey distributor of LEMKEN and FIELDKING, CNH partner."}
+                    ? "LEMKEN, FIELDKING ve CNH Türkiye distribütörü."
+                    : "Turkey distributor of LEMKEN, FIELDKING and CNH."}
                 </p>
                 <span>{tr ? "Markaları Gör" : "View Brands"}</span>
               </Link>
@@ -378,11 +381,11 @@ export function Home() {
         <section className="section" id="distributorlukler">
           <div className="wrap">
             <div className="section-head">
-              <h2>{tr ? "Distribütörlükler ve Ortaklıklar" : "Distributorships and Partnerships"}</h2>
+              <h2>{tr ? "Türkiye Distribütörlükleri" : "Turkey Distributorships"}</h2>
               <p className="lede">
                 {tr
-                  ? "2022’den bu yana LEMKEN ve FIELDKING Türkiye distribütörü; CNH iş ortağı."
-                  : "Turkey distributor of LEMKEN and FIELDKING since 2022; CNH partner."}
+                  ? "LEMKEN, FIELDKING ve CNH Türkiye distribütörlükleri."
+                  : "Turkey distributorships of LEMKEN, FIELDKING and CNH."}
               </p>
             </div>
             <div className="brand-grid brand-grid--3">
@@ -441,8 +444,8 @@ export function Home() {
                   <h3>CNH</h3>
                   <p>
                     {tr
-                      ? "CNH; New Holland, Case IH ve CASE markalarının sahibi olan küresel tarım ve iş makineleri şirketidir. Hectare AŞ, CNH’nin iş ortağıdır."
-                      : "CNH is the global agricultural and construction equipment company behind New Holland, Case IH and CASE. Hectare AŞ is a CNH partner."}
+                      ? "CNH; New Holland, Case IH ve CASE markalarının sahibi olan küresel tarım ve iş makineleri şirketidir. Markanın Türkiye distribütörlüğü Hectare AŞ tarafından yürütülmektedir."
+                      : "CNH is the global agricultural and construction equipment company behind New Holland, Case IH and CASE. Hectare AŞ holds its Turkey distributorship."}
                   </p>
                   <a className="btn btn-dark" href="https://www.cnh.com/" target="_blank" rel="noopener noreferrer">
                     cnh.com
