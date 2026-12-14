@@ -5,7 +5,7 @@ import { absoluteUrl, breadcrumbLd, organizationId, pageMetadata, siteKeywords }
 export const metadata = pageMetadata({
   title: "İletişim",
   description:
-    "Hectare AŞ iletişim: Akaretler, Beşiktaş / İstanbul. Telefon ve WhatsApp 0 533 381 42 18, e-posta team@hectare.com.tr. Teklif talebinizi iletin.",
+    "Hectare AŞ iletişim: Akaretler, Beşiktaş / İstanbul. Telefon ve WhatsApp +90 533 381 42 18, e-posta team@hectare.com.tr. Teklif talebinizi iletin.",
   path: "/iletisim",
   keywords: [...siteKeywords, "Hectare iletişim", "Hectare Beşiktaş", "tarım makineleri iletişim"],
 });

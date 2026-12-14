@@ -1,6 +1,6 @@
 export const company = {
   name: "Hectare AŞ",
-  phoneDisplay: "0 533 381 42 18",
+  phoneDisplay: "+90 533 381 42 18",
   phoneTel: "+905333814218",
   whatsapp: "https://wa.me/905333814218",
   email: "team@hectare.com.tr",
