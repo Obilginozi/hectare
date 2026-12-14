@@ -56,7 +56,6 @@ export const trade = [
   {
     country: "Azerbaycan",
     works: [
-      "MKT yedek parça",
       "Ağsu Agropark T8.380 FR500",
       "Afqan Grup",
       "Azersun",

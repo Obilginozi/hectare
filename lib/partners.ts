@@ -24,8 +24,11 @@
  *   rbauto-white.png       https://www.rbauto.ru/upload/webp/100/local/templates/rbauto-common/images/RBA-Logo-1993-White-810x110.webp
  *                          (site header, white; rbauto.png is the same logo on a dark tile for light backgrounds)
  * Correction from Hectare (2026-12-14): the grey/orange logo first filed as mkt.png belongs to AMET
- *   (Azerbaijan), now amet.png; MKT has no official logo online (shown as text); Prime Cotton
- *   (primecotton.az, Azerbaijan) is a separate partner.
+ *   (Azerbaijan); MKT and Prime Cotton are the same company (one entry, shown as Prime Cotton).
+ *   amet.png               https://www.ametsolution.com/images/logo/logo.png (512 px, site header)
+ *   futurebud.png          https://www.futurebud.co.jp/favicon/apple-touch-icon.png (180 px; the largest
+ *                          version the site serves, white made transparent; header logo is only 53 px)
+ *   agrohol.png            Facebook page og:image of facebook.com/Agrohol (Агрохол ООД, Dobrich), round crop
  *   altair.png             https://altair-ak.ru/local/templates/main/images/logo.png (ГК «Альтаир», confirmed by Hectare)
  * Institutional references (emblems from official government sites):
  *   gov-sierra-leone.png   https://maf.gov.sl/wp-content/uploads/2026/06/cropped-pngegg.png (national coat of arms)
@@ -43,8 +46,6 @@
  *   bestkop.png            https://www.bestkop.pl/images/logo.png (only size the site serves)
  *   rold.png / -white      https://www.roldmaskinhandel.dk/wp-content/uploads/2019/11/RMH-LOGO-lille.png and RMH-LOGO-hvid2
  *   topfield.png           Facebook page og:image of facebook.com/topfield.palestint (round crop)
- * Still without a logo: Agrohol (agrohol.com down), MKT,
- *   FutureBud International (futurebud.co.jp only serves a 53 px emblem).
  */
 export type Logo = {
   src: string;
@@ -128,6 +129,17 @@ export const partnerInfo: Record<string, PartnerInfo> = {
   "FutureBud International": {
     sector: trade,
     website: "https://www.futurebud.co.jp/en/",
+    logo: { src: "/media/logos/futurebud.png", width: 166, height: 180, keep: true },
+  },
+  Agrohol: {
+    display: "Agrohol (Агрохол)",
+    sector: l("Tarım makineleri ticaret ve servis", "Agricultural machinery trade and repair"),
+    text: l(
+      "Bulgaristan'ın Dobriç kentinde tarım makineleri ticareti ve tamiri yapan iş ortağımız.",
+      "Our partner for agricultural machinery trade and repair in Dobrich, Bulgaria.",
+    ),
+    website: "https://www.facebook.com/Agrohol",
+    logo: { src: "/media/logos/agrohol.png", width: 400, height: 400, keep: true },
   },
   "Top Field Agricultural Co": {
     sector: trade,
@@ -190,20 +202,21 @@ export const partnerInfo: Record<string, PartnerInfo> = {
     ),
     logo: { src: "/media/logos/aqropark-azerbaycan.png", width: 182, height: 42 },
   },
-  "MKT yedek parça": {
-    display: "MKT",
-    sector: l("Yedek parça", "Spare parts"),
-    text: l(
-      "Azerbaycan'da tarım makineleri yedek parça tedarik ve dağıtımı alanında çalışan iş ortağımız.",
-      "Our partner for agricultural machinery spare parts supply and distribution in Azerbaijan.",
-    ),
-  },
   AMET: {
-    sector: trade,
-    logo: { src: "/media/logos/amet.png", width: 222, height: 60, keep: true },
+    sector: l("İş makineleri satış ve kiralama", "Construction equipment sales and rental"),
+    text: l(
+      "Azerbaycan'da iş makineleri satış ve kiralama alanında çalışan iş ortağımız.",
+      "Our partner for construction equipment sales and rental in Azerbaijan.",
+    ),
+    website: "https://www.ametsolution.com",
+    logo: { src: "/media/logos/amet.png", width: 512, height: 135, keep: true },
   },
   "Prime Cotton": {
     sector: l("Pamuk üretimi", "Cotton production"),
+    text: l(
+      "Azerbaycan'da pamuk üretimi yapan iş ortağımız (MKT).",
+      "Our partner in cotton production in Azerbaijan (MKT).",
+    ),
     website: "https://www.primecotton.az",
     logo: { src: "/media/logos/prime-cotton.png", dark: "/media/logos/prime-cotton-white.svg", width: 329, height: 75 },
   },
