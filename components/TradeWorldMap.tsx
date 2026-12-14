@@ -354,7 +354,7 @@ export function TradeWorldMap() {
                           : `Corporate partner in Hectare Agri's network in ${active.name}.`}
                     </p>
                     {p.website ? (
-                      <a href={p.website} target="_blank" rel="noreferrer">
+                      <a href={p.website} target="_blank" rel="noopener noreferrer">
                         {p.website.replace(/^https?:\/\//, "")} ↗
                       </a>
                     ) : null}

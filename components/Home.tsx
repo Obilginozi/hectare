@@ -186,8 +186,17 @@ export function Home() {
             <ul className="home-partner-strip">
               {orderedReferences.map((r) => (
                 <li key={r.key}>
-                  {r.info.logo ? <PartnerLogo info={r.info} alt={r.name} className="home-strip-logo" /> : <strong>{r.name}</strong>}
-                  <span>{countryName(lang, r.country)}</span>
+                  {r.info.website ? (
+                    <a href={r.info.website} target="_blank" rel="noopener noreferrer" title={r.name}>
+                      {r.info.logo ? <PartnerLogo info={r.info} alt={r.name} className="home-strip-logo" /> : <strong>{r.name}</strong>}
+                      <span>{countryName(lang, r.country)}</span>
+                    </a>
+                  ) : (
+                    <>
+                      {r.info.logo ? <PartnerLogo info={r.info} alt={r.name} className="home-strip-logo" /> : <strong>{r.name}</strong>}
+                      <span>{countryName(lang, r.country)}</span>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>

@@ -28,7 +28,12 @@
  *   amet.png               https://www.ametsolution.com/images/logo/logo.png (512 px, site header)
  *   futurebud.png          https://www.futurebud.co.jp/favicon/apple-touch-icon.png (180 px; the largest
  *                          version the site serves, white made transparent; header logo is only 53 px)
- *   agrohol.png            Facebook page og:image of facebook.com/Agrohol (Агрохол ООД, Dobrich), round crop
+ *   agrohol.png            https://agrohol.com/wp-content/uploads/2017/07/logo_agrohol-4-Converted.png (official site
+ *                          header logo, via the Internet Archive; agrohol.com itself currently shows a WordPress error)
+ *   tomar.svg / -white     https://tomar.info.pl/wp-content/uploads/2020/10/LOGO_NOWE_SVG.svg and STOPKA_LOGO-02.svg
+ *   niab-site.png          https://niab.az/assets/custom/images/logo.png (NIAB MMC)
+ * Websites found 2026-12-14: Copenhagen Global is part of Copenhagen Group (cphgroup.com, same star logo).
+ * No official website found: Ağsu Agropark, Afgan Holding, Top Field (Facebook page only).
  *   altair.png             https://altair-ak.ru/local/templates/main/images/logo.png (ГК «Альтаир», confirmed by Hectare)
  * Institutional references (emblems from official government sites):
  *   gov-sierra-leone.png   https://maf.gov.sl/wp-content/uploads/2026/06/cropped-pngegg.png (national coat of arms)
@@ -139,10 +144,11 @@ export const partnerInfo: Record<string, PartnerInfo> = {
       "Our partner for agricultural machinery trade and repair in Dobrich, Bulgaria.",
     ),
     website: "https://www.facebook.com/Agrohol",
-    logo: { src: "/media/logos/agrohol.png", width: 400, height: 400, keep: true },
+    logo: { src: "/media/logos/agrohol.png", width: 200, height: 60 },
   },
   "Top Field Agricultural Co": {
     sector: trade,
+    website: "https://www.facebook.com/topfield.palestint",
     logo: { src: "/media/logos/topfield.png", width: 300, height: 300, keep: true },
   },
   "Afqan Grup": {
@@ -153,7 +159,8 @@ export const partnerInfo: Record<string, PartnerInfo> = {
   Niap: {
     display: "NİAB",
     sector: trade,
-    logo: { src: "/media/logos/niab.png", width: 192, height: 182, keep: true },
+    website: "https://niab.az",
+    logo: { src: "/media/logos/niab-site.png", width: 417, height: 505, keep: true },
   },
   // Source: https://agromarket.az/ (company profile, founded 2014)
   "Aqromarket Servis": {
@@ -167,7 +174,8 @@ export const partnerInfo: Record<string, PartnerInfo> = {
   },
   Tomar: {
     sector: trade,
-    logo: { src: "/media/logos/tomar.png", width: 241, height: 300 },
+    website: "https://tomar.info.pl",
+    logo: { src: "/media/logos/tomar.svg", dark: "/media/logos/tomar-white.svg", width: 384, height: 96 },
   },
   "RB Auto": {
     display: "RBA",
@@ -177,11 +185,13 @@ export const partnerInfo: Record<string, PartnerInfo> = {
   },
   "Copenhagen Global": {
     sector: trade,
+    website: "https://www.cphgroup.com/groups/cphglobal",
     logo: { src: "/media/logos/copenhagen-global.png", width: 314, height: 66 },
   },
   Cigs: {
     display: "JICS",
     sector: trade,
+    website: "https://www.jics.or.jp",
     logo: { src: "/media/logos/jics.png", width: 601, height: 159 },
   },
   Azersun: {
@@ -251,6 +261,7 @@ export const partnerInfo: Record<string, PartnerInfo> = {
       "Gürcistan'ın önde gelen çok markalı şirketlerinden; New Holland, Case Construction, Iveco ve Ford Trucks dahil birçok markanın ülke temsilcisi.",
       "One of Georgia's leading multi-brand companies, representing New Holland, Case Construction, Iveco, Ford Trucks and more.",
     ),
+    website: "https://gtgroup.ge/en",
     logo: { src: "/media/logos/gtgroup.png", width: 209, height: 200, keep: true },
   },
   Animex: {
@@ -259,6 +270,7 @@ export const partnerInfo: Record<string, PartnerInfo> = {
       "LEMKEN, BCS ve Celli gibi Avrupa markalarının traktör ve toprak işleme ekipmanlarını satan tarım makineleri şirketi.",
       "Agricultural machinery company selling tractors and tillage equipment from European brands such as LEMKEN, BCS and Celli.",
     ),
+    website: "https://animex.bg",
     logo: { src: "/media/logos/animex.png", width: 439, height: 76 },
   },
   "K M Rent": {
@@ -268,6 +280,7 @@ export const partnerInfo: Record<string, PartnerInfo> = {
       "Polonya'nın Aşağı Silezya bölgesinde iş, maden ve orman makineleri kiralama, satış ve servis hizmeti veren şirket.",
       "Rents, sells and services construction, mining and forestry machinery in Poland's Lower Silesia region.",
     ),
+    website: "https://kmrent.pl",
     logo: { src: "/media/logos/kmrent.png", width: 229, height: 72, keep: true },
   },
   Utirom: {

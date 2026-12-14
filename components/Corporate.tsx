@@ -314,7 +314,7 @@ export function Corporate() {
                                 : `Corporate partner in Hectare Agri's network in ${countryName(lang, item.country)}.`}
                           </p>
                           {info.website ? (
-                            <a href={info.website} target="_blank" rel="noreferrer">
+                            <a href={info.website} target="_blank" rel="noopener noreferrer">
                               {info.website.replace(/^https?:\/\//, "")} ↗
                             </a>
                           ) : null}
