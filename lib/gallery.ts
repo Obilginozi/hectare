@@ -2,7 +2,8 @@
  * Gallery (/galeri). Photos are Hectare's own: real delivery, container and warehouse shots
  * (public/media/gallery, from the company's WhatsApp archive; EXIF stripped, plates and shop
  * signs cropped out) plus New Holland and facility imagery already used across the site.
- * No third-party brand marks or manufacturing-partner names in frame or captions.
+ * Brands of partners listed on the site (New Holland, LEMKEN, IMAC…) may appear; no other
+ * third-party marks and no manufacturing-partner names in frame or captions.
  * License-free stock (Unsplash / Pexels) can be added here later; note the source per photo.
  */
 export type Bi = { tr: string; en: string };
@@ -57,6 +58,9 @@ export const gallery: GalleryCategory[] = [
       { src: "/media/gallery/tedarik-hectare-rotatiller.jpg", alt: l("Hectare markalı rotatiller, sevkiyat öncesi", "Hectare branded rotary tiller before dispatch") },
       { src: "/media/gallery/tedarik-hectare-ilaclama.jpg", alt: l("Hectare markalı ilaçlama makinesi", "Hectare branded sprayer"), position: "center 40%" },
       { src: "/media/gallery/tedarik-hectare-rotovator.jpg", alt: l("Hectare markalı toprak frezesi", "Hectare branded rotary cultivator") },
+      { src: "/media/gallery/tedarik-lemken-solitair.jpg", alt: l("LEMKEN Solitair DT pnömatik ekim makinesi", "LEMKEN Solitair DT pneumatic seed drill") },
+      { src: "/media/gallery/tedarik-imac-hasat.jpg", alt: l("IMAC patates hasat makinesi, yüklemede", "IMAC potato harvester being loaded") },
+      { src: "/media/gallery/tedarik-imac-lowbed.jpg", alt: l("Lowbed üzerinde IMAC patates makinesi", "IMAC potato machine on a lowbed") },
       { src: "/media/facility/campus-aerial.jpg", alt: l("Sevkiyata hazır traktör ve makine filosu", "Tractors and machines lined up for dispatch") },
       { src: "/media/heavy/ihracat.jpg", alt: l("Bağ arazisinde mini ekskavatörler", "Compact excavators on a vineyard site") },
     ],
