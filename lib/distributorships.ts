@@ -53,6 +53,8 @@ export type Distributorship = {
   families: Bi[];
   site: { href: string; label: string };
   links?: { href: string; label: Bi }[];
+  /** The brand's own product range page (opens in a new tab). */
+  range?: { href: string; label: Bi };
   source: Bi;
 };
 
@@ -144,6 +146,7 @@ export const distributorships: Distributorship[] = [
       { tr: "Bitki koruma ve çapalama", en: "Crop protection and hoeing" },
     ],
     site: { href: "https://lemken.com/", label: "lemken.com" },
+    range: { href: "https://lemken.com/en-en/agricultural-machines", label: { tr: "LEMKEN ürün gamı", en: "LEMKEN product range" } },
     links: [{ href: "/urunler", label: { tr: "Ürün kataloğu", en: "Product catalogue" } }],
     source: {
       tr: "Kaynak: lemken.com, Şirket sayfası.",
@@ -187,6 +190,7 @@ export const distributorships: Distributorship[] = [
       { tr: "Arazi tesviye ve çukur açma", en: "Land levellers and post-hole diggers" },
     ],
     site: { href: "https://www.fieldking.com/", label: "fieldking.com" },
+    range: { href: "https://www.fieldking.com/product-portfolio/", label: { tr: "FIELDKING ürün gamı", en: "FIELDKING product range" } },
     links: [{ href: "/urunler", label: { tr: "Ürün kataloğu", en: "Product catalogue" } }],
     source: {
       tr: "Kaynak: fieldking.com, Hakkımızda sayfası.",

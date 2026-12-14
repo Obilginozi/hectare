@@ -41,9 +41,16 @@ export const navLinks = [
   { href: "/traktorler", label: "Traktörler" },
   { href: "/is-makineleri", label: "İş Makineleri" },
   { href: "/distributorlukler", label: "Distribütörlükler" },
+  { href: "/galeri", label: "Galeri" },
   { href: "/kurumsal", label: "Kurumsal" },
   { href: "/iletisim", label: "İletişim" },
 ] as const;
+
+/** Continents Hectare has delivered on, as stated by Hectare (shown as "4 kıta" across the site). */
+export const continentCount = 4;
+
+/** Figures supplied by Hectare for the first-visit intro card. */
+export const introFigures = { years: "30+", products: "247" } as const;
 
 export const trade = [
   {
@@ -56,6 +63,8 @@ export const trade = [
       "Niap",
       "Ramazan Karaşahin Agromilia",
       "Aqromarket Servis",
+      "AMET",
+      "Prime Cotton",
     ],
   },
   { country: "Bulgaristan", works: ["Animex", "Agrohol"] },

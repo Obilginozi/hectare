@@ -6,6 +6,7 @@ import { BrandLogo, PartnerLogo } from "@/components/BrandLogo";
 import { CorpCta } from "@/components/CorpCta";
 import { distributorships } from "@/lib/distributorships";
 import { PageHeader } from "@/components/PageHeader";
+import { InstitutionalRefs } from "@/components/InstitutionalRefs";
 import { TradeWorldMap } from "@/components/TradeWorldMap";
 import { useLocale } from "@/components/Locale";
 import { agriProducts } from "@/lib/agri-products";
@@ -83,7 +84,7 @@ export function Corporate() {
     <>
       <PageHeader
         crumbs={[{ href: "/", label: tr ? "Ana Sayfa" : "Home" }, { label: tr ? "Kurumsal" : "Corporate" }]}
-        eyebrow="Hectare AŞ · Hectare Foreign Trade"
+        eyebrow="Hectare AŞ · Hectare Agri"
         eyebrowLang="en"
         title={tr ? "Kurumsal" : "Corporate"}
         lede={
@@ -119,11 +120,11 @@ export function Corporate() {
             </h2>
             {(tr
               ? [
-                  "Hectare AŞ; tarım makineleri, traktörler, iş makineleri ve yedek parça alanlarında toptan tedarik ve dış ticaret yapan bir İstanbul şirketidir. Otuz yılı aşkın sektörel birikimimizi, Hectare Foreign Trade bünyesinde on yılı aşkın uluslararası ticaret deneyimimizle birleştiriyoruz.",
+                  "Hectare AŞ; tarım makineleri, traktörler, iş makineleri ve yedek parça alanlarında toptan tedarik ve dış ticaret yapan bir İstanbul şirketidir. Otuz yılı aşkın sektörel birikimimizi, Hectare Agri bünyesinde on yılı aşkın uluslararası ticaret deneyimimizle birleştiriyoruz.",
                   "Avrupa, Kafkasya, Orta Asya, Orta Doğu, Afrika ve Uzak Doğu'da 24 ülkede tarım holdingleri, agroparklar, distribütörler ve ekipman kiralama şirketleriyle çalışıyoruz. LEMKEN ve FIELDKING markalarının Türkiye, CNH'nin ise Cezayir distribütörlüğünü yürütüyor; New Holland traktör, iş makinesi ve hassas tarım ürünlerini tedarik ediyoruz.",
                 ]
               : [
-                  "Hectare AŞ is an Istanbul company in wholesale supply and foreign trade of agricultural machinery, tractors, construction equipment and spare parts. We combine more than thirty years of sector expertise with over a decade of international trade under Hectare Foreign Trade.",
+                  "Hectare AŞ is an Istanbul company in wholesale supply and foreign trade of agricultural machinery, tractors, construction equipment and spare parts. We combine more than thirty years of sector expertise with over a decade of international trade under Hectare Agri.",
                   "We work with agri-food holdings, agroparks, distributors and equipment rental companies in 24 countries across Europe, the Caucasus, Central Asia, the Middle East, Africa and the Far East. We are the Turkey distributor of LEMKEN and FIELDKING and the Algeria distributor of CNH, and we supply New Holland tractors, construction equipment and precision technology.",
                 ]
             ).map((p) => (
@@ -275,7 +276,7 @@ export function Corporate() {
       <section className="corp-section" id="ticaret">
         <div className="wrap">
           <div className="corp-section-head">
-            <p className="corp-eyebrow" lang="en">Hectare Foreign Trade</p>
+            <p className="corp-eyebrow" lang="en">Hectare Agri</p>
             <h2>{tr ? "Uluslararası ticaret ağımız" : "Our international trade network"}</h2>
             <p>
               {tr
@@ -309,8 +310,8 @@ export function Corporate() {
                             {info.text
                               ? info.text[lang]
                               : tr
-                                ? `${countryName(lang, item.country)} pazarında Hectare Foreign Trade ticaret ağında yer alan kurumsal iş ortağı.`
-                                : `Corporate partner in Hectare Foreign Trade's network in ${countryName(lang, item.country)}.`}
+                                ? `${countryName(lang, item.country)} pazarında Hectare Agri ticaret ağında yer alan kurumsal iş ortağı.`
+                                : `Corporate partner in Hectare Agri's network in ${countryName(lang, item.country)}.`}
                           </p>
                           {info.website ? (
                             <a href={info.website} target="_blank" rel="noreferrer">
@@ -336,6 +337,8 @@ export function Corporate() {
               </ul>
             </div>
           ) : null}
+
+          <InstitutionalRefs />
         </div>
       </section>
 

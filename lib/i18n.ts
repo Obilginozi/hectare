@@ -54,6 +54,7 @@ export const messages = {
 const nav: Record<string, Record<Lang, string>> = {
   "/": { tr: "Ana Sayfa", en: "Home" },
   "/kurumsal": { tr: "Kurumsal", en: "Corporate" },
+  "/galeri": { tr: "Galeri", en: "Gallery" },
   "/urunler": { tr: "Ürünler", en: "Products" },
   "/traktorler": { tr: "Traktörler", en: "Tractors" },
   "/is-makineleri": { tr: "İş Makineleri", en: "Heavy Equipment" },
@@ -141,6 +142,7 @@ const countries: Record<string, string> = {
   Mısır: "Egypt",
   Kazakistan: "Kazakhstan",
   Japonya: "Japan",
+  Cezayir: "Algeria",
 };
 
 const titles: Record<string, Record<Lang, string>> = {
@@ -163,6 +165,7 @@ const titles: Record<string, Record<Lang, string>> = {
     en: "Machinery Export & Shipping | Hectare AŞ",
   },
   "/iletisim": { tr: "İletişim | Hectare AŞ", en: "Contact | Hectare AŞ" },
+  "/galeri": { tr: "Galeri | Hectare AŞ", en: "Gallery | Hectare AŞ" },
   "/yasal/iptal-ve-iade": {
     tr: "İptal ve İade Koşulları | Hectare AŞ",
     en: "Cancellation and Returns | Hectare AŞ",

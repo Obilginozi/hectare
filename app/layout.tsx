@@ -5,6 +5,7 @@ import { BottomBar } from "@/components/BottomBar";
 import { LocaleProvider, SkipLink } from "@/components/Locale";
 import { Navigation } from "@/components/Navigation";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { IntroOverlay } from "@/components/IntroOverlay";
 import { company, trade } from "@/lib/content";
 import { countryName } from "@/lib/i18n";
 import {
@@ -121,7 +122,7 @@ const jsonLd = {
       "@id": organizationId,
       name: company.name,
       legalName: "Hectare AŞ",
-      alternateName: ["Hectare", "Hectare Foreign Trade"],
+      alternateName: ["Hectare", "Hectare Agri"],
       url: siteOrigin,
       logo: {
         "@type": "ImageObject",
@@ -195,6 +196,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
           {children}
           <BottomBar />
           <WhatsAppFloat />
+          <IntroOverlay />
         </LocaleProvider>
         <script
           type="application/ld+json"

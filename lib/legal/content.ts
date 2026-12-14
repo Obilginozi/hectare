@@ -2,7 +2,7 @@ import type { LegalPage } from "@/lib/legal/types";
 import { company } from "@/lib/content";
 
 const seller = {
-  name: "Hectare AŞ · Hectare Foreign Trade",
+  name: "Hectare AŞ · Hectare Agri",
   address: `${company.street}, ${company.locality} / ${company.region}`,
   email: company.email,
   phone: company.phoneDisplay,
@@ -212,8 +212,8 @@ export const legalPages: LegalPage[] = [
       en: "Privacy Policy",
     },
     intro: {
-      tr: "Bu gizlilik ve güvenlik politikası, Hectare Foreign Trade’e ait internet sitesinin kullanımı sırasında kişisel verilerin nasıl işlendiğini açıklar.",
-      en: "This privacy and security policy explains how personal data is processed when using the Hectare Foreign Trade website.",
+      tr: "Bu gizlilik ve güvenlik politikası, Hectare Agri’ye ait internet sitesinin kullanımı sırasında kişisel verilerin nasıl işlendiğini açıklar.",
+      en: "This privacy and security policy explains how personal data is processed when using the Hectare Agri website.",
     },
     blocks: {
       tr: [
@@ -312,8 +312,8 @@ export const legalPages: LegalPage[] = [
       en: "Protection of Personal Data",
     },
     intro: {
-      tr: "Hectare Foreign Trade olarak kişisel verilerinizin 6698 sayılı Kişisel Verilerin Korunması Kanunu’na uygun işlenmesi ve muhafazasına önem veriyoruz.",
-      en: "As Hectare Foreign Trade we attach importance to processing and safeguarding your personal data in accordance with Law No. 6698.",
+      tr: "Hectare Agri olarak kişisel verilerinizin 6698 sayılı Kişisel Verilerin Korunması Kanunu’na uygun işlenmesi ve muhafazasına önem veriyoruz.",
+      en: "As Hectare Agri we attach importance to processing and safeguarding your personal data in accordance with Law No. 6698.",
     },
     blocks: {
       tr: [

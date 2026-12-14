@@ -26,7 +26,7 @@ export const ogImagePath = withBase(ogImages.default);
 
 export const siteKeywords = [
   "Hectare AŞ",
-  "Hectare Foreign Trade",
+  "Hectare Agri",
   "tarım makineleri",
   "iş makineleri",
   "New Holland traktör",

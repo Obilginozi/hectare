@@ -78,7 +78,7 @@ export function Contact() {
     <>
       <PageHeader
         crumbs={[{ href: "/", label: tr ? "Ana Sayfa" : "Home" }, { label: tr ? "İletişim" : "Contact" }]}
-        eyebrow="Hectare AŞ · Hectare Foreign Trade"
+        eyebrow="Hectare AŞ · Hectare Agri"
         eyebrowLang="en"
         title={tr ? "İletişim" : "Contact"}
         lede={
@@ -187,7 +187,7 @@ export function Contact() {
             <p className="ct-office-eyebrow">{tr ? "Genel merkez" : "Head office"}</p>
             <p className="ct-office-name">
               {company.name}
-              <span>Hectare Foreign Trade</span>
+              <span>Hectare Agri</span>
             </p>
             <address>
               {address.map((line) => (

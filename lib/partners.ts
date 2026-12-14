@@ -23,7 +23,14 @@
  *                          (site header, white vector; used on dark backgrounds)
  *   rbauto-white.png       https://www.rbauto.ru/upload/webp/100/local/templates/rbauto-common/images/RBA-Logo-1993-White-810x110.webp
  *                          (site header, white; rbauto.png is the same logo on a dark tile for light backgrounds)
- * Prime Cotton is shown next to MKT at Hectare's request (Prime Cotton is MKT's cotton company).
+ * Correction from Hectare (2026-12-14): the grey/orange logo first filed as mkt.png belongs to AMET
+ *   (Azerbaijan), now amet.png; MKT has no official logo online (shown as text); Prime Cotton
+ *   (primecotton.az, Azerbaijan) is a separate partner.
+ *   altair.png             https://altair-ak.ru/local/templates/main/images/logo.png (ГК «Альтаир», confirmed by Hectare)
+ * Institutional references (emblems from official government sites):
+ *   gov-sierra-leone.png   https://maf.gov.sl/wp-content/uploads/2026/06/cropped-pngegg.png (national coat of arms)
+ *   gov-chad.png           https://presidence.td/wp-content/uploads/2020/10/logoTchad-1.png (national coat of arms)
+ *   gov-mauritania.png     national emblem cropped from https://www.agriculture.gov.mr/sites/default/files/2024-08/mdr22024.png
  * Added 2026-12-14 from the sites Hectare named (or found by search and checked against name + country):
  *   tpas.svg               https://www.tpas.ru/img/Logo.svg (ГК «Техпортавтосервис», replaces "St. Petersburg İllia")
  *   pj-condellis.svg       https://www.pjc.gr/wp-content/themes/vg-twig/assets/img/logo.svg + logo--text.svg (joined)
@@ -36,7 +43,7 @@
  *   bestkop.png            https://www.bestkop.pl/images/logo.png (only size the site serves)
  *   rold.png / -white      https://www.roldmaskinhandel.dk/wp-content/uploads/2019/11/RMH-LOGO-lille.png and RMH-LOGO-hvid2
  *   topfield.png           Facebook page og:image of facebook.com/topfield.palestint (round crop)
- * Still without a logo: Agrohol (agrohol.com down), Altair (site to be confirmed by Hectare),
+ * Still without a logo: Agrohol (agrohol.com down), MKT,
  *   FutureBud International (futurebud.co.jp only serves a 53 px emblem).
  */
 export type Logo = {
@@ -190,14 +197,30 @@ export const partnerInfo: Record<string, PartnerInfo> = {
       "Azerbaycan'da tarım makineleri yedek parça tedarik ve dağıtımı alanında çalışan iş ortağımız.",
       "Our partner for agricultural machinery spare parts supply and distribution in Azerbaijan.",
     ),
-    logo: { src: "/media/logos/mkt.png", width: 222, height: 60, keep: true },
-    extraLogo: {
-      src: "/media/logos/prime-cotton.png",
-      dark: "/media/logos/prime-cotton-white.svg",
-      width: 329,
-      height: 75,
-      alt: "Prime Cotton",
-    },
+  },
+  AMET: {
+    sector: trade,
+    logo: { src: "/media/logos/amet.png", width: 222, height: 60, keep: true },
+  },
+  "Prime Cotton": {
+    sector: l("Pamuk üretimi", "Cotton production"),
+    website: "https://www.primecotton.az",
+    logo: { src: "/media/logos/prime-cotton.png", dark: "/media/logos/prime-cotton-white.svg", width: 329, height: 75 },
+  },
+  Altair: {
+    display: "Altair (Альтаир)",
+    sector: l("Tarım makineleri satış ve servis", "Agricultural machinery sales and service"),
+    text: l(
+      "Rusya'nın güneyinde, Rostov merkezli tarım makineleri satış, servis ve yedek parça grubu.",
+      "Rostov-based agricultural machinery sales, service and spare parts group in southern Russia.",
+    ),
+    website: "https://altair-ak.ru",
+    logo: { src: "/media/logos/altair.png", width: 627, height: 126 },
+  },
+  CNH: {
+    sector: l("Distribütörlük · Cezayir", "Distributorship · Algeria"),
+    website: "https://www.cnh.com",
+    logo: { src: "/media/logos/cnh.png", dark: "/media/logos/cnh-white.png", width: 719, height: 240 },
   },
   "Ramazan Karaşahin Agromilia": {
     display: "Agromila",
@@ -267,3 +290,30 @@ export const partnerInfo: Record<string, PartnerInfo> = {
 export function partnerOf(name: string): PartnerInfo {
   return partnerInfo[name] ?? { sector: trade };
 }
+
+/** Shown first, in this order, wherever partner logos are listed (Hectare's request). */
+export const referencePriority = ["CNH", "Lemken", "Fieldking", "Cigs", "Copenhagen Global"] as const;
+
+/** Government bodies Hectare has worked with (Kurumsal Referanslar). Names as on official sites. */
+export const institutionalRefs = [
+  {
+    country: "Sierra Leone",
+    name: l("Tarım ve Gıda Güvenliği Bakanlığı", "Ministry of Agriculture and Food Security"),
+    official: "Ministry of Agriculture and Food Security",
+    website: "https://maf.gov.sl",
+    logo: { src: "/media/logos/gov-sierra-leone.png", width: 393, height: 320, keep: true },
+  },
+  {
+    country: "Çad",
+    name: l("Tarım Bakanlığı", "Ministry of Agriculture"),
+    official: "Ministère de l'Agriculture",
+    logo: { src: "/media/logos/gov-chad.png", width: 287, height: 251, keep: true },
+  },
+  {
+    country: "Moritanya",
+    name: l("Tarım ve Gıda Egemenliği Bakanlığı", "Ministry of Agriculture and Food Sovereignty"),
+    official: "Ministère de l'Agriculture et de la Souveraineté Alimentaire",
+    website: "https://www.agriculture.gov.mr",
+    logo: { src: "/media/logos/gov-mauritania.png", width: 158, height: 143, keep: true },
+  },
+] as const;

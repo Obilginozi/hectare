@@ -350,8 +350,8 @@ export function TradeWorldMap() {
                       {p.text
                         ? p.text[lang]
                         : tr
-                          ? `${active.name} pazarında Hectare Foreign Trade ticaret ağında yer alan kurumsal iş ortağı.`
-                          : `Corporate partner in Hectare Foreign Trade's network in ${active.name}.`}
+                          ? `${active.name} pazarında Hectare Agri ticaret ağında yer alan kurumsal iş ortağı.`
+                          : `Corporate partner in Hectare Agri's network in ${active.name}.`}
                     </p>
                     {p.website ? (
                       <a href={p.website} target="_blank" rel="noreferrer">
@@ -364,8 +364,8 @@ export function TradeWorldMap() {
             ) : (
               <p className="trade-map-card-text">
                 {tr
-                  ? "Hectare Foreign Trade ihracat ve tedarik ağında yer alan pazar."
-                  : "A market within Hectare Foreign Trade's export and supply network."}
+                  ? "Hectare Agri ihracat ve tedarik ağında yer alan pazar."
+                  : "A market within Hectare Agri's export and supply network."}
               </p>
             )}
           </div>

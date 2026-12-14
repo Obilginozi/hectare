@@ -28,8 +28,8 @@ export function BottomBar() {
   };
   const blurb =
     lang === "en"
-      ? "More than thirty years in agricultural and construction machinery. More than ten years of international trade with Hectare Foreign Trade."
-      : "Otuz yılı aşkın tarım ve iş makineleri tecrübesi. Hectare Foreign Trade ile on yılı aşkın uluslararası ticaret.";
+      ? "More than thirty years in agricultural and construction machinery. More than ten years of international trade with Hectare Agri."
+      : "Otuz yılı aşkın tarım ve iş makineleri tecrübesi. Hectare Agri ile on yılı aşkın uluslararası ticaret.";
 
   const labelFor = (href: string, fallback: string) =>
     footerExtra[href]?.[lang] ?? navName(lang, href, fallback);
@@ -115,7 +115,7 @@ export function BottomBar() {
         <div className="wrap ft-bottom-row">
           <p>
             © {year} {company.name} ·{" "}
-            <span lang="en">Hectare Foreign Trade</span>.{" "}
+            <span lang="en">Hectare Agri</span>.{" "}
             {tr ? "Tüm hakları saklıdır." : "All rights reserved."}
           </p>
           <a

@@ -20,6 +20,9 @@ import { agriProducts } from "@/lib/agri-products";
 import { TradeWorldMap } from "@/components/TradeWorldMap";
 import { ProductionBand } from "@/components/ProductionBand";
 import { partnerOf } from "@/lib/partners";
+import { orderedReferences } from "@/lib/references";
+import { InstitutionalRefs } from "@/components/InstitutionalRefs";
+import { GalleryTeaser } from "@/components/Gallery";
 import { countryName, groupName, navName } from "@/lib/i18n";
 import { withBase } from "@/lib/paths";
 
@@ -181,18 +184,14 @@ export function Home() {
             </ul>
             <TradeWorldMap />
             <ul className="home-partner-strip">
-              {named.flatMap((item) =>
-                item.works.map((name) => {
-                  const info = partnerOf(name);
-                  return (
-                    <li key={`${item.country}-${name}`}>
-                      {info.logo ? <PartnerLogo info={info} alt={info.display ?? name} className="home-strip-logo" /> : <strong>{info.display ?? name}</strong>}
-                      <span>{countryName(lang, item.country)}</span>
-                    </li>
-                  );
-                }),
-              )}
+              {orderedReferences.map((r) => (
+                <li key={r.key}>
+                  {r.info.logo ? <PartnerLogo info={r.info} alt={r.name} className="home-strip-logo" /> : <strong>{r.name}</strong>}
+                  <span>{countryName(lang, r.country)}</span>
+                </li>
+              ))}
             </ul>
+            <InstitutionalRefs />
             <div className="action-row">
               <Link className="btn btn-dark" href="/kurumsal#ticaret">
                 {tr ? "İş Ortaklarımızı Tanıyın" : "Meet Our Partners"}
@@ -204,7 +203,7 @@ export function Home() {
         <section className="section home-intro">
           <div className="wrap co-about">
             <div className="co-about-copy">
-              <p className="corp-eyebrow" lang="en">Hectare AŞ · Hectare Foreign Trade</p>
+              <p className="corp-eyebrow" lang="en">Hectare AŞ · Hectare Agri</p>
               <h2>
                 {tr
                   ? "Tarım ve iş makinelerinde uluslararası ölçekte tedarik ortağınız"
@@ -373,6 +372,8 @@ export function Home() {
           </div>
         </section>
 
+        <GalleryTeaser />
+
         <section className="section" id="distributorlukler">
           <div className="wrap">
             <div className="section-head">
@@ -402,9 +403,17 @@ export function Home() {
                       ? "LEMKEN, 240 yılı aşkın süredir faaliyet gösteren bir tarım makineleri markasıdır. Markanın Türkiye distribütörlüğü, 2022 yılından bu yana Hectare AŞ tarafından yürütülmektedir."
                       : "LEMKEN is an agricultural machinery brand with more than 240 years of history. Since 2022, Hectare AŞ has held its Turkey distributorship."}
                   </p>
-                  <Link className="btn btn-dark" href="/distributorlukler#lemken">
-                    {t.view}
-                  </Link>
+                  <div className="brand-card-actions">
+                    <Link className="btn btn-dark" href="/distributorlukler#lemken">
+                      {t.view}
+                    </Link>
+                    <a className="btn btn-ghost-dark" href="https://lemken.com/en-en/agricultural-machines" target="_blank" rel="noopener noreferrer">
+                      {tr ? "Ürün gamı" : "Product range"} ↗
+                    </a>
+                    <a className="btn btn-ghost-dark" href="https://lemken.com/" target="_blank" rel="noopener noreferrer" lang="en">
+                      lemken.com ↗
+                    </a>
+                  </div>
                 </div>
               </article>
               <article className="brand-card">
@@ -425,9 +434,17 @@ export function Home() {
                       ? "FIELDKING, 1978 yılında kurulmuş bir tarım ekipmanı üreticisidir. Markanın Türkiye distribütörlüğü, 2022 yılından bu yana Hectare AŞ tarafından yürütülmektedir. ISO 9001:2008 sertifikası FIELDKING’e aittir."
                       : "FIELDKING is an agricultural equipment manufacturer founded in 1978. Since 2022, Hectare AŞ has held its Turkey distributorship. The ISO 9001:2008 certification belongs to FIELDKING."}
                   </p>
-                  <Link className="btn btn-dark" href="/distributorlukler#fieldking">
-                    {t.view}
-                  </Link>
+                  <div className="brand-card-actions">
+                    <Link className="btn btn-dark" href="/distributorlukler#fieldking">
+                      {t.view}
+                    </Link>
+                    <a className="btn btn-ghost-dark" href="https://www.fieldking.com/product-portfolio/" target="_blank" rel="noopener noreferrer">
+                      {tr ? "Ürün gamı" : "Product range"} ↗
+                    </a>
+                    <a className="btn btn-ghost-dark" href="https://www.fieldking.com/" target="_blank" rel="noopener noreferrer" lang="en">
+                      fieldking.com ↗
+                    </a>
+                  </div>
                 </div>
               </article>
               <article className="brand-card">

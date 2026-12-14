@@ -130,8 +130,13 @@ export function Distributorships() {
                     {l.label[lang]}
                   </Link>
                 ))}
+                {d.range ? (
+                  <a className="btn btn-primary" href={d.range.href} target="_blank" rel="noopener noreferrer">
+                    {d.range.label[lang]} ↗
+                  </a>
+                ) : null}
                 <a className="btn btn-ghost-dark" href={d.site.href} target="_blank" rel="noopener noreferrer">
-                  {d.site.label} ↗
+                  {tr ? "Resmi site" : "Official site"}: <span lang="en">{d.site.label}</span> ↗
                 </a>
               </div>
             </div>
