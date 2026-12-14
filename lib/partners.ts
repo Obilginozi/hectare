@@ -24,10 +24,20 @@
  *   rbauto-white.png       https://www.rbauto.ru/upload/webp/100/local/templates/rbauto-common/images/RBA-Logo-1993-White-810x110.webp
  *                          (site header, white; rbauto.png is the same logo on a dark tile for light backgrounds)
  * Prime Cotton is shown next to MKT at Hectare's request (Prime Cotton is MKT's cotton company).
- * Still without a logo:
- *   Agrohol, Bestkop, St. Petersburg İllia, United Industrial, Altair,
- *   Smirlakis, Condaallis, Alcar, İmac, Utirom (utirom.ro does not resolve), Rold Maskinhandel,
- *   Futurebud.
+ * Added 2026-12-14 from the sites Hectare named (or found by search and checked against name + country):
+ *   tpas.svg               https://www.tpas.ru/img/Logo.svg (ГК «Техпортавтосервис», replaces "St. Petersburg İllia")
+ *   pj-condellis.svg       https://www.pjc.gr/wp-content/themes/vg-twig/assets/img/logo.svg + logo--text.svg (joined)
+ *   alcar.svg              https://www.alcarsrl.it/wp-content/uploads/2016/04/alcar_logo_sticky-1.svg
+ *   imac.png               https://imac-rondelli.it/wp-content/uploads/thegem/logos/logo_ac3b7e0d3f8f829388d879b9effed0ae_2x.png
+ *                          (40th-anniversary badge cropped off)
+ *   utirom.png / -white    https://utirom.ro/wp-content/uploads/2024/02/utirom.png-1-1.webp and the site's white header logo
+ *   smirlakis.svg          https://www.smirlakis.gr/logo.svg
+ *   united-industrial.svg  https://unitedindustrial.ru/i/t/Logo.svg
+ *   bestkop.png            https://www.bestkop.pl/images/logo.png (only size the site serves)
+ *   rold.png / -white      https://www.roldmaskinhandel.dk/wp-content/uploads/2019/11/RMH-LOGO-lille.png and RMH-LOGO-hvid2
+ *   topfield.png           Facebook page og:image of facebook.com/topfield.palestint (round crop)
+ * Still without a logo: Agrohol (agrohol.com down), Altair (site to be confirmed by Hectare),
+ *   FutureBud International (futurebud.co.jp only serves a 53 px emblem).
  */
 export type Logo = {
   src: string;
@@ -54,6 +64,68 @@ const l = (tr: string, en: string) => ({ tr, en });
 const trade = l("Ticari iş ortağı", "Trade partner");
 
 export const partnerInfo: Record<string, PartnerInfo> = {
+  TPAS: {
+    display: "TPAS (Техпортавтосервис)",
+    sector: l("İş ve yol makineleri bayisi", "Construction and road machinery dealer"),
+    text: l(
+      "St. Petersburg merkezli ГК «Техпортавтосервис»; 2020'den bu yana SANY'nin resmi bayisi.",
+      "St Petersburg-based group TehPortAvtoServis; an official SANY dealer since 2020.",
+    ),
+    website: "https://www.tpas.ru",
+    logo: { src: "/media/logos/tpas.svg", width: 239, height: 29 },
+  },
+  "PJ Condellis SA": {
+    sector: trade,
+    website: "https://www.pjc.gr",
+    logo: { src: "/media/logos/pj-condellis.svg", width: 590, height: 80 },
+  },
+  Alcar: {
+    display: "Alcar Srl",
+    sector: l("Tarım makineleri yedek parçaları", "Agricultural machinery spare parts"),
+    website: "https://www.alcarsrl.it",
+    logo: { src: "/media/logos/alcar.svg", width: 124, height: 39 },
+  },
+  "IMAC Rondelli": {
+    sector: l("Patates ve soğan makineleri üreticisi", "Potato and onion machinery manufacturer"),
+    text: l(
+      "Budrio (Bologna) merkezli; 40 yılı aşkın süredir İtalya'da patates ve soğan hasat, dikim ve bakım makineleri tasarlar ve üretir.",
+      "Based in Budrio (Bologna); has designed and built potato and onion harvesting, planting and care machinery in Italy for over 40 years.",
+    ),
+    website: "https://imac-rondelli.it",
+    logo: { src: "/media/logos/imac.png", width: 400, height: 121 },
+  },
+  Smirlakis: {
+    sector: l("Tarım makineleri", "Agricultural machinery"),
+    website: "https://www.smirlakis.gr",
+    logo: { src: "/media/logos/smirlakis.svg", width: 255, height: 45 },
+  },
+  "United Industrial": {
+    sector: l("Tarım makineleri distribütörü", "Agricultural machinery distributor"),
+    text: l(
+      "Rusya'da Case IH, New Holland ve McCormick tarım makinelerinin distribütörü; orijinal yedek parça tedariki yapar.",
+      "Distributor of Case IH, New Holland and McCormick agricultural equipment in Russia, with original spare parts supply.",
+    ),
+    website: "https://unitedindustrial.ru",
+    logo: { src: "/media/logos/united-industrial.svg", width: 1405, height: 378 },
+  },
+  Bestkop: {
+    sector: l("İş makineleri satışı", "Construction machinery sales"),
+    website: "https://www.bestkop.pl",
+    logo: { src: "/media/logos/bestkop.png", width: 178, height: 28 },
+  },
+  "Rold Maskinhandel": {
+    sector: l("İkinci el makine satışı ve kiralama", "Used machinery sales and rental"),
+    website: "https://www.roldmaskinhandel.dk",
+    logo: { src: "/media/logos/rold.png", dark: "/media/logos/rold-white.png", width: 483, height: 300 },
+  },
+  "FutureBud International": {
+    sector: trade,
+    website: "https://www.futurebud.co.jp/en/",
+  },
+  "Top Field Agricultural Co": {
+    sector: trade,
+    logo: { src: "/media/logos/topfield.png", width: 300, height: 300, keep: true },
+  },
   "Afqan Grup": {
     display: "Afgan Holding",
     sector: trade,
@@ -168,7 +240,9 @@ export const partnerInfo: Record<string, PartnerInfo> = {
       "Romanya'da Hitachi iş makineleri ile Terex Finlay ve Ecotec kırma-eleme ekipmanlarının yetkili distribütörü; satış, yedek parça ve servis hizmeti verir.",
       "Authorised Romanian distributor of Hitachi construction equipment and Terex Finlay and Ecotec crushing and screening plant, with sales, parts and service.",
     ),
+    display: "Utirom Invest",
     website: "https://www.utirom.ro",
+    logo: { src: "/media/logos/utirom.png", dark: "/media/logos/utirom-white.png", width: 836, height: 200 },
   },
   Lemken: {
     sector: l("Tarım makineleri üreticisi", "Agricultural machinery manufacturer"),

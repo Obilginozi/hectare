@@ -63,12 +63,12 @@ export const trade = [
   { country: "Polonya", works: ["Tomar", "Bestkop", "K M Rent"] },
   {
     country: "Rusya",
-    works: ["St. Petersburg İllia", "RB Auto", "United Industrial", "Altair"],
+    works: ["TPAS", "RB Auto", "United Industrial", "Altair"],
   },
-  { country: "Yunanistan", works: ["Smirlakis", "Condaallis"] },
-  { country: "İtalya", works: ["Alcar", "İmac"] },
+  { country: "Yunanistan", works: ["Smirlakis", "PJ Condellis SA"] },
+  { country: "İtalya", works: ["Alcar", "IMAC Rondelli"] },
   { country: "Romanya", works: ["Utirom"] },
-  { country: "Filistin", works: [] },
+  { country: "Filistin", works: ["Top Field Agricultural Co"] },
   { country: "Irak", works: [] },
   { country: "Gürcistan", works: ["GT Group"] },
   { country: "Almanya", works: ["Lemken"] },
@@ -83,7 +83,7 @@ export const trade = [
   { country: "Fas", works: [] },
   { country: "Mısır", works: [] },
   { country: "Kazakistan", works: [] },
-  { country: "Japonya", works: ["Futurebud", "Cigs"] },
+  { country: "Japonya", works: ["FutureBud International", "Cigs"] },
 ] as const;
 
 /** Footer: primary + legal context pages linked from kurumsal anchors where useful */
