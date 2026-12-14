@@ -14,7 +14,7 @@
  * Logos supplied by Hectare (sent by the company, 2026-12-14; white backgrounds made transparent).
  * No larger or vector version of the same logo was found on an official site for these:
  *   azersun-hectare.png, afgan-holding.png, aqropark-azerbaycan.png (Ağsu Agropark),
- *   copenhagen-global.png, prime-cotton.png (colour), and mkt.png / niab.png (kept as tiles with
+ *   copenhagen-global.png, tomar.png, prime-cotton.png (colour), and mkt.png / niab.png (kept as tiles with
  *   their own background).
  * Same logos, taken in higher quality from the companies' own sites, 2026-12-14:
  *   jics.png               https://www.jics.or.jp/images/jics-logo.png (601 px; Hectare's copy was 207 px)
@@ -23,7 +23,7 @@
  *                          (site header, white vector; used on dark backgrounds)
  * Prime Cotton is shown next to MKT at Hectare's request (Prime Cotton is MKT's cotton company).
  * Still without a logo:
- *   Agrohol, Tomar, Bestkop, St. Petersburg İllia, RB Auto, United Industrial, Altair,
+ *   Agrohol, Bestkop, St. Petersburg İllia, RB Auto, United Industrial, Altair,
  *   Smirlakis, Condaallis, Alcar, İmac, Utirom (utirom.ro does not resolve), Rold Maskinhandel,
  *   Futurebud.
  */
@@ -71,6 +71,10 @@ export const partnerInfo: Record<string, PartnerInfo> = {
     ),
     website: "https://agromarket.az",
     logo: { src: "/media/logos/aqromarket-servis.png", width: 249, height: 109 },
+  },
+  Tomar: {
+    sector: trade,
+    logo: { src: "/media/logos/tomar.png", width: 241, height: 300 },
   },
   "Copenhagen Global": {
     sector: trade,
