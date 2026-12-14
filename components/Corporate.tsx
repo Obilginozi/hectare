@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { BrandLogo } from "@/components/BrandLogo";
 import { CorpCta } from "@/components/CorpCta";
+import { distributorships } from "@/lib/distributorships";
 import { PageHeader } from "@/components/PageHeader";
 import { TradeWorldMap } from "@/components/TradeWorldMap";
 import { useLocale } from "@/components/Locale";
@@ -253,6 +255,9 @@ export function Corporate() {
                   <Image src={withBase(b.image)} alt={b.name} fill sizes="(max-width: 800px) 100vw, 40vw" />
                 </div>
                 <div>
+                  {distributorships.find((d) => d.name === b.name) ? (
+                    <BrandLogo logo={distributorships.find((d) => d.name === b.name)!.logo} alt="" className="card-brand-logo" />
+                  ) : null}
                   <h3>{b.name}</h3>
                   <p>{b.text}</p>
                 </div>
@@ -297,6 +302,7 @@ export function Corporate() {
                         </button>
                         <div className="co-partner-card" role="tooltip" id={id}>
                           <p className="co-partner-country">{countryName(lang, item.country)}</p>
+                          {info.logo ? <BrandLogo logo={info.logo} alt="" className="card-partner-logo" /> : null}
                           <h4>{shown}</h4>
                           <p className="co-partner-sector">{info.sector[lang]}</p>
                           <p>

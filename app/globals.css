@@ -6297,3 +6297,22 @@ article.corp-card {
   .home-hero-refs-track li { padding: 0.55rem 0.9rem; }
   .home-hero-tabs button { padding: 0.55rem 0.5rem 0.65rem; }
 }
+
+/* ---------- Company logos ---------- */
+.brand-logo { display: block; width: auto; height: var(--logo-h, 2rem); max-width: var(--logo-w, 10rem); object-fit: contain; object-position: left center; }
+.brand-logo--mono { filter: brightness(0) invert(1); }
+.home-hero-refs-logo { --logo-h: 1.35rem; --logo-w: 6.5rem; align-self: center; }
+.home-hero-refs-track li { align-items: center; }
+.home-featured-logo { --logo-h: 2.25rem; --logo-w: 9rem; margin: 0.5rem 0 0.4rem; }
+.home-strip-logo { --logo-h: 1.4rem; --logo-w: 7rem; }
+.card-brand-logo { --logo-h: 1.9rem; --logo-w: 9rem; margin-bottom: 0.7rem; }
+.card-partner-logo { --logo-h: 1.6rem; --logo-w: 8rem; margin: 0.35rem 0 0.25rem; }
+.ds-overview-logo { --logo-h: 2.1rem; --logo-w: 11rem; margin: 0.15rem 0; }
+.ds-brand-logo { --logo-h: 3.2rem; --logo-w: 17rem; margin: 1.2rem 0 0.6rem; }
+@media (max-width: 760px) {
+  .home-hero-refs-logo { --logo-h: 1.2rem; --logo-w: 5.5rem; }
+}
+.brand-logo[data-shape="square"] { height: calc(var(--logo-h, 2rem) * 1.45); }
+.home-hero-refs-logo[data-shape="square"] { height: 1.85rem; }
+.home-featured-logo-box { display: flex; align-items: center; height: 3.4rem; margin: 0.5rem 0 0.35rem; }
+.home-featured-logo-box .home-featured-logo { margin: 0; }

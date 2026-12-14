@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "@/components/Locale";
 import { trade } from "@/lib/content";
 import { countryName } from "@/lib/i18n";
+import { BrandLogo } from "@/components/BrandLogo";
 import { partnerOf, type PartnerInfo } from "@/lib/partners";
 import { worldLandPath } from "@/lib/world-map-path";
 
@@ -342,6 +343,7 @@ export function TradeWorldMap() {
               <ul className="trade-map-card-partners">
                 {active.partners.map((p) => (
                   <li key={p.name}>
+                    {p.logo ? <BrandLogo logo={p.logo} alt="" className="card-partner-logo" /> : null}
                     <strong>{p.name}</strong>
                     <span className="trade-map-card-sector">{p.sector[lang]}</span>
                     <p>

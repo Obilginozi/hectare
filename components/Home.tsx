@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { HomeCatalogRail } from "@/components/HomeCatalogRail";
 import { LaneVideo } from "@/components/LaneVideo";
+import { BrandLogo } from "@/components/BrandLogo";
+import { distributorships } from "@/lib/distributorships";
 import { HomeHero } from "@/components/HomeHero";
 import { useLocale } from "@/components/Locale";
 import { catalogGroups, categoriesIn } from "@/lib/catalog";
@@ -34,6 +36,8 @@ const homeGroups = [...catalogGroups]
   .sort((a, b) => b.productCount - a.productCount || b.categories.length - a.categories.length);
 
 const homeTractorSeries = tractorSeries.slice(0, 8);
+
+const distLogo = Object.fromEntries(distributorships.map((d) => [d.id, d.logo]));
 
 export function Home() {
   const { lang, t } = useLocale();
@@ -167,6 +171,7 @@ export function Home() {
               {featured.map((f) => (
                 <li key={f.key}>
                   <p className="home-featured-country">{countryName(lang, f.country!)}</p>
+                  <span className="home-featured-logo-box">{f.info.logo ? <BrandLogo logo={f.info.logo} alt="" className="home-featured-logo" /> : null}</span>
                   <h3>{f.info.display ?? f.key}</h3>
                   <p className="home-featured-sector">{f.info.sector[lang]}</p>
                   <p>{f.info.text![lang]}</p>
@@ -181,7 +186,7 @@ export function Home() {
                   const info = partnerOf(name);
                   return (
                     <li key={`${item.country}-${name}`}>
-                      <strong>{info.display ?? name}</strong>
+                      {info.logo ? <BrandLogo logo={info.logo} alt={info.display ?? name} className="home-strip-logo" /> : <strong>{info.display ?? name}</strong>}
                       <span>{countryName(lang, item.country)}</span>
                     </li>
                   );
@@ -390,6 +395,7 @@ export function Home() {
                 </div>
                 <div className="brand-card-copy">
                   <p className="brand-card-country">{tr ? "Türkiye distribütörü" : "Turkey distributor"}</p>
+                  <BrandLogo logo={distLogo.lemken} alt="" className="card-brand-logo" />
                   <h3>LEMKEN</h3>
                   <p>
                     {tr
@@ -412,6 +418,7 @@ export function Home() {
                 </div>
                 <div className="brand-card-copy">
                   <p className="brand-card-country">{tr ? "Türkiye distribütörü" : "Turkey distributor"}</p>
+                  <BrandLogo logo={distLogo.fieldking} alt="" className="card-brand-logo" />
                   <h3>FIELDKING</h3>
                   <p>
                     {tr
@@ -434,6 +441,7 @@ export function Home() {
                 </div>
                 <div className="brand-card-copy">
                   <p className="brand-card-country">{tr ? "Cezayir distribütörü" : "Algeria distributor"}</p>
+                  <BrandLogo logo={distLogo.cnh} alt="" className="card-brand-logo" />
                   <h3>CNH</h3>
                   <p>
                     {tr

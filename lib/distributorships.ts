@@ -22,9 +22,17 @@
  *       spanning 160,000 sqm; ISO 9001:2008; head office Karnal, Haryana, India;
  *       product range (rotary tillers, disc harrows, ridgers, trailers, power harrows …)
  *
+ * Logos (public/media/logos/), from each brand's own website:
+ *   cnh.png / cnh-white.png  https://www.cnh.com/-/media/CNHi/cnhicorporate/Home-Page/media/CNH_RGB-AREA_TransparentBackground.png
+ *                            and CNH_WHITE_RGB-AREA_TransparentBackground.png (cnh.com header)
+ *   lemken.svg               https://lemken.com/_assets/839f43470577730fdfc90abed7c6b83d/images/Lemken_Logo_TAC_sRGB.svg
+ *   fieldking.png            https://www.fieldking.com/images/logo.webp
+ *
  * Hectare's own role (confirmed by Hectare): Turkey distributor of LEMKEN and FIELDKING
  * since 2022; Algeria distributor of CNH (no start year stated).
  */
+
+import type { Logo } from "@/lib/partners";
 
 export type Bi = { tr: string; en: string };
 
@@ -33,6 +41,7 @@ export type BrandFact = { value: Bi; label: Bi };
 export type Distributorship = {
   id: string;
   name: string;
+  logo: Logo;
   country: Bi;
   since?: string;
   origin: Bi;
@@ -53,6 +62,7 @@ export const distributorships: Distributorship[] = [
   {
     id: "cnh",
     name: "CNH",
+    logo: { src: "/media/logos/cnh.png", dark: "/media/logos/cnh-white.png", width: 719, height: 240 },
     country: { tr: "Cezayir", en: "Algeria" },
     origin: { tr: "Küresel · NYSE: CNH", en: "Global · NYSE: CNH" },
     image: "/media/home/hero-combine.jpg",
@@ -100,6 +110,7 @@ export const distributorships: Distributorship[] = [
   {
     id: "lemken",
     name: "LEMKEN",
+    logo: { src: "/media/logos/lemken.svg", width: 283, height: 43 },
     country: { tr: "Türkiye", en: "Turkey" },
     since: "2022",
     origin: { tr: "Alpen, Almanya · 1780'den beri", en: "Alpen, Germany · since 1780" },
@@ -142,6 +153,7 @@ export const distributorships: Distributorship[] = [
   {
     id: "fieldking",
     name: "FIELDKING",
+    logo: { src: "/media/logos/fieldking.png", width: 799, height: 186 },
     country: { tr: "Türkiye", en: "Turkey" },
     since: "2022",
     origin: { tr: "Karnal, Hindistan · 1978'den beri", en: "Karnal, India · since 1978" },

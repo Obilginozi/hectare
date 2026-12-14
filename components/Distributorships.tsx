@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
 import { CorpCta } from "@/components/CorpCta";
 import { PageHeader } from "@/components/PageHeader";
 import { useLocale } from "@/components/Locale";
@@ -69,7 +70,7 @@ export function Distributorships() {
                   {d.country[lang]}
                   {d.since ? ` · ${d.since}` : ""}
                 </span>
-                <strong>{d.name}</strong>
+                <BrandLogo logo={d.logo} alt={d.name} onDark className="ds-overview-logo" />
                 <span className="ds-overview-origin">{d.origin[lang]}</span>
               </a>
             </li>
@@ -95,7 +96,8 @@ export function Distributorships() {
                     ? `Hectare AŞ · ${d.country.tr} distribütörü${d.since ? ` (${d.since}'den beri)` : ""}`
                     : `Hectare AŞ · ${d.country.en} distributor${d.since ? ` since ${d.since}` : ""}`}
                 </p>
-                <h2 id={`${d.id}-title`}>{d.name}</h2>
+                <BrandLogo logo={d.logo} alt="" className="ds-brand-logo" />
+                <h2 id={`${d.id}-title`} className="sr-only">{d.name}</h2>
                 <p className="ds-origin">{d.origin[lang]}</p>
                 <p className="ds-tagline">{d.tagline[lang]}</p>
                 {d.story.map((p) => (
