@@ -39,6 +39,15 @@ export function BottomBar() {
       ? `${company.addressLines[0]}, ${company.addressLines[1]}, ${company.locality} / Istanbul`
       : `${company.addressLines[0]}, ${company.addressLines[1]}, ${company.addressLines[2]}`;
 
+  // Home first, then the rest shortest to longest; filled column by column
+  // (left column short labels, right column long ones) so both read tidily.
+  const pages = footerLinks
+    .map((link) => ({ href: link.href, label: labelFor(link.href, link.label) }))
+    .sort((a, b) =>
+      a.href === "/" ? -1 : b.href === "/" ? 1 : a.label.length - b.label.length,
+    );
+  const pageRows = Math.ceil(pages.length / 2);
+
   const year = new Date().getFullYear();
   const tr = lang !== "en";
 
@@ -58,14 +67,18 @@ export function BottomBar() {
 
         <div className="ft-col">
           <p className="ft-label">{t.pagesLabel}</p>
-          <nav aria-label={t.footerLabel} className="ft-pages">
-            {footerLinks.map((link) => (
+          <nav
+            aria-label={t.footerLabel}
+            className="ft-pages"
+            style={{ gridTemplateRows: `repeat(${pageRows}, auto)` }}
+          >
+            {pages.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={current(link.href)}
               >
-                {labelFor(link.href, link.label)}
+                {link.label}
               </Link>
             ))}
           </nav>
