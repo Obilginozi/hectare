@@ -58,6 +58,9 @@ export const gallery: GalleryCategory[] = [
       { src: "/media/gallery/tedarik-hectare-rotatiller.jpg", alt: l("Hectare markalı rotatiller, sevkiyat öncesi", "Hectare branded rotary tiller before dispatch") },
       { src: "/media/gallery/tedarik-hectare-ilaclama.jpg", alt: l("Hectare markalı ilaçlama makinesi", "Hectare branded sprayer"), position: "center 40%" },
       { src: "/media/gallery/tedarik-hectare-rotovator.jpg", alt: l("Hectare markalı toprak frezesi", "Hectare branded rotary cultivator") },
+      { src: "/media/gallery/tedarik-hectare-hassas-ekim.jpg", alt: l("Hectare markalı hassas ekim makineleri, sevkiyata hazır", "Hectare branded precision planters, ready for dispatch") },
+      { src: "/media/gallery/tedarik-hectare-hassas-ekim-2.jpg", alt: l("Hectare hassas ekim makinesi sırası", "A row of Hectare precision planters") },
+      { src: "/media/gallery/tedarik-hectare-rotatiller-2.jpg", alt: l("Depoda Hectare markalı rotatiller", "Hectare branded rotary tiller in the warehouse") },
       { src: "/media/gallery/tedarik-lemken-solitair.jpg", alt: l("LEMKEN Solitair DT pnömatik ekim makinesi", "LEMKEN Solitair DT pneumatic seed drill") },
       { src: "/media/gallery/tedarik-imac-hasat.jpg", alt: l("IMAC patates hasat makinesi, yüklemede", "IMAC potato harvester being loaded") },
       { src: "/media/gallery/tedarik-imac-lowbed.jpg", alt: l("Lowbed üzerinde IMAC patates makinesi", "IMAC potato machine on a lowbed") },
@@ -87,6 +90,8 @@ export const gallery: GalleryCategory[] = [
     photos: [
       { src: "/media/gallery/kurumsal-filo-depo.jpg", alt: l("Proje teslimatı için depoda bekleyen traktör filosu", "A tractor fleet in the warehouse awaiting project delivery") },
       { src: "/media/gallery/kurumsal-td-filo-depo.jpg", alt: l("Toplu teslimat öncesi depoda traktörler", "Tractors in the warehouse ahead of a bulk delivery") },
+      { src: "/media/gallery/kurumsal-uretim-hol.jpg", alt: l("Üretim holünde ekipman hattı", "Equipment line in the production hall") },
+      { src: "/media/gallery/kurumsal-uretim-sase.jpg", alt: l("Üretimde şase ve çelik parça stoku", "Chassis and steel parts stock in production") },
       { src: "/media/video2-poster.jpg", alt: l("Geniş tarla arazisinde hasat", "Harvest across a large estate") },
       { src: "/media/home/hero-construction-w170d.jpg", alt: l("Silaj alanında lastikli yükleyici", "Wheel loader at a silage clamp") },
     ],
