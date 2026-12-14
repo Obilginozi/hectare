@@ -21,9 +21,11 @@
  *   aqromarket-servis.png  https://agromarket.az/wp-content/uploads/2023/01/aq.png (transparent)
  *   prime-cotton-white.svg https://www.primecotton.az/_next/static/media/logo.0gxrtui3x26xy.svg
  *                          (site header, white vector; used on dark backgrounds)
+ *   rbauto-white.png       https://www.rbauto.ru/upload/webp/100/local/templates/rbauto-common/images/RBA-Logo-1993-White-810x110.webp
+ *                          (site header, white; rbauto.png is the same logo on a dark tile for light backgrounds)
  * Prime Cotton is shown next to MKT at Hectare's request (Prime Cotton is MKT's cotton company).
  * Still without a logo:
- *   Agrohol, Bestkop, St. Petersburg İllia, RB Auto, United Industrial, Altair,
+ *   Agrohol, Bestkop, St. Petersburg İllia, United Industrial, Altair,
  *   Smirlakis, Condaallis, Alcar, İmac, Utirom (utirom.ro does not resolve), Rold Maskinhandel,
  *   Futurebud.
  */
@@ -75,6 +77,12 @@ export const partnerInfo: Record<string, PartnerInfo> = {
   Tomar: {
     sector: trade,
     logo: { src: "/media/logos/tomar.png", width: 241, height: 300 },
+  },
+  "RB Auto": {
+    display: "RBA",
+    sector: trade,
+    website: "https://www.rbauto.ru",
+    logo: { src: "/media/logos/rbauto.png", dark: "/media/logos/rbauto-white.png", width: 840, height: 138 },
   },
   "Copenhagen Global": {
     sector: trade,
