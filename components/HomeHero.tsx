@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale } from "@/components/Locale";
 import { trade } from "@/lib/content";
+import { countryName } from "@/lib/i18n";
+import { partnerOf } from "@/lib/partners";
 import { withBase } from "@/lib/paths";
 
 type Slide = {
@@ -56,6 +58,9 @@ const slides: Slide[] = [
 
 const DURATION = 6500;
 const partnerCount = trade.reduce((sum, item) => sum + item.works.length, 0);
+const references = trade.flatMap((item) =>
+  item.works.map((name) => ({ key: `${item.country}-${name}`, name: partnerOf(name).display ?? name, country: item.country })),
+);
 
 export function HomeHero() {
   const { lang } = useLocale();
@@ -155,6 +160,24 @@ export function HomeHero() {
             </li>
           ))}
         </ol>
+      </div>
+
+      <div className="home-hero-refs" aria-label={tr ? "Referanslarımız" : "Our references"}>
+        <div className="wrap home-hero-refs-row">
+          <a className="home-hero-refs-label" href="#projeler">
+            {tr ? "Referanslar" : "References"}
+          </a>
+          <div className="home-hero-refs-track">
+            <ul>
+              {[...references, ...references].map((r, i) => (
+                <li key={`${r.key}-${i}`} aria-hidden={i >= references.length ? true : undefined}>
+                  <strong>{r.name}</strong>
+                  <span>{countryName(lang, r.country)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -6228,3 +6228,72 @@ article.corp-card {
   .ds-why-grid li, .ds-why-grid li + li { padding-left: 0; border-left: 0; }
 }
 .ds-more { margin: 1.75rem 0 0; }
+
+/* ---------- Home hero: light partner marquee as the bottom row ---------- */
+.home-hero-refs {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid rgba(250, 250, 250, 0.14);
+  background: rgba(14, 18, 16, 0.32);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.home-hero-refs-row { display: flex; align-items: center; gap: 1.25rem; }
+.home-hero-refs-label {
+  flex: none;
+  padding: 0.65rem 0;
+  color: var(--brass-soft);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.home-hero-refs-label:hover { color: var(--white); }
+.home-hero-refs-track {
+  flex: 1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.home-hero-refs-track ul {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: home-refs-scroll 70s linear infinite;
+}
+.home-hero-refs-track:hover ul { animation-play-state: paused; }
+.home-hero-refs-track li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.65rem 1.3rem;
+  white-space: nowrap;
+}
+.home-hero-refs-track li + li { border-left: 1px solid rgba(250, 250, 250, 0.14); }
+.home-hero-refs-track strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: rgba(250, 250, 250, 0.92);
+}
+.home-hero-refs-track span {
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(250, 250, 250, 0.55);
+}
+/* Thinner tab row now that the marquee sits under it */
+.home-hero-tabs button { padding: 0.6rem 1.1rem 0.7rem; }
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-refs-track { overflow-x: auto; }
+  .home-hero-refs-track ul { animation: none; }
+  .home-hero-refs-track li[aria-hidden="true"] { display: none; }
+}
+@media (max-width: 760px) {
+  .home-hero-refs-row { gap: 0.75rem; }
+  .home-hero-refs-label { display: none; }
+  .home-hero-refs-track li { padding: 0.55rem 0.9rem; }
+  .home-hero-tabs button { padding: 0.55rem 0.5rem 0.65rem; }
+}
