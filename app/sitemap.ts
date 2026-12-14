@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/urunler"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/traktorler"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/is-makineleri"), lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/distributorlukler"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/kurumsal"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/iletisim"), lastModified: now, changeFrequency: "monthly", priority: 0.8 },
   ];

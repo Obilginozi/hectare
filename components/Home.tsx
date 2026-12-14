@@ -39,7 +39,7 @@ export function Home() {
   const { lang, t } = useLocale();
   const tr = lang === "tr";
 
-  // Menu links like "/#distributorlukler" arrive from other pages via client navigation,
+  // Links like "/#projeler" arrive from other pages via client navigation,
   // which lands at the top; scroll to the target section once the page has rendered.
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1));
@@ -126,7 +126,7 @@ export function Home() {
                 </p>
                 <span>{tr ? "Makineyi Seç" : "Browse Machines"}</span>
               </Link>
-              <Link className="lane-panel lane-panel--brands" href="#distributorlukler">
+              <Link className="lane-panel lane-panel--brands" href="/distributorlukler">
                 <div className="lane-panel-media" aria-hidden="true">
                   <Image src={withBase("/media/products/zirkon-side.jpg")} alt="" fill sizes="(max-width: 980px) 100vw, 25vw" />
                 </div>
@@ -396,7 +396,7 @@ export function Home() {
                       ? "LEMKEN, 240 yılı aşkın süredir faaliyet gösteren bir tarım makineleri markasıdır. Markanın Türkiye distribütörlüğü, 2022 yılından bu yana Hectare AŞ tarafından yürütülmektedir."
                       : "LEMKEN is an agricultural machinery brand with more than 240 years of history. Since 2022, Hectare AŞ has held its Turkey distributorship."}
                   </p>
-                  <Link className="btn btn-dark" href="/kurumsal#markalar">
+                  <Link className="btn btn-dark" href="/distributorlukler#lemken">
                     {t.view}
                   </Link>
                 </div>
@@ -418,7 +418,7 @@ export function Home() {
                       ? "FIELDKING, 1978 yılında kurulmuş bir tarım ekipmanı üreticisidir. Markanın Türkiye distribütörlüğü, 2022 yılından bu yana Hectare AŞ tarafından yürütülmektedir. ISO 9001:2008 sertifikası FIELDKING’e aittir."
                       : "FIELDKING is an agricultural equipment manufacturer founded in 1978. Since 2022, Hectare AŞ has held its Turkey distributorship. The ISO 9001:2008 certification belongs to FIELDKING."}
                   </p>
-                  <Link className="btn btn-dark" href="/kurumsal#markalar">
+                  <Link className="btn btn-dark" href="/distributorlukler#fieldking">
                     {t.view}
                   </Link>
                 </div>
@@ -440,9 +440,9 @@ export function Home() {
                       ? "CNH; New Holland, Case IH ve CASE markalarının sahibi olan küresel tarım ve iş makineleri şirketidir. Markanın Cezayir distribütörlüğü Hectare AŞ tarafından yürütülmektedir."
                       : "CNH is the global agricultural and construction equipment company behind New Holland, Case IH and CASE. Hectare AŞ holds its Algeria distributorship."}
                   </p>
-                  <a className="btn btn-dark" href="https://www.cnh.com/" target="_blank" rel="noopener noreferrer">
-                    cnh.com
-                  </a>
+                  <Link className="btn btn-dark" href="/distributorlukler#cnh">
+                    {t.view}
+                  </Link>
                 </div>
               </article>
             </div>

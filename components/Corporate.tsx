@@ -259,6 +259,11 @@ export function Corporate() {
               </article>
             ))}
           </div>
+          <p className="ds-more">
+            <Link className="btn btn-dark" href="/distributorlukler">
+              {tr ? "Distribütörlüklerimizi inceleyin" : "Explore our distributorships"}
+            </Link>
+          </p>
         </div>
       </section>
 
