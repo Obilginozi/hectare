@@ -6316,3 +6316,4 @@ article.corp-card {
 .home-hero-refs-logo[data-shape="square"] { height: 1.85rem; }
 .home-featured-logo-box { display: flex; align-items: center; height: 3.4rem; margin: 0.5rem 0 0.35rem; }
 .home-featured-logo-box .home-featured-logo { margin: 0; }
+.brand-logo-pair { display: inline-flex; align-items: center; gap: 0.7rem; }

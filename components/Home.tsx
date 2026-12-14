@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { HomeCatalogRail } from "@/components/HomeCatalogRail";
 import { LaneVideo } from "@/components/LaneVideo";
-import { BrandLogo } from "@/components/BrandLogo";
+import { BrandLogo, PartnerLogo } from "@/components/BrandLogo";
 import { distributorships } from "@/lib/distributorships";
 import { HomeHero } from "@/components/HomeHero";
 import { useLocale } from "@/components/Locale";
@@ -171,7 +171,7 @@ export function Home() {
               {featured.map((f) => (
                 <li key={f.key}>
                   <p className="home-featured-country">{countryName(lang, f.country!)}</p>
-                  <span className="home-featured-logo-box">{f.info.logo ? <BrandLogo logo={f.info.logo} alt="" className="home-featured-logo" /> : null}</span>
+                  <span className="home-featured-logo-box"><PartnerLogo info={f.info} alt="" className="home-featured-logo" /></span>
                   <h3>{f.info.display ?? f.key}</h3>
                   <p className="home-featured-sector">{f.info.sector[lang]}</p>
                   <p>{f.info.text![lang]}</p>
@@ -186,7 +186,7 @@ export function Home() {
                   const info = partnerOf(name);
                   return (
                     <li key={`${item.country}-${name}`}>
-                      {info.logo ? <BrandLogo logo={info.logo} alt={info.display ?? name} className="home-strip-logo" /> : <strong>{info.display ?? name}</strong>}
+                      {info.logo ? <PartnerLogo info={info} alt={info.display ?? name} className="home-strip-logo" /> : <strong>{info.display ?? name}</strong>}
                       <span>{countryName(lang, item.country)}</span>
                     </li>
                   );

@@ -3,17 +3,29 @@
  * Only verified facts; add text / website when confirmed by Hectare.
  *
  * Logos (public/media/logos/), each taken from the company's own website, 2026-12-14:
- *   azersun.svg     https://www.azersun.com/logo.svg (site header)
+ *   azersun.svg     https://www.azersun.com/logo.svg (site header; anniversary version, kept but no longer used)
  *   agromila*.png   https://agromila.com/ header logo (dark and light versions served by the site)
  *   gtgroup.png     https://gtgroup.ge/en header logo
  *   animex.png      https://static.animex.bg/images/animex_logo.png (animex.bg header)
  *   kmrent.png      https://kmrent.pl/wp-content/uploads/2019/09/kmrent_logo_small.png (kmrent.pl header)
  *   lemken.svg      https://lemken.com/_assets/.../images/Lemken_Logo_TAC_sRGB.svg (lemken.com header)
  *   fieldking.png   https://www.fieldking.com/images/logo.webp (fieldking.com header)
- * Not added (no official site could be confidently identified, or it did not load):
- *   MKT, Ağsu Agropark, Afqan Grup, Niap, 1290, Agrohol, Tomar, Bestkop, St. Petersburg İllia,
- *   RB Auto, United Industrial, Altair, Smirlakis, Condaallis, Alcar, İmac, Utirom (utirom.ro
- *   does not resolve), Copenhagen Global, Rold Maskinhandel, Futurebud, Cigs.
+ *
+ * Logos supplied by Hectare (sent by the company, 2026-12-14; white backgrounds made transparent).
+ * No larger or vector version of the same logo was found on an official site for these:
+ *   azersun-hectare.png, afgan-holding.png, aqropark-azerbaycan.png (Ağsu Agropark),
+ *   copenhagen-global.png, prime-cotton.png (colour), and mkt.png / niab.png (kept as tiles with
+ *   their own background).
+ * Same logos, taken in higher quality from the companies' own sites, 2026-12-14:
+ *   jics.png               https://www.jics.or.jp/images/jics-logo.png (601 px; Hectare's copy was 207 px)
+ *   aqromarket-servis.png  https://agromarket.az/wp-content/uploads/2023/01/aq.png (transparent)
+ *   prime-cotton-white.svg https://www.primecotton.az/_next/static/media/logo.0gxrtui3x26xy.svg
+ *                          (site header, white vector; used on dark backgrounds)
+ * Prime Cotton is shown next to MKT at Hectare's request (Prime Cotton is MKT's cotton company).
+ * Still without a logo:
+ *   Agrohol, Tomar, Bestkop, St. Petersburg İllia, RB Auto, United Industrial, Altair,
+ *   Smirlakis, Condaallis, Alcar, İmac, Utirom (utirom.ro does not resolve), Rold Maskinhandel,
+ *   Futurebud.
  */
 export type Logo = {
   src: string;
@@ -31,11 +43,44 @@ export type PartnerInfo = {
   text?: { tr: string; en: string };
   website?: string;
   logo?: Logo;
+  /** A second logo shown beside the first (a brand of the same partner). */
+  extraLogo?: Logo & { alt: string };
 };
 
 const l = (tr: string, en: string) => ({ tr, en });
 
+const trade = l("Ticari iş ortağı", "Trade partner");
+
 export const partnerInfo: Record<string, PartnerInfo> = {
+  "Afqan Grup": {
+    display: "Afgan Holding",
+    sector: trade,
+    logo: { src: "/media/logos/afgan-holding.png", width: 154, height: 96 },
+  },
+  Niap: {
+    display: "NİAB",
+    sector: trade,
+    logo: { src: "/media/logos/niab.png", width: 192, height: 182, keep: true },
+  },
+  // Source: https://agromarket.az/ (company profile, founded 2014)
+  "Aqromarket Servis": {
+    sector: l("Sulama sistemleri ve tarım girdileri", "Irrigation systems and farm inputs"),
+    text: l(
+      "2014'te kurulan Azerbaycan şirketi; pivot, damla ve yağmurlama sulama sistemlerinin projelendirme, satış, kurulum ve servisinin yanında tarım ilacı, tohum ve tarım ekipmanı satışı yapar.",
+      "Azerbaijani company founded in 2014; designs, sells, installs and services pivot, drip and sprinkler irrigation systems, and sells crop protection products, seed and farm equipment.",
+    ),
+    website: "https://agromarket.az",
+    logo: { src: "/media/logos/aqromarket-servis.png", width: 249, height: 109 },
+  },
+  "Copenhagen Global": {
+    sector: trade,
+    logo: { src: "/media/logos/copenhagen-global.png", width: 314, height: 66 },
+  },
+  Cigs: {
+    display: "JICS",
+    sector: trade,
+    logo: { src: "/media/logos/jics.png", width: 601, height: 159 },
+  },
   Azersun: {
     sector: l("Tarım ve gıda holdingi", "Agri-food holding"),
     text: l(
@@ -43,7 +88,7 @@ export const partnerInfo: Record<string, PartnerInfo> = {
       "One of Azerbaijan's largest private groups, active in eight sectors including agriculture, food, retail, logistics and construction, and operating agroparks nationwide.",
     ),
     website: "https://www.azersun.com",
-    logo: { src: "/media/logos/azersun.svg", width: 100, height: 94 },
+    logo: { src: "/media/logos/azersun-hectare.png", width: 321, height: 300 },
   },
   "Ağsu Agropark T8.380 FR500": {
     display: "Ağsu Agropark",
@@ -52,6 +97,7 @@ export const partnerInfo: Record<string, PartnerInfo> = {
       "Azerbaycan'ın Ağsu bölgesinde, yüksek verimli buğday ve yem üretimi yapan büyük ölçekli entegre tarım parkı.",
       "A large-scale integrated agropark in Azerbaijan's Agsu district producing high-yield wheat and forage.",
     ),
+    logo: { src: "/media/logos/aqropark-azerbaycan.png", width: 182, height: 42 },
   },
   "MKT yedek parça": {
     display: "MKT",
@@ -60,6 +106,14 @@ export const partnerInfo: Record<string, PartnerInfo> = {
       "Azerbaycan'da tarım makineleri yedek parça tedarik ve dağıtımı alanında çalışan iş ortağımız.",
       "Our partner for agricultural machinery spare parts supply and distribution in Azerbaijan.",
     ),
+    logo: { src: "/media/logos/mkt.png", width: 222, height: 60, keep: true },
+    extraLogo: {
+      src: "/media/logos/prime-cotton.png",
+      dark: "/media/logos/prime-cotton-white.svg",
+      width: 329,
+      height: 75,
+      alt: "Prime Cotton",
+    },
   },
   "Ramazan Karaşahin Agromilia": {
     display: "Agromila",
@@ -125,5 +179,5 @@ export const partnerInfo: Record<string, PartnerInfo> = {
 };
 
 export function partnerOf(name: string): PartnerInfo {
-  return partnerInfo[name] ?? { sector: l("Ticari iş ortağı", "Trade partner") };
+  return partnerInfo[name] ?? { sector: trade };
 }

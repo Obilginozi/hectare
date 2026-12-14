@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BrandLogo } from "@/components/BrandLogo";
+import { PartnerLogo } from "@/components/BrandLogo";
 import { useLocale } from "@/components/Locale";
 import { trade } from "@/lib/content";
 import { countryName } from "@/lib/i18n";
@@ -60,7 +60,7 @@ const slides: Slide[] = [
 const DURATION = 6500;
 const partnerCount = trade.reduce((sum, item) => sum + item.works.length, 0);
 const references = trade.flatMap((item) =>
-  item.works.map((name) => ({ key: `${item.country}-${name}`, name: partnerOf(name).display ?? name, logo: partnerOf(name).logo, country: item.country })),
+  item.works.map((name) => ({ key: `${item.country}-${name}`, name: partnerOf(name).display ?? name, info: partnerOf(name), country: item.country })),
 );
 
 export function HomeHero() {
@@ -172,7 +172,7 @@ export function HomeHero() {
             <ul>
               {[...references, ...references].map((r, i) => (
                 <li key={`${r.key}-${i}`} aria-hidden={i >= references.length ? true : undefined}>
-                  {r.logo ? <BrandLogo logo={r.logo} alt={r.name} onDark className="home-hero-refs-logo" /> : <strong>{r.name}</strong>}
+                  {r.info.logo ? <PartnerLogo info={r.info} alt={r.name} onDark className="home-hero-refs-logo" /> : <strong>{r.name}</strong>}
                   <span>{countryName(lang, r.country)}</span>
                 </li>
               ))}

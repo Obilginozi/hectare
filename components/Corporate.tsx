@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { BrandLogo } from "@/components/BrandLogo";
+import { BrandLogo, PartnerLogo } from "@/components/BrandLogo";
 import { CorpCta } from "@/components/CorpCta";
 import { distributorships } from "@/lib/distributorships";
 import { PageHeader } from "@/components/PageHeader";
@@ -302,7 +302,7 @@ export function Corporate() {
                         </button>
                         <div className="co-partner-card" role="tooltip" id={id}>
                           <p className="co-partner-country">{countryName(lang, item.country)}</p>
-                          {info.logo ? <BrandLogo logo={info.logo} alt="" className="card-partner-logo" /> : null}
+                          <PartnerLogo info={info} alt="" className="card-partner-logo" />
                           <h4>{shown}</h4>
                           <p className="co-partner-sector">{info.sector[lang]}</p>
                           <p>
