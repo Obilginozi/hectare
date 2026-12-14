@@ -40,6 +40,7 @@ export const navLinks = [
   { href: "/urunler", label: "Ürünler" },
   { href: "/traktorler", label: "Traktörler" },
   { href: "/is-makineleri", label: "İş Makineleri" },
+  { href: "/#distributorlukler", label: "Distribütörlükler" },
   { href: "/kurumsal", label: "Kurumsal" },
   { href: "/iletisim", label: "İletişim" },
 ] as const;

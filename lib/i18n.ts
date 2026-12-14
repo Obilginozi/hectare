@@ -57,6 +57,7 @@ const nav: Record<string, Record<Lang, string>> = {
   "/urunler": { tr: "Ürünler", en: "Products" },
   "/traktorler": { tr: "Traktörler", en: "Tractors" },
   "/is-makineleri": { tr: "İş Makineleri", en: "Heavy Equipment" },
+  "/#distributorlukler": { tr: "Distribütörlükler", en: "Distributorships" },
   "/iletisim": { tr: "İletişim", en: "Contact" },
   "/yasal/iptal-ve-iade": {
     tr: "İptal ve İade Koşulları",

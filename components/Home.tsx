@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect } from "react";
 import { HomeCatalogRail } from "@/components/HomeCatalogRail";
 import { LaneVideo } from "@/components/LaneVideo";
 import { HomeHero } from "@/components/HomeHero";
@@ -37,11 +38,17 @@ const homeTractorSeries = tractorSeries.slice(0, 8);
 export function Home() {
   const { lang, t } = useLocale();
   const tr = lang === "tr";
+
+  // Menu links like "/#distributorlukler" arrive from other pages via client navigation,
+  // which lands at the top; scroll to the target section once the page has rendered.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const timer = window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 120);
+    return () => window.clearTimeout(timer);
+  }, []);
   const named = trade.filter((item) => item.works.length > 0);
   const partnerCount = named.reduce((sum, item) => sum + item.works.length, 0);
-  const references = named.flatMap((item) =>
-    item.works.map((name) => ({ key: `${item.country}-${name}`, name: partnerOf(name).display ?? name, country: item.country })),
-  );
   const featured = ["Azersun", "Ağsu Agropark T8.380 FR500", "GT Group", "Utirom"]
     .map((key) => ({ key, country: named.find((item) => (item.works as readonly string[]).includes(key))?.country, info: partnerOf(key) }))
     .filter((f) => f.country && f.info.text);
@@ -56,13 +63,13 @@ export function Home() {
   const strengths = tr
     ? [
         ["Uluslararası tedarik ağı", "Avrupa'dan Orta Asya'ya, Afrika'dan Uzak Doğu'ya üretici ve alıcıları buluşturan güçlü bir ticaret altyapısı."],
-        ["Distribütörlük gücü", "LEMKEN, FIELDKING ve CNH Türkiye distribütörlüğü; New Holland traktör, iş makinesi ve hassas tarım ürünleri."],
+        ["Distribütörlük gücü", "LEMKEN ve FIELDKING Türkiye, CNH Cezayir distribütörlüğü; New Holland traktör, iş makinesi ve hassas tarım ürünleri."],
         ["Proje bazlı çözümler", "Agropark kurulumundan filo yenilemeye kadar ölçeğe göre makine seçimi, finansman ve teslim planlaması."],
         ["Lojistik ve satış sonrası", "Gümrük, sevkiyat ve belgelendirme süreçleri; yedek parça, teknik destek ve operatör eğitimi."],
       ]
     : [
         ["International supply network", "A trade infrastructure connecting manufacturers and buyers from Europe to Central Asia, Africa and the Far East."],
-        ["Distribution strength", "Turkey distributor of LEMKEN, FIELDKING and CNH; New Holland tractors, construction equipment and precision technology."],
+        ["Distribution strength", "Turkey distributor of LEMKEN and FIELDKING, Algeria distributor of CNH; New Holland tractors, construction equipment and precision technology."],
         ["Project-based solutions", "From agropark set-up to fleet renewal: machine selection, financing and delivery planning to scale."],
         ["Logistics and after-sales", "Customs, shipping and documentation; spare parts, technical support and operator training."],
       ];
@@ -72,42 +79,14 @@ export function Home() {
       <HomeHero />
 
       <div id="icerik" tabIndex={-1}>
-        <section className="co-figures co-figures--compact" aria-label={tr ? "Rakamlarla Hectare" : "Hectare in figures"}>
-          <ul className="wrap">
-            {figures.map((f) => (
-              <li key={f.t}>
-                <strong>{f.n}</strong>
-                <span>{f.t}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="home-refs" aria-label={tr ? "Referanslarımız" : "Our references"}>
-          <div className="wrap home-refs-head">
-            <p>{tr ? "Dört kıtada bize güvenen kurumlar" : "Trusted by companies on four continents"}</p>
-            <a href="#projeler">{tr ? "Tüm projeler" : "All projects"}</a>
-          </div>
-          <div className="home-refs-track">
-            <ul>
-              {[...references, ...references].map((r, i) => (
-                <li key={`${r.key}-${i}`} aria-hidden={i >= references.length ? true : undefined}>
-                  <strong>{r.name}</strong>
-                  <span>{countryName(lang, r.country)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         <section className="section">
           <div className="wrap">
             <div className="section-head">
               <h2>{tr ? "Dört Alan, Tek Tedarik Ortağı. Hectare." : "Four Areas, One Supply Partner. Hectare."}</h2>
               <p className="lede lede--wide">
                 {tr
-                  ? `Dört kıtada, ${trade.length} ülkede tarım holdingleri, agroparklar ve kiralama şirketleriyle yürüttüğümüz projelerin tamamını başarıyla teslim ettik. Otuz yılı aşkın tecrübeyle tarım ekipmanları, New Holland traktörler ve iş makinelerinde toptan tedarik ile ihracat yapıyor; LEMKEN, FIELDKING ve CNH distribütörlüklerini yürütüyoruz.`
-                  : `Across four continents and ${trade.length} countries, we have delivered every project we took on for agri-food holdings, agroparks and rental companies. With over thirty years of experience we supply and export agricultural equipment, New Holland tractors and construction machinery, and hold the LEMKEN, FIELDKING and CNH distributorships.`}
+                  ? `Dört kıtada, ${trade.length} ülkede tarım holdingleri, agroparklar ve kiralama şirketleriyle yürüttüğümüz projelerin tamamını başarıyla teslim ettik. Otuz yılı aşkın tecrübeyle tarım ekipmanları, New Holland traktörler ve iş makinelerinde toptan tedarik ile ihracat yapıyor; LEMKEN ve FIELDKING Türkiye, CNH Cezayir distribütörlüklerini yürütüyoruz.`
+                  : `Across four continents and ${trade.length} countries, we have delivered every project we took on for agri-food holdings, agroparks and rental companies. With over thirty years of experience we supply and export agricultural equipment, New Holland tractors and construction machinery, and hold the Turkey distributorships of LEMKEN and FIELDKING and the Algeria distributorship of CNH.`}
               </p>
             </div>
             <div className="lane-grid lane-grid-3 lane-grid-4">
@@ -154,13 +133,24 @@ export function Home() {
                 <h3>{tr ? "Distribütörlükler" : "Distributorships"}</h3>
                 <p>
                   {tr
-                    ? "LEMKEN, FIELDKING ve CNH Türkiye distribütörü."
-                    : "Turkey distributor of LEMKEN, FIELDKING and CNH."}
+                    ? "LEMKEN ve FIELDKING Türkiye, CNH Cezayir distribütörü."
+                    : "Turkey distributor of LEMKEN and FIELDKING, Algeria distributor of CNH."}
                 </p>
                 <span>{tr ? "Markaları Gör" : "View Brands"}</span>
               </Link>
             </div>
           </div>
+        </section>
+
+        <section className="co-figures" aria-label={tr ? "Rakamlarla Hectare" : "Hectare in figures"}>
+          <ul className="wrap">
+            {figures.map((f) => (
+              <li key={f.t}>
+                <strong>{f.n}</strong>
+                <span>{f.t}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section className="section section-muted home-trade" id="projeler">
@@ -381,11 +371,11 @@ export function Home() {
         <section className="section" id="distributorlukler">
           <div className="wrap">
             <div className="section-head">
-              <h2>{tr ? "Türkiye Distribütörlükleri" : "Turkey Distributorships"}</h2>
+              <h2>{tr ? "Distribütörlükler" : "Distributorships"}</h2>
               <p className="lede">
                 {tr
-                  ? "LEMKEN, FIELDKING ve CNH Türkiye distribütörlükleri."
-                  : "Turkey distributorships of LEMKEN, FIELDKING and CNH."}
+                  ? "LEMKEN ve FIELDKING Türkiye, CNH Cezayir distribütörlükleri."
+                  : "Turkey distributorships of LEMKEN and FIELDKING; Algeria distributorship of CNH."}
               </p>
             </div>
             <div className="brand-grid brand-grid--3">
@@ -399,6 +389,7 @@ export function Home() {
                   />
                 </div>
                 <div className="brand-card-copy">
+                  <p className="brand-card-country">{tr ? "Türkiye distribütörü" : "Turkey distributor"}</p>
                   <h3>LEMKEN</h3>
                   <p>
                     {tr
@@ -420,6 +411,7 @@ export function Home() {
                   />
                 </div>
                 <div className="brand-card-copy">
+                  <p className="brand-card-country">{tr ? "Türkiye distribütörü" : "Turkey distributor"}</p>
                   <h3>FIELDKING</h3>
                   <p>
                     {tr
@@ -441,11 +433,12 @@ export function Home() {
                   />
                 </div>
                 <div className="brand-card-copy">
+                  <p className="brand-card-country">{tr ? "Cezayir distribütörü" : "Algeria distributor"}</p>
                   <h3>CNH</h3>
                   <p>
                     {tr
-                      ? "CNH; New Holland, Case IH ve CASE markalarının sahibi olan küresel tarım ve iş makineleri şirketidir. Markanın Türkiye distribütörlüğü Hectare AŞ tarafından yürütülmektedir."
-                      : "CNH is the global agricultural and construction equipment company behind New Holland, Case IH and CASE. Hectare AŞ holds its Turkey distributorship."}
+                      ? "CNH; New Holland, Case IH ve CASE markalarının sahibi olan küresel tarım ve iş makineleri şirketidir. Markanın Cezayir distribütörlüğü Hectare AŞ tarafından yürütülmektedir."
+                      : "CNH is the global agricultural and construction equipment company behind New Holland, Case IH and CASE. Hectare AŞ holds its Algeria distributorship."}
                   </p>
                   <a className="btn btn-dark" href="https://www.cnh.com/" target="_blank" rel="noopener noreferrer">
                     cnh.com
