@@ -12,4 +12,4 @@
 :HL["/hectare/_next/static/media/f88683b112f86fce-s.p.2omtmoo94goav.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"urunler","h":64,"c":"$Q2"}]]
-0:{"b":"cf2tAKeO9uY8le4ugCiyH","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"g3r-lojaTqmrMyTl7nVNg","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

@@ -13,4 +13,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"iptal-ve-iade","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"yasal","h":64,"c":"$Q2"}]]
-0:{"b":"cf2tAKeO9uY8le4ugCiyH","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"g3r-lojaTqmrMyTl7nVNg","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
