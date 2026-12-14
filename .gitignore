@@ -9,3 +9,6 @@ tsconfig.tsbuildinfo
 # Local source masters (encoded copies live in public/media)
 /Video*.mp4
 /Tractor.mp4
+
+# Raw WhatsApp photo dump (curated copies live in public/media/gallery)
+/Whatsapp Import/

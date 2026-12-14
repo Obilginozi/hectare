@@ -54,7 +54,7 @@ export function Gallery() {
                 ) : null}
               </div>
             </div>
-            <ul className={`gal-grid gal-grid--${c.photos.length}`}>
+            <ul className={`gal-grid gal-grid--${c.photos.length % 3 === 0 ? 3 : Math.min(c.photos.length, 4)}`}>
               {c.photos.map((p) => (
                 <li key={p.src}>
                   <figure>

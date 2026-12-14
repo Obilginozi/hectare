@@ -1,6 +1,8 @@
 /**
- * Gallery (/galeri). Photos are Hectare's own site media (New Holland press/product imagery
- * already used across the site, and the facility photos); no third-party brand marks in frame.
+ * Gallery (/galeri). Photos are Hectare's own: real delivery, container and warehouse shots
+ * (public/media/gallery, from the company's WhatsApp archive; EXIF stripped, plates and shop
+ * signs cropped out) plus New Holland and facility imagery already used across the site.
+ * No third-party brand marks or manufacturing-partner names in frame or captions.
  * License-free stock (Unsplash / Pexels) can be added here later; note the source per photo.
  */
 export type Bi = { tr: string; en: string };
@@ -26,6 +28,11 @@ export const gallery: GalleryCategory[] = [
       "Moments from deliveries we have completed for agri-food holdings, agroparks and distributors on four continents: from a single machine to a complete fleet.",
     ),
     photos: [
+      { src: "/media/gallery/teslimat-t7-lowbed.jpg", alt: l("Lowbed üzerinde sevke hazır New Holland T7 traktörler", "New Holland T7 tractors on a lowbed, ready to ship") },
+      { src: "/media/gallery/teslimat-td-filo.jpg", alt: l("Teslimata hazır New Holland traktör filosu", "A fleet of New Holland tractors ready for delivery") },
+      { src: "/media/gallery/teslimat-t7-cift.jpg", alt: l("Sabitlenmiş iki traktör, yola çıkmadan önce", "Two tractors strapped down before departure") },
+      { src: "/media/gallery/teslimat-t6-sevk.jpg", alt: l("Traktör sevkiyatı yükleme alanında", "Tractor shipment at the loading bay"), position: "center 70%" },
+      { src: "/media/gallery/teslimat-gece-yukleme.jpg", alt: l("Gece yüklemesi: lowbed üzerinde iki traktör", "Night loading: two tractors on a lowbed") },
       { src: "/media/video1-poster.jpg", alt: l("Hasatta yan yana çalışan biçerdöver filosu", "A fleet of combines harvesting side by side") },
       { src: "/media/unver-hero-poster.jpg", alt: l("Buğday hasadında biçerdöver", "Combine harvesting wheat") },
       { src: "/media/home/hero-tractor-t7.jpg", alt: l("Tarlada traktör ve toprak işleme ekipmanı", "Tractor with tillage equipment in the field") },
@@ -46,6 +53,10 @@ export const gallery: GalleryCategory[] = [
       l("Filo yenileme", "Fleet renewal"),
     ],
     photos: [
+      { src: "/media/gallery/tedarik-hectare-ekim.jpg", alt: l("Hectare markalı hububat ekim makinesi", "Hectare branded grain seed drill") },
+      { src: "/media/gallery/tedarik-hectare-rotatiller.jpg", alt: l("Hectare markalı rotatiller, sevkiyat öncesi", "Hectare branded rotary tiller before dispatch") },
+      { src: "/media/gallery/tedarik-hectare-ilaclama.jpg", alt: l("Hectare markalı ilaçlama makinesi", "Hectare branded sprayer"), position: "center 40%" },
+      { src: "/media/gallery/tedarik-hectare-rotovator.jpg", alt: l("Hectare markalı toprak frezesi", "Hectare branded rotary cultivator") },
       { src: "/media/facility/campus-aerial.jpg", alt: l("Sevkiyata hazır traktör ve makine filosu", "Tractors and machines lined up for dispatch") },
       { src: "/media/heavy/ihracat.jpg", alt: l("Bağ arazisinde mini ekskavatörler", "Compact excavators on a vineyard site") },
     ],
@@ -70,9 +81,10 @@ export const gallery: GalleryCategory[] = [
       "Project-specific machinery solutions for public institutions, agri-food holdings and large operators, from needs analysis to delivery.",
     ),
     photos: [
+      { src: "/media/gallery/kurumsal-filo-depo.jpg", alt: l("Proje teslimatı için depoda bekleyen traktör filosu", "A tractor fleet in the warehouse awaiting project delivery") },
+      { src: "/media/gallery/kurumsal-td-filo-depo.jpg", alt: l("Toplu teslimat öncesi depoda traktörler", "Tractors in the warehouse ahead of a bulk delivery") },
       { src: "/media/video2-poster.jpg", alt: l("Geniş tarla arazisinde hasat", "Harvest across a large estate") },
       { src: "/media/home/hero-construction-w170d.jpg", alt: l("Silaj alanında lastikli yükleyici", "Wheel loader at a silage clamp") },
-      { src: "/media/video4-poster.jpg", alt: l("Havadan görünüm: hasatta biçerdöver", "Aerial view of a combine at harvest") },
     ],
   },
   {
@@ -88,6 +100,15 @@ export const gallery: GalleryCategory[] = [
       l("Gümrük ve ihracat süreçleri", "Customs and export procedures"),
     ],
     photos: [
+      { src: "/media/gallery/lojistik-beko-loder.jpg", alt: l("Tır üzerinde sevk edilen New Holland beko loder", "A New Holland backhoe loader shipped by truck"), position: "center 60%" },
+      { src: "/media/gallery/lojistik-balya-makinesi.jpg", alt: l("Lowbed ile sevk edilen büyük balya makinesi", "A large square baler shipped on a lowbed") },
+      { src: "/media/gallery/lojistik-tir-traktor.jpg", alt: l("Kapalı tıra yüklenmiş traktör", "A tractor loaded into a curtain-side truck") },
+      { src: "/media/gallery/lojistik-konteyner-romork.jpg", alt: l("Konteynere istiflenmiş Hectare römorklar", "Hectare trailers stacked in a container") },
+      { src: "/media/gallery/lojistik-konteyner-romork-2.jpg", alt: l("Konteyner yüklemesi: sabitlenmiş römorklar", "Container loading: secured trailers") },
+      { src: "/media/gallery/lojistik-konteyner-ilaclama.jpg", alt: l("Konteynere yüklenen ilaçlama makinesi", "A sprayer loaded into a container"), position: "center 60%" },
+      { src: "/media/gallery/lojistik-konteyner-diskaro.jpg", alt: l("Konteyner içinde diskaro", "A disc harrow inside a container"), position: "center 65%" },
+      { src: "/media/gallery/lojistik-konteyner-rotatiller.jpg", alt: l("Konteyner içinde sabitlenmiş rotatiller", "A rotary tiller secured inside a container"), position: "center 55%" },
+      { src: "/media/gallery/lojistik-konteyner-ekipman.jpg", alt: l("Konteynere yüklenmiş toprak işleme ekipmanı", "Tillage equipment loaded into a container"), position: "center 55%" },
       { src: "/media/heavy/hero-poster.jpg", alt: l("Yükleyici ile römork yükleme", "Loading a trailer with a wheel loader") },
       { src: "/media/home/hero-construction-e65d.jpg", alt: l("Sahada ekskavatör", "Excavator on site") },
       { src: "/media/video6-poster.jpg", alt: l("Stok sahasında dozer", "Dozer at a stockpile") },
