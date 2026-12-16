@@ -2,4 +2,4 @@
 :HL["/hectare/_next/static/chunks/03p_se0nm2fo7.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":64,"c":"$Q2"}]]
-0:{"b":"eSOYYj7D2Hd9BPMgxXbH5","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"WJi6nOaHbR__Q8Cf177E1","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
