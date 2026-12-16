@@ -19,7 +19,7 @@ export function HeavyEquipment() {
       <section className="home-hero he-hero" aria-labelledby="he-hero-title">
         <div className="home-hero-media" aria-hidden="true">
           <div className="home-hero-slide is-active">
-            <Image src={withBase("/media/newholland/construction/construction-hero.jpg")} alt="" fill priority sizes="100vw" />
+            <Image src={withBase("/media/newholland/construction/construction-hero-b115d.jpg")} alt="" fill priority sizes="100vw" style={{ objectPosition: "70% 55%" }} />
           </div>
         </div>
         <div className="home-hero-inner">

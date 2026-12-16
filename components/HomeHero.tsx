@@ -20,9 +20,8 @@ type Slide = {
 // 2 hero-combine-flip.jpg: user-supplied New Holland CR combine photo, mirrored.
 // 3 hero-tractor-t7-flip.jpg (mirrored): New Holland Agriculture (agriculture.newholland.com, en-us T7 page),
 //   Content Hub asset d5a084b1baa54c0f819e7ad8cb59df15.
-// 4 hero-construction-w170d.jpg: New Holland W170D Forage Power wheel loader (agriculture.newholland.com
-//   /en-gb/europe/products/construction/wheel-loaders-w170d-forage-power), Content Hub asset
-//   ba3194bc45874dab94ac18d9d3da0447.
+// 4 construction-b115d.jpg: official New Holland B115 D backhoe loader photo (the customer's best seller),
+//   not mirrored: the machine already sits on the right half, clear of the headline.
 // 5 hero-precision-cab.jpg: New Holland precision technology page (agriculture.newholland.com),
 //   Content Hub asset 9fd5558ca012494eb6719daca6f29afc.
 const slides: Slide[] = [
@@ -44,10 +43,10 @@ const slides: Slide[] = [
     position: "center 40%",
   },
   {
-    image: "/media/home/hero-construction-w170d.jpg",
+    image: "/media/home/construction-b115d.jpg",
     label: { tr: "İş makineleri", en: "Construction equipment" },
-    caption: { tr: "Yükleyici ve ekskavatör", en: "Loaders and excavators" },
-    position: "center 45%",
+    caption: { tr: "B115 D kazıcı yükleyici", en: "B115 D backhoe loader" },
+    position: "70% 55%",
   },
   {
     image: "/media/home/hero-precision-cab.jpg",

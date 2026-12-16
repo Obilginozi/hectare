@@ -8,6 +8,8 @@ import { useLocale } from "@/components/Locale";
 import { gallery } from "@/lib/gallery";
 import { withBase } from "@/lib/paths";
 
+const gridCols = (n: number) => (n % 3 === 0 ? 3 : Math.min(n, 4));
+
 export function Gallery() {
   const { lang } = useLocale();
   const tr = lang === "tr";
@@ -54,7 +56,24 @@ export function Gallery() {
                 ) : null}
               </div>
             </div>
-            <ul className={`gal-grid gal-grid--${c.photos.length % 3 === 0 ? 3 : Math.min(c.photos.length, 4)}`}>
+            <ul className={`gal-grid gal-grid--${gridCols(c.photos.length + (c.video ? 1 : 0))}`}>
+              {c.video ? (
+                <li key={c.video.src}>
+                  <figure>
+                    <video
+                      src={withBase(c.video.src)}
+                      poster={withBase(c.video.poster)}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-label={c.video.alt[lang]}
+                    />
+                    <figcaption>{c.video.alt[lang]}</figcaption>
+                  </figure>
+                </li>
+              ) : null}
               {c.photos.map((p) => (
                 <li key={p.src}>
                   <figure>
@@ -78,7 +97,7 @@ export function Gallery() {
   );
 }
 
-/** Home teaser: five categories, each linking to its section on /galeri. */
+/** Home teaser: one tile per category, each linking to its section on /galeri. */
 export function GalleryTeaser() {
   const { lang } = useLocale();
   const tr = lang === "tr";
@@ -89,8 +108,8 @@ export function GalleryTeaser() {
           <h2 id="home-gallery-title">{tr ? "Galeri" : "Gallery"}</h2>
           <p>
             {tr
-              ? "Teslimatlar, tedarik ve ihracat hizmetleri, yedek parça desteği, kurumsal projeler ve lojistik."
-              : "Deliveries, sourcing and export services, spare parts support, corporate projects and logistics."}
+              ? "Teslimatlarımız, projeler, tedarik ve ihracat hizmetleri, yedek parça desteği, kurumsal projeler ve lojistik."
+              : "Our deliveries, projects, sourcing and export services, spare parts support, corporate projects and logistics."}
           </p>
         </div>
         <ul className="gal-teaser">
