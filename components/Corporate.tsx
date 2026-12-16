@@ -50,7 +50,7 @@ export function Corporate() {
     },
     {
       href: "/is-makineleri",
-      image: "/media/newholland/construction/construction-hero.jpg",
+      image: "/media/newholland/construction/construction-hero-b115d.jpg",
       title: tr ? "İş makineleri" : "Construction equipment",
       text: tr
         ? "Lastikli yükleyiciler, ekskavatörler ve kompakt makinelerde tedarik ve ihracat."
