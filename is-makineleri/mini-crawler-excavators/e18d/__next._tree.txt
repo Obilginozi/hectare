@@ -14,4 +14,4 @@
 3:[["children",{"s":{"n":"model","t":"d","k":"e18d","s":[]},"h":65632,"c":"$Q4"}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"mini-crawler-excavators","s":[]},"h":196704,"c":"$Q3"}]]
 1:[["children",{"s":"is-makineleri","h":131136,"c":"$Q2"}]]
-0:{"b":"8KrQWFOy6C-dMLst3L5iC","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}
+0:{"b":"9mqi1JCZBWd-wc5YYE0GC","t":{"t":{"s":"","h":131088,"c":"$Q1"}}}

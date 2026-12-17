@@ -13,4 +13,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"gizlilik-politikasi","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"yasal","h":64,"c":"$Q2"}]]
-0:{"b":"8KrQWFOy6C-dMLst3L5iC","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"9mqi1JCZBWd-wc5YYE0GC","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
