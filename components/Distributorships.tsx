@@ -66,10 +66,16 @@ export function Distributorships() {
           {distributorships.map((d) => (
             <li key={d.id}>
               <a href={`#${d.id}`}>
-                <span className="ds-chip">
-                  {d.country[lang]}
-                  {d.since ? ` · ${d.since}` : ""}
-                </span>
+                {/* CNH: no country chip in this strip (customer request); an empty
+                    placeholder keeps its logo level with the others. */}
+                {d.id === "cnh" ? (
+                  <span className="ds-chip ds-chip--blank" aria-hidden="true">&nbsp;</span>
+                ) : (
+                  <span className="ds-chip">
+                    {d.country[lang]}
+                    {d.since ? ` · ${d.since}` : ""}
+                  </span>
+                )}
                 <BrandLogo logo={d.logo} alt={d.name} onDark className="ds-overview-logo" />
                 <span className="ds-overview-origin">{d.origin[lang]}</span>
               </a>
