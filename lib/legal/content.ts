@@ -5,7 +5,10 @@ import { company } from "@/lib/content";
  * Official registry details. Leave a field undefined until it is confirmed: only filled
  * fields are shown on the legal pages.
  */
-const registry: { title?: string; mersis?: string; tradeRegistryNo?: string } = {};
+const registry: { title?: string; mersis?: string; tradeRegistryNo?: string } = {
+  title: "Hectare Otomotiv San. Tic. A.Ş.",
+  mersis: "0461079660400001",
+};
 
 const owner = {
   name: registry.title ?? "Hectare AŞ",
