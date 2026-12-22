@@ -60,14 +60,6 @@ const nav: Record<string, Record<Lang, string>> = {
   "/is-makineleri": { tr: "İş Makineleri", en: "Heavy Equipment" },
   "/distributorlukler": { tr: "Distribütörlükler", en: "Distributorships" },
   "/iletisim": { tr: "İletişim", en: "Contact" },
-  "/yasal/iptal-ve-iade": {
-    tr: "İptal ve İade Koşulları",
-    en: "Cancellation and Returns",
-  },
-  "/yasal/mesafeli-satis": {
-    tr: "Mesafeli Satış Sözleşmesi",
-    en: "Distance Sales Agreement",
-  },
   "/yasal/gizlilik-politikasi": {
     tr: "Gizlilik Politikası",
     en: "Privacy Policy",
@@ -76,9 +68,9 @@ const nav: Record<string, Record<Lang, string>> = {
     tr: "Kişisel Verilerin Korunması",
     en: "Personal Data Protection",
   },
-  "/yasal/uyelik-ve-kullanim": {
-    tr: "Üyelik ve Kullanım Sözleşmesi",
-    en: "Membership and Terms of Use",
+  "/yasal/kullanim-kosullari": {
+    tr: "Kullanım Koşulları",
+    en: "Terms of Use",
   },
   "/yasal/cerez-politikasi": {
     tr: "Çerez Politikası",
@@ -166,14 +158,6 @@ const titles: Record<string, Record<Lang, string>> = {
   },
   "/iletisim": { tr: "İletişim | Hectare AŞ", en: "Contact | Hectare AŞ" },
   "/galeri": { tr: "Galeri | Hectare AŞ", en: "Gallery | Hectare AŞ" },
-  "/yasal/iptal-ve-iade": {
-    tr: "İptal ve İade Koşulları | Hectare AŞ",
-    en: "Cancellation and Returns | Hectare AŞ",
-  },
-  "/yasal/mesafeli-satis": {
-    tr: "Mesafeli Satış Sözleşmesi | Hectare AŞ",
-    en: "Distance Sales Agreement | Hectare AŞ",
-  },
   "/yasal/gizlilik-politikasi": {
     tr: "Gizlilik Politikası | Hectare AŞ",
     en: "Privacy Policy | Hectare AŞ",
@@ -182,9 +166,9 @@ const titles: Record<string, Record<Lang, string>> = {
     tr: "Kişisel Verilerin Korunması | Hectare AŞ",
     en: "Personal Data Protection | Hectare AŞ",
   },
-  "/yasal/uyelik-ve-kullanim": {
-    tr: "Üyelik ve Kullanım Sözleşmesi | Hectare AŞ",
-    en: "Membership and Terms of Use | Hectare AŞ",
+  "/yasal/kullanim-kosullari": {
+    tr: "Kullanım Koşulları | Hectare AŞ",
+    en: "Terms of Use | Hectare AŞ",
   },
   "/yasal/cerez-politikasi": {
     tr: "Çerez Politikası | Hectare AŞ",
