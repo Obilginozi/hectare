@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { absoluteUrl, siteOrigin } from "@/lib/seo";
+import { assetUrl, siteOrigin } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: absoluteUrl("/sitemap.xml"),
+    sitemap: assetUrl("/sitemap.xml"),
     host: siteOrigin,
   };
 }
