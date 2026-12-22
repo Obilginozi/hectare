@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { CorpCta } from "@/components/CorpCta";
 import { useLocale } from "@/components/Locale";
 import { company } from "@/lib/content";
@@ -17,25 +17,25 @@ import { withBase } from "@/lib/paths";
 
 const fallback = "/media/newholland/tractors/tractors-hero.jpg";
 
+/** Reads ?model= in its own Suspense boundary, so the page itself stays in the static HTML. */
+function ModelFromQuery({ onChange }: { onChange: (slug: string | null) => void }) {
+  const queryModel = useSearchParams().get("model");
+
+  useEffect(() => {
+    onChange(queryModel);
+  }, [queryModel, onChange]);
+
+  return null;
+}
+
 export function TractorProductPage({ slug }: { slug: string }) {
   const { lang, t } = useLocale();
   const tr = lang === "tr";
   const router = useRouter();
-  const searchParams = useSearchParams();
   const series = findTractorSeries(slug) as NhTractorSeries | undefined;
 
   const models = series?.models ?? [];
-  const queryModel = searchParams.get("model") ?? undefined;
-  const defaultSlug = useMemo(() => {
-    if (queryModel && models.some((m) => m.slug === queryModel)) return queryModel;
-    return models[0]?.slug ?? "";
-  }, [queryModel, models]);
-
-  const [modelSlug, setModelSlug] = useState(defaultSlug);
-
-  useEffect(() => {
-    setModelSlug(defaultSlug);
-  }, [defaultSlug]);
+  const [modelSlug, setModelSlug] = useState<string | null>(null);
 
   if (!series || models.length === 0) return null;
 
@@ -62,6 +62,10 @@ export function TractorProductPage({ slug }: { slug: string }) {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <ModelFromQuery onChange={setModelSlug} />
+      </Suspense>
+
       <section className="corp-product">
         <div className="wrap">
           <nav className="corp-crumbs" aria-label="Breadcrumb">
