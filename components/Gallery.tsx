@@ -2,17 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { CorpCta } from "@/components/CorpCta";
+import { GalleryLightbox, type LightboxItem } from "@/components/GalleryLightbox";
 import { PageHeader } from "@/components/PageHeader";
 import { useLocale } from "@/components/Locale";
-import { gallery } from "@/lib/gallery";
+import { gallery, type GalleryCategory } from "@/lib/gallery";
 import { withBase } from "@/lib/paths";
 
-const gridCols = (n: number) => (n % 3 === 0 ? 3 : Math.min(n, 4));
+// Five tiles read better as 3 + 2 than as 4 + 1.
+const gridCols = (n: number) => (n % 3 === 0 || n === 5 ? 3 : Math.min(n, 4));
+
+/** Tiles of a section in display order: the clip, if any, comes first. */
+const tiles = (c: GalleryCategory): LightboxItem[] => (c.video ? [c.video, ...c.photos] : c.photos);
 
 export function Gallery() {
   const { lang } = useLocale();
   const tr = lang === "tr";
+  const [open, setOpen] = useState<{ items: LightboxItem[]; index: number } | null>(null);
+  const enlarge = tr ? "Büyüt" : "Enlarge";
   return (
     <>
       <PageHeader
@@ -59,7 +67,12 @@ export function Gallery() {
             <ul className={`gal-grid gal-grid--${gridCols(c.photos.length + (c.video ? 1 : 0))}`}>
               {c.video ? (
                 <li key={c.video.src}>
-                  <figure>
+                  <button
+                    type="button"
+                    className="gal-open"
+                    aria-label={`${enlarge}: ${c.video.alt[lang]}`}
+                    onClick={() => setOpen({ items: tiles(c), index: 0 })}
+                  >
                     <video
                       src={withBase(c.video.src)}
                       poster={withBase(c.video.poster)}
@@ -68,24 +81,34 @@ export function Gallery() {
                       loop
                       playsInline
                       preload="metadata"
-                      aria-label={c.video.alt[lang]}
                     />
-                    <figcaption>{c.video.alt[lang]}</figcaption>
-                  </figure>
+                  </button>
                 </li>
               ) : null}
-              {c.photos.map((p) => (
+              {c.photos.map((p, n) => (
                 <li key={p.src}>
-                  <figure>
+                  <button
+                    type="button"
+                    className="gal-open"
+                    aria-label={`${enlarge}: ${p.alt[lang]}`}
+                    onClick={() => setOpen({ items: tiles(c), index: n + (c.video ? 1 : 0) })}
+                  >
                     <Image src={withBase(p.src)} alt={p.alt[lang]} fill sizes="(max-width: 800px) 100vw, 40vw" style={{ objectPosition: p.position ?? "center" }} />
-                    <figcaption>{p.alt[lang]}</figcaption>
-                  </figure>
+                  </button>
                 </li>
               ))}
             </ul>
           </div>
         </section>
       ))}
+      {open ? (
+        <GalleryLightbox
+          items={open.items}
+          index={open.index}
+          onIndex={(index) => setOpen({ items: open.items, index })}
+          onClose={() => setOpen(null)}
+        />
+      ) : null}
       <CorpCta
         title={{ tr: "Projeniz için teklif alın", en: "Get a quote for your project" }}
         text={{

@@ -40,6 +40,7 @@ const photos = new Set<string>([
   "HCT-MIB-016",
   "HCT-MIB-017",
   "HCT-OTK-001",
+  "HCT-OTK-002",
   "HCT-OTK-003",
   "HCT-OTK-004",
   "HCT-OTK-005",

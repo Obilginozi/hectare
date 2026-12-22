@@ -3,7 +3,8 @@
  * (public/media/gallery, from the company's WhatsApp archive; EXIF stripped, plates and shop
  * signs cropped out) plus New Holland and facility imagery already used across the site.
  * Brands of partners listed on the site (New Holland, LEMKEN, IMAC…) may appear; no other
- * third-party marks and no manufacturing-partner names in frame or captions.
+ * third-party marks and no manufacturing-partner names in frame or alt text.
+ * Photos carry no visible caption: `alt` is for screen readers and search engines only.
  * License-free stock (Unsplash / Pexels) can be added here later; note the source per photo.
  */
 export type Bi = { tr: string; en: string };
@@ -67,9 +68,6 @@ export const gallery: GalleryCategory[] = [
       { src: "/media/gallery/teslimat-t7-cift.jpg", alt: l("Sabitlenmiş iki traktör, yola çıkmadan önce", "Two tractors strapped down before departure") },
       { src: "/media/gallery/teslimat-t6-sevk.jpg", alt: l("Traktör sevkiyatı yükleme alanında", "Tractor shipment at the loading bay"), position: "center 70%" },
       { src: "/media/gallery/teslimat-gece-yukleme.jpg", alt: l("Gece yüklemesi: lowbed üzerinde iki traktör", "Night loading: two tractors on a lowbed") },
-      { src: "/media/video1-poster.jpg", alt: l("Hasatta yan yana çalışan biçerdöver filosu", "A fleet of combines harvesting side by side") },
-      { src: "/media/unver-hero-poster.jpg", alt: l("Buğday hasadında biçerdöver", "Combine harvesting wheat") },
-      { src: "/media/home/hero-tractor-t7.jpg", alt: l("Tarlada traktör ve toprak işleme ekipmanı", "Tractor with tillage equipment in the field") },
       { src: "/media/lanes/traktor-nh-poster.jpg", alt: l("Anız tarlasında çalışan traktör", "Tractor working a stubble field") },
     ],
   },
@@ -125,7 +123,6 @@ export const gallery: GalleryCategory[] = [
       { src: "/media/gallery/kurumsal-td-filo-depo.jpg", alt: l("Toplu teslimat öncesi depoda traktörler", "Tractors in the warehouse ahead of a bulk delivery") },
       { src: "/media/gallery/kurumsal-uretim-hol.jpg", alt: l("Üretim holünde ekipman hattı", "Equipment line in the production hall") },
       { src: "/media/gallery/kurumsal-uretim-sase.jpg", alt: l("Üretimde şase ve çelik parça stoku", "Chassis and steel parts stock in production") },
-      { src: "/media/video2-poster.jpg", alt: l("Geniş tarla arazisinde hasat", "Harvest across a large estate") },
       { src: "/media/newholland/construction/construction-hero-b115d.jpg", alt: l("Sahada New Holland B115 D kazıcı yükleyici", "New Holland B115 D backhoe loader on site"), position: "70% 55%" },
     ],
   },
@@ -152,8 +149,6 @@ export const gallery: GalleryCategory[] = [
       { src: "/media/gallery/lojistik-konteyner-rotatiller.jpg", alt: l("Konteyner içinde sabitlenmiş rotatiller", "A rotary tiller secured inside a container"), position: "center 55%" },
       { src: "/media/gallery/lojistik-konteyner-ekipman.jpg", alt: l("Konteynere yüklenmiş toprak işleme ekipmanı", "Tillage equipment loaded into a container"), position: "center 55%" },
       { src: "/media/heavy/hero-poster.jpg", alt: l("Yükleyici ile römork yükleme", "Loading a trailer with a wheel loader") },
-      { src: "/media/home/hero-construction-e65d.jpg", alt: l("Sahada ekskavatör", "Excavator on site") },
-      { src: "/media/video6-poster.jpg", alt: l("Stok sahasında dozer", "Dozer at a stockpile") },
     ],
   },
 ];

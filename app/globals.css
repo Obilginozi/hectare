@@ -5944,9 +5944,13 @@ article.corp-card {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
-.gal-grid figure {
+.gal-open {
   position: relative;
-  margin: 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--paper-deep);
@@ -5965,17 +5969,91 @@ article.corp-card {
   transition: transform 0.6s ease;
 }
 
-.gal-grid figure:hover img {
+.gal-open:hover img {
   transform: scale(1.04);
 }
 
-.gal-grid figcaption {
+.gal-open:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+html:has(.gal-lightbox[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.gal-lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 3.75rem 4.5rem;
+  border: 0;
+  background: rgba(10, 12, 11, 0.92);
+}
+
+.gal-lightbox[open] {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+.gal-lightbox::backdrop {
+  background: transparent;
+}
+
+.gal-lightbox img,
+.gal-lightbox video {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.gal-lightbox button {
   position: absolute;
-  inset: auto 0 0;
-  padding: 1.6rem 0.85rem 0.7rem;
-  background: linear-gradient(transparent, rgba(12, 14, 13, 0.72));
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
   color: var(--white);
-  font-size: 0.8rem;
+  background: rgba(20, 22, 24, 0.6);
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.gal-lightbox button:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.gal-lightbox button:focus-visible {
+  outline: 2px solid var(--brass);
+}
+
+.gal-lightbox .gal-lightbox-close {
+  top: 0.6rem;
+  right: 0.85rem;
+}
+
+.gal-lightbox .gal-lightbox-prev {
+  top: calc(50% - 1.375rem);
+  left: 0.85rem;
+}
+
+.gal-lightbox .gal-lightbox-next {
+  top: calc(50% - 1.375rem);
+  right: 0.85rem;
+}
+
+@media (max-width: 700px) {
+  .gal-lightbox {
+    padding: 3.75rem 0.5rem;
+  }
 }
 
 @media (max-width: 900px) {
