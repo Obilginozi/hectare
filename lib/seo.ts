@@ -19,7 +19,7 @@ export const defaultDescription =
 export const ogImages = {
   default: "/media/og/og-home-2026-12.jpg",
   tractors: "/media/og/og-tractors.jpg",
-  construction: "/media/og/og-construction.jpg",
+  construction: "/media/og/og-construction-b115d.jpg",
   products: "/media/og/og-products.jpg",
   corporate: "/media/og/og-corporate.jpg",
   precision: "/media/og/og-precision.jpg",
