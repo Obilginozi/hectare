@@ -1,207 +1,156 @@
 import type { LegalPage } from "@/lib/legal/types";
 import { company } from "@/lib/content";
 
-const seller = {
-  name: "Hectare AŞ · Hectare Agri",
+/**
+ * Official registry details. Leave a field undefined until it is confirmed: only filled
+ * fields are shown on the legal pages.
+ */
+const registry: { title?: string; mersis?: string; tradeRegistryNo?: string } = {
+  title: "Hectare Otomotiv San. Tic. A.Ş.",
+  mersis: "0461079660400001",
+};
+
+const owner = {
+  name: registry.title ?? "Hectare AŞ",
   address: `${company.street}, ${company.locality} / ${company.region}`,
   email: company.email,
   phone: company.phoneDisplay,
   site: "https://www.hectare.com.tr",
 };
 
+const contact = {
+  tr: [
+    `${registry.title ? "Unvan" : "Firma"}: ${owner.name}`,
+    ...(registry.mersis ? [`MERSİS No: ${registry.mersis}`] : []),
+    ...(registry.tradeRegistryNo ? [`Ticaret Sicil No: ${registry.tradeRegistryNo}`] : []),
+    `Adres: ${owner.address}`,
+    `Telefon: ${owner.phone}`,
+    `E-posta: ${owner.email}`,
+  ],
+  en: [
+    `Company: ${owner.name}`,
+    ...(registry.mersis ? [`MERSIS No: ${registry.mersis}`] : []),
+    ...(registry.tradeRegistryNo ? [`Trade Registry No: ${registry.tradeRegistryNo}`] : []),
+    `Address: ${owner.address}`,
+    `Phone: ${owner.phone}`,
+    `Email: ${owner.email}`,
+  ],
+};
+
+const updated = {
+  tr: "Son güncelleme: 22 Aralık 2026",
+  en: "Last updated: 22 December 2026",
+};
+
 export const legalPages: LegalPage[] = [
   {
-    slug: "iptal-ve-iade",
+    slug: "kullanim-kosullari",
     title: {
-      tr: "İptal ve İade Koşulları",
-      en: "Cancellation and Refund Conditions",
+      tr: "Kullanım Koşulları",
+      en: "Terms of Use",
     },
     intro: {
-      tr: "Tüketici hakları, cayma hakkı ile iptal ve iade koşulları aşağıda yer almaktadır.",
-      en: "Consumer rights, the right of withdrawal, and cancellation and refund conditions are set out below.",
+      tr: "Bu site, Hectare AŞ’nin ürün ve hizmetlerini tanıtır ve teklif talebinde bulunmanızı sağlar. Siteyi kullanırken aşağıdaki koşullar geçerlidir.",
+      en: "This website presents the products and services of Hectare AŞ and lets you request a quotation. The following terms apply when you use it.",
     },
     blocks: {
       tr: [
-        { type: "h", text: "Genel" },
+        { type: "h", text: "1. Sitenin kapsamı" },
+        {
+          type: "p",
+          text: `${owner.site} adresindeki site ${owner.name} tarafından işletilir. Site yalnızca tanıtım ve iletişim amaçlıdır. Site üzerinden sipariş alınmaz, ödeme kabul edilmez ve üyelik oluşturulmaz.`,
+        },
+        { type: "h", text: "2. Teklif ve satış" },
         {
           type: "ul",
           items: [
-            "Web sitesi üzerinden elektronik ortamda sipariş verdiğiniz takdirde, size sunulan ön bilgilendirme formunu ve mesafeli satış sözleşmesini kabul etmiş sayılırsınız.",
-            "Alıcılar, satın aldıkları ürünün satış ve teslimi ile ilgili olarak 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği (RG:27.11.2014/29188) hükümleri ile yürürlükteki diğer yasalara tabidir.",
-            "Ürün sevkiyat masrafı olan kargo ücretleri alıcılar tarafından ödenir.",
-            "Satın alınan her bir ürün, 30 günlük yasal süreyi aşmamak kaydıyla alıcının gösterdiği adresteki kişi ve/veya kuruluşa teslim edilir. Bu süre içinde ürün teslim edilmezse alıcılar sözleşmeyi sona erdirebilir.",
-            "Satın alınan ürün, eksiksiz ve siparişte belirtilen niteliklere uygun ve varsa garanti belgesi, kullanım kılavuzu gibi belgelerle teslim edilmek zorundadır.",
-            "Satın alınan ürünün satılmasının imkânsızlaşması durumunda satıcı, bu durumu öğrendiğinden itibaren 3 gün içinde yazılı olarak alıcıya bildirir. 14 gün içinde toplam bedel alıcıya iade edilir.",
+            "Sitedeki ürün bilgileri bağlayıcı bir satış teklifi niteliği taşımaz. Teklif talebi göndermeniz sizi veya firmamızı satın alma ya da satış yükümlülüğü altına sokmaz.",
+            "Fiyat, stok, teknik özellik ve teslimat bilgileri, talebiniz üzerine tarafınıza iletilen teklifte belirtilir.",
+            "Satış yapılması hâlinde ödeme, teslimat, garanti, iptal ve iade koşulları taraflar arasındaki teklif ve sözleşmeyle belirlenir. Tüketicilerin yürürlükteki mevzuattan doğan hakları saklıdır.",
           ],
         },
-        { type: "h", text: "Ürün bedeli ödenmezse" },
+        { type: "h", text: "3. Ürün bilgileri" },
         {
           type: "p",
-          text: "Alıcı, satın aldığı ürün bedelini ödemez veya banka kayıtlarında iptal ederse, satıcının ürünü teslim yükümlülüğü sona erer.",
+          text: "Sitedeki teknik veriler, görseller ve belgeler bilgilendirme amaçlıdır. Ürün özellikleri modele, donanıma, üretim yılına ve pazara göre değişebilir; görseller standart donanımda bulunmayan özellikleri gösterebilir. Satın alma kararından önce güncel bilgileri ekibimizden teyit ediniz.",
         },
-        { type: "h", text: "Kredi kartının yetkisiz kullanımı" },
+        { type: "h", text: "4. Fikri mülkiyet" },
         {
           type: "p",
-          text: "Ürün teslim edildikten sonra, alıcının ödeme yaptığı kredi kartının yetkisiz kişiler tarafından haksız kullanıldığı tespit edilirse ve ürün bedeli ilgili banka veya finans kuruluşu tarafından satıcıya ödenmezse, alıcı sözleşme konusu ürünü 3 gün içinde, nakliye gideri satıcıya ait olacak şekilde satıcıya iade etmek zorundadır.",
+          text: "Sitedeki unvan, marka, logo, tasarım, metin ve görseller firmamıza veya ilgili hak sahiplerine aittir. Bu içerikler, hak sahibinin izni olmadan ticari amaçla çoğaltılamaz, yayımlanamaz veya başka bir sitede kullanılamaz.",
         },
-        { type: "h", text: "Mücbir sebeplerle teslimat gecikmesi" },
+        { type: "h", text: "5. Sitenin kullanımı" },
         {
           type: "p",
-          text: "Satıcının öngöremeyeceği mücbir sebepler oluşursa ve ürün süresinde teslim edilemezse durum alıcıya bildirilir. Alıcı siparişin iptalini, ürünün benzeri ile değiştirilmesini veya engel ortadan kalkana dek teslimatın ertelenmesini talep edebilir. İptalde nakit ödemeler 14 gün içinde iade edilir; kredi kartı ödemelerinde bedel 14 gün içinde bankaya iade edilir. Bankanın alıcı hesabına yansıtması 2–3 haftayı bulabilir.",
+          text: "Site hukuka aykırı amaçlarla, sitenin çalışmasını veya güvenliğini bozacak şekilde ya da üçüncü kişilerin haklarını ihlal edecek biçimde kullanılamaz.",
         },
-        { type: "h", text: "Ürünü kontrol etme yükümlülüğü" },
+        { type: "h", text: "6. Dış bağlantılar" },
         {
           type: "p",
-          text: "Alıcı, mal veya hizmeti teslim almadan önce muayene eder; ezik, kırık, ambalajı yırtılmış vb. hasarlı ve ayıplı ürünü kargo şirketinden teslim almaz. Teslim alınan ürünün hasarsız ve sağlam olduğu kabul edilir. Cayma hakkı kullanılacaksa ürün kullanılmamalıdır. Ürünle birlikte fatura da iade edilmelidir.",
+          text: "Site; WhatsApp, Google Haritalar, Instagram ve Facebook gibi üçüncü taraf hizmetlere bağlantı içerir. Bu hizmetlerin içeriği ve veri uygulamaları kendi sağlayıcılarının koşullarına tabidir.",
         },
-        { type: "h", text: "Cayma hakkı" },
+        { type: "h", text: "7. Kişisel veriler" },
         {
           type: "p",
-          text: "Alıcı; ürünün kendisine veya gösterdiği adresteki kişi/kuruluşa teslim tarihinden itibaren 14 gün içinde, satıcıya bildirmek şartıyla hiçbir hukuki ve cezai sorumluluk üstlenmeksizin ve gerekçe göstermeksizin malı reddederek sözleşmeden cayabilir. Hizmet sözleşmelerinde bu süre sözleşmenin imzalandığı tarihten başlar. Cayma hakkı süresi sona ermeden önce tüketicinin onayı ile ifasına başlanan hizmetlerde cayma hakkı kullanılamaz. Cayma hakkından kaynaklanan masraflar satıcıya aittir.",
+          text: "Kişisel verilerinizin nasıl işlendiği Kişisel Verilerin Korunması, Gizlilik Politikası ve Çerez Politikası sayfalarında açıklanır.",
         },
+        { type: "h", text: "8. Değişiklikler ve uyuşmazlıklar" },
         {
           type: "p",
-          text: `Cayma bildirimi için: ${seller.name}, ${seller.address}, ${seller.email}, ${seller.phone}. Bildirim iadeli taahhütlü posta, faks veya e-posta ile yapılır; ürün “Cayma hakkı kullanılamayacak ürünler” hükümleri çerçevesinde kullanılmamış olmalıdır.`,
+          text: "Bu koşullar güncellenebilir; güncel metin bu sayfada yayımlandığı tarihte geçerli olur. Uyuşmazlıklarda Türk hukuku uygulanır, İstanbul (Merkez) mahkemeleri ve icra daireleri yetkilidir. Tüketicilerin tüketici hakem heyetlerine ve tüketici mahkemelerine başvuru hakkı saklıdır.",
         },
-        { type: "h", text: "İade koşulları" },
-        {
-          type: "ul",
-          items: [
-            "İade edilecek ürünün faturası (kurumsal faturalarda iade faturası zorunludur), iade formu, kutu, ambalaj ve varsa standart aksesuarlar eksiksiz ve hasarsız teslim edilir.",
-            "Satıcı, cayma bildiriminin ulaşmasından itibaren en geç 10 gün içinde toplam bedeli ve alıcıyı borç altına sokan belgeleri iade eder; 20 gün içinde malı geri alır.",
-            "Alıcının kusurundan kaynaklanan değer azalması veya iade imkânsızlığında alıcı kusuru oranında zararları tazmin eder. Cayma süresi içinde usulüne uygun kullanımdan doğan değişikliklerden alıcı sorumlu değildir.",
-          ],
-        },
-        { type: "h", text: "Cayma hakkı kullanılamayacak ürünler" },
-        {
-          type: "p",
-          text: "Alıcının isteği veya açıkça kişisel ihtiyaçları doğrultusunda hazırlanan ve geri gönderilmeye elverişli olmayan ürünler; tek kullanımlık ürünler; çabuk bozulma tehlikesi olan mallar; ambalajı açıldığında sağlık ve hijyen açısından iadesi uygun olmayan ürünler; teslimden sonra başka ürünlerle karışan ve ayrıştırılması mümkün olmayan ürünler; elektronik ortamda anında ifa edilen hizmetler veya gayrimaddi mallar ile ambalajı açılmış ses/görüntü kayıtları, kitap, dijital içerik, yazılım ve benzeri ürünlerde yönetmelik gereği cayma hakkı kullanılamaz.",
-        },
-        { type: "h", text: "Ödeme ve teslimat" },
-        {
-          type: "p",
-          text: "Ödeme, banka havalesi/EFT veya kredi kartı ile yapılabilir. Online kredi kartı ödemelerinde sipariş sonunda tutar çekilir. Temerrüt halinde alıcı, kart sahibi banka ile arasındaki sözleşme çerçevesinde sorumlu olur.",
-        },
+        { type: "h", text: "İletişim" },
+        { type: "ul", items: contact.tr },
+        { type: "p", text: updated.tr },
       ],
       en: [
-        { type: "h", text: "General" },
+        { type: "h", text: "1. Scope of the website" },
+        {
+          type: "p",
+          text: `The website at ${owner.site} is operated by ${owner.name}. It is for information and contact purposes only. No orders are taken, no payments are accepted and no user accounts are created through the website.`,
+        },
+        { type: "h", text: "2. Quotations and sales" },
         {
           type: "ul",
           items: [
-            "By placing an electronic order through the website, you are deemed to have accepted the pre-information form and the distance sales agreement.",
-            "Buyers are subject to Law No. 6502 on the Protection of Consumers, the Distance Contracts Regulation and other applicable laws.",
-            "Shipping costs are paid by the buyer.",
-            "Each purchased product is delivered within the statutory period of no more than 30 days to the person or organisation at the address given by the buyer. If delivery does not take place within this period, the buyer may terminate the contract.",
-            "The product must be delivered complete, in accordance with the order, and with any warranty certificate and user manual where applicable.",
-            "If sale of the product becomes impossible, the seller notifies the buyer in writing within 3 days of learning of the situation and refunds the total price within 14 days.",
+            "Product information on the website is not a binding offer for sale. Sending a quotation request does not oblige you to buy or our company to sell.",
+            "Price, availability, technical specifications and delivery details are stated in the quotation sent to you on request.",
+            "Where a sale takes place, the payment, delivery, warranty, cancellation and return terms are set out in the quotation and contract between the parties. Consumers’ rights under applicable law are reserved.",
           ],
         },
-        { type: "h", text: "Right of withdrawal" },
+        { type: "h", text: "3. Product information" },
         {
           type: "p",
-          text: `The buyer may withdraw from the contract within 14 days of delivery without giving any reason, by notifying the seller. Contact: ${seller.name}, ${seller.address}, ${seller.email}, ${seller.phone}. Costs arising from withdrawal are borne by the seller.`,
+          text: "Technical data, images and documents on the website are for information. Product specifications may vary by model, equipment, production year and market, and images may show features that are not standard equipment. Please confirm current details with our team before making a purchase decision.",
         },
-        { type: "h", text: "Returns" },
+        { type: "h", text: "4. Intellectual property" },
         {
           type: "p",
-          text: "Within 10 days of receiving the withdrawal notice the seller refunds the total price; within 20 days the seller takes the goods back. The invoice, return form, packaging and standard accessories must be returned complete and undamaged.",
+          text: "The company name, trademarks, logos, designs, texts and images on the website belong to our company or to their respective owners. They may not be reproduced, published or used on another website for commercial purposes without the owner’s permission.",
         },
-      ],
-    },
-  },
-  {
-    slug: "mesafeli-satis",
-    title: {
-      tr: "Mesafeli Satış Sözleşmesi",
-      en: "Distance Sales Agreement",
-    },
-    intro: {
-      tr: "Bu sözleşme, alıcı ile satıcı arasında 6502 sayılı Kanun ve Mesafeli Sözleşmeler Yönetmeliği kapsamında hak ve yükümlülükleri düzenler.",
-      en: "This agreement sets out the rights and obligations of buyer and seller under Law No. 6502 and the Distance Contracts Regulation.",
-    },
-    blocks: {
-      tr: [
-        { type: "h", text: "1. Taraflar" },
+        { type: "h", text: "5. Use of the website" },
         {
           type: "p",
-          text: `Satıcı: ${seller.name}. Adres: ${seller.address}. Telefon: ${seller.phone}. E-posta: ${seller.email}. Alıcı: Sipariş sırasında bildirilen ad, soyad ve adres bilgileri.`,
+          text: "The website may not be used for unlawful purposes, in a way that disrupts its operation or security, or in a way that infringes the rights of third parties.",
         },
+        { type: "h", text: "6. External links" },
         {
           type: "p",
-          text: "Alıcı, siparişi onayladığında ürün bedeli ile varsa kargo, vergi ve diğer ek ücretleri ödeme yükümlülüğü altına girdiğini ve bu konuda bilgilendirildiğini kabul eder.",
+          text: "The website links to third-party services such as WhatsApp, Google Maps, Instagram and Facebook. Their content and data practices are subject to the terms of their own providers.",
         },
-        { type: "h", text: "2. Tanımlar" },
+        { type: "h", text: "7. Personal data" },
         {
           type: "p",
-          text: "Kanun: 6502 sayılı Tüketicinin Korunması Hakkında Kanun. Yönetmelik: Mesafeli Sözleşmeler Yönetmeliği (RG:27.11.2014/29188). Satıcı: Ticari veya mesleki faaliyetleri kapsamında tüketiciye mal sunan şirket. Alıcı: Mal veya hizmeti ticari veya mesleki olmayan amaçlarla edinen gerçek ya da tüzel kişi. Site: Satıcıya ait internet sitesi. Mal: Alışverişe konu taşınır eşya ve elektronik ortamda kullanılmak üzere hazırlanan gayrimaddi mallar.",
+          text: "The Protection of Personal Data, Privacy Policy and Cookie Policy pages explain how your personal data is processed.",
         },
-        { type: "h", text: "3. Konu" },
+        { type: "h", text: "8. Changes and disputes" },
         {
           type: "p",
-          text: "Sözleşme, alıcının site üzerinden elektronik ortamda sipariş verdiği ürünün satışı ve teslimi ile ilgili tarafların hak ve yükümlülüklerini düzenler. Sitede ilan edilen fiyatlar satış fiyatıdır; güncellenene veya değiştirilene kadar geçerlidir. Süreli fiyatlar belirtilen süre sonuna kadar geçerlidir.",
+          text: "These terms may be updated; the current text applies from the date it is published on this page. Turkish law governs any dispute, and the Istanbul (Central) courts and enforcement offices have jurisdiction. Consumers’ right to apply to consumer arbitration committees and consumer courts is reserved.",
         },
-        { type: "h", text: "4. Satıcı bilgileri" },
-        {
-          type: "p",
-          text: `${seller.name}. ${seller.address}. ${seller.phone}. ${seller.email}.`,
-        },
-        { type: "h", text: "5. Genel hükümler" },
-        {
-          type: "ul",
-          items: [
-            "Alıcı, ürünün temel nitelikleri, satış fiyatı, ödeme şekli ve teslimata ilişkin ön bilgileri okuyup elektronik ortamda teyit ettiğini kabul eder.",
-            "Her ürün, 30 günlük yasal süreyi aşmamak kaydıyla ön bilgilerde belirtilen süre içinde teslim edilir; aksi halde alıcının sözleşmeyi feshetme hakkı saklıdır.",
-            "Satıcı ürünü eksiksiz, siparişte belirtilen niteliklere uygun ve ilgili belgelerle teslim etmeyi taahhüt eder.",
-            "Sipariş konusu ürünün ifasının imkânsızlaşması halinde satıcı 3 gün içinde yazılı bildirir ve 14 gün içinde bedeli iade eder.",
-            "Ürün bedelinin ödenmemesi veya banka kaydında iptali halinde satıcının teslim yükümlülüğü sona erer.",
-            "Kredi kartının yetkisiz kullanımında alıcı ürünü 3 gün içinde, nakliye satıcıya ait olmak üzere iade eder.",
-            "Mücbir sebep halinde satıcı durumu bildirir; alıcı iptal, emsal ürün veya erteleme talep edebilir.",
-            "Alıcı teslim öncesi ürünü muayene eder; hasarlı ürünü teslim almaz. Cayma kullanılacaksa ürün kullanılmaz; fatura iade edilir.",
-            "Alıcı siteyi kamu düzenine, genel ahlaka ve yasalara aykırı biçimde kullanamaz.",
-          ],
-        },
-        { type: "h", text: "6. Cayma hakkı" },
-        {
-          type: "p",
-          text: "Mal satışında teslimden itibaren 14 gün, hizmette sözleşme tarihinden itibaren 14 gün içinde cayma hakkı kullanılabilir. Bildirim yazılı yapılır. İade için fatura, iade formu ve ürün eksiksiz/hasarsız teslim edilir. Satıcı bildirimin ulaşmasından itibaren 10 gün içinde bedeli iade eder, 20 gün içinde malı alır.",
-        },
-        { type: "h", text: "7. Yetkili mahkeme" },
-        {
-          type: "p",
-          text: "Uyuşmazlıklarda, kanunda belirtilen parasal sınırlar dâhilinde tüketicinin yerleşim yerindeki veya işlemin yapıldığı yerdeki tüketici hakem heyeti veya tüketici mahkemesi yetkilidir.",
-        },
-        { type: "h", text: "8. Yürürlük" },
-        {
-          type: "p",
-          text: "Alıcı, site üzerinden verdiği siparişe ait ödemeyi gerçekleştirdiğinde bu sözleşmenin tüm şartlarını kabul etmiş sayılır.",
-        },
-      ],
-      en: [
-        { type: "h", text: "1. Parties" },
-        {
-          type: "p",
-          text: `Seller: ${seller.name}. Address: ${seller.address}. Phone: ${seller.phone}. Email: ${seller.email}. Buyer: the name and address stated in the order.`,
-        },
-        { type: "h", text: "2. Subject" },
-        {
-          type: "p",
-          text: "This agreement governs the sale and delivery of products ordered electronically on the seller’s website under Law No. 6502 and the Distance Contracts Regulation.",
-        },
-        { type: "h", text: "3. Main terms" },
-        {
-          type: "ul",
-          items: [
-            "Delivery takes place within no more than 30 days.",
-            "If performance becomes impossible, the seller notifies the buyer within 3 days and refunds within 14 days.",
-            "The buyer may withdraw within 14 days of delivery for goods sales.",
-            "After withdrawal notice, the seller refunds within 10 days and takes back the goods within 20 days.",
-          ],
-        },
-        { type: "h", text: "4. Disputes" },
-        {
-          type: "p",
-          text: "Consumer arbitration committees or consumer courts at the buyer’s place of residence or the place of the transaction are competent within the monetary limits set by law.",
-        },
+        { type: "h", text: "Contact" },
+        { type: "ul", items: contact.en },
+        { type: "p", text: updated.en },
       ],
     },
   },
@@ -212,96 +161,95 @@ export const legalPages: LegalPage[] = [
       en: "Privacy Policy",
     },
     intro: {
-      tr: "Bu gizlilik ve güvenlik politikası, Hectare Agri’ye ait internet sitesinin kullanımı sırasında kişisel verilerin nasıl işlendiğini açıklar.",
-      en: "This privacy and security policy explains how personal data is processed when using the Hectare Agri website.",
+      tr: "Bu politika, siteyi ziyaret ettiğinizde ve bizimle iletişime geçtiğinizde hangi bilgilerin işlendiğini açıklar.",
+      en: "This policy explains which information is processed when you visit the website and when you contact us.",
     },
     blocks: {
       tr: [
+        { type: "h", text: "Siteyi ziyaret ettiğinizde" },
         {
           type: "p",
-          text: `${seller.site} adresinde yer alan hizmetler ${seller.name} firmasına aittir ve firmamız tarafından işletilir.`,
+          text: "Siteyi kişisel bilgi vermeden gezebilirsiniz. Sitede üyelik, online sipariş veya ödeme sistemi bulunmaz; kart veya banka bilgisi istenmez.",
         },
-        { type: "h", text: "Toplanan bilgiler" },
         {
           type: "p",
-          text: "İletişim, talep veya site üzerindeki formlar aracılığıyla ad-soyad, firma bilgileri, telefon, adres ve e-posta gibi kişisel bilgiler işin doğası gereği toplanabilir. Bu sitede iletişim öncelikle telefon, e-posta ve WhatsApp üzerinden kurulur; sitede form bulunmuyorsa mesaj saklanmaz.",
+          text: "Site, barındırma hizmeti sağlayıcımız Cloudflare üzerinden yayımlanır. Sayfaların size iletilmesi ve sitenin güvenliği için IP adresi, tarayıcı türü, erişim zamanı ve istenen sayfa gibi teknik bilgiler bu sağlayıcı tarafından işlenebilir.",
+        },
+        { type: "h", text: "Bizimle iletişime geçtiğinizde" },
+        {
+          type: "p",
+          text: "Teklif formuna yazdığınız ad soyad, firma, e-posta, telefon, ülke, ilgi alanı ve mesaj bilgileri sitede saklanmaz. Form, bu bilgilerle hazırlanmış bir e-postayı kendi e-posta uygulamanızda açar; bilgiler ancak siz e-postayı gönderdiğinizde bize ulaşır. Telefon, e-posta veya WhatsApp ile ulaştığınızda da paylaştığınız iletişim ve talep bilgileri işlenir.",
         },
         { type: "h", text: "Kullanım amaçları" },
         {
           type: "p",
-          text: "Toplanan bilgiler; taleplerinize yanıt vermek, ürün ve tedarik süreçlerini yürütmek, onayınız halinde kampanya ve ürün bilgilendirmesi yapmak, hizmet kalitesini geliştirmek ve yasal yükümlülükleri yerine getirmek amacıyla kullanılır. Bu amaçlar dışında üçüncü kişilere açıklanmaz.",
+          text: "Bu bilgiler; talebinizi yanıtlamak, teklif hazırlamak, satış ve tedarik sürecini yürütmek ve yasal yükümlülükleri yerine getirmek için kullanılır. Bilgileriniz satılmaz.",
         },
-        { type: "h", text: "IP ve teknik kayıtlar" },
+        { type: "h", text: "Paylaşım" },
         {
           type: "p",
-          text: "Sistem sorunlarının tanımlanması ve hizmete ilişkin uyuşmazlıkların çözümü için IP adresi kaydedilebilir. Bu bilgiler genel tanımlama ve istatistiksel değerlendirme amacıyla da kullanılabilir.",
+          text: "Bilgileriniz yalnızca yukarıdaki amaçlar için gerekli olduğu ölçüde e-posta ve barındırma hizmeti sağlayıcılarıyla, talebinizin gerektirdiği tedarikçi ve iş ortaklarıyla ve yasal olarak yetkili kurumlarla paylaşılabilir. Ayrıntılar Kişisel Verilerin Korunması sayfasındadır.",
         },
-        { type: "h", text: "Gizlilik taahhüdü" },
+        { type: "h", text: "Üçüncü taraf hizmetler" },
         {
           type: "p",
-          text: "Firmamız gizli bilgileri özel ve gizli tutmayı, yetkisiz kullanımını ve üçüncü kişilere ifşasını önlemek için gerekli tedbirleri almayı taahhüt eder.",
-        },
-        { type: "h", text: "Ödeme güvenliği" },
-        {
-          type: "p",
-          text: "Online ödeme süreçlerinde kredi kartı bilgileri sistemimizde saklanmaz. Kart bilgileri güvenli protokoller ile ilgili bankaya iletilir. Mail-order yöntemiyle iletilen kart bilgileri olası itiraz süreçleri için sınırlı süre tutulup ardından imha edilir.",
-        },
-        { type: "h", text: "Üçüncü taraf siteler" },
-        {
-          type: "p",
-          text: "Sitemiz başka sitelere bağlantı verebilir. Bu sitelerin gizlilik uygulamalarından firmamız sorumlu değildir.",
-        },
-        { type: "h", text: "İstisnai açıklama halleri" },
-        {
-          type: "ul",
-          items: [
-            "Yürürlükteki hukuk kurallarının getirdiği zorunluluklar",
-            "Sözleşme gereklerinin yerine getirilmesi",
-            "Yetkili idari veya adli makamların usulüne uygun talepleri",
-            "Kullanıcıların hak veya güvenliğini korumak için gerekli haller",
-          ],
+          text: "İletişim sayfasında Google Haritalar gömülüdür; bu sayfayı açtığınızda Google, IP adresiniz gibi teknik bilgileri alabilir. WhatsApp, Instagram ve Facebook bağlantılarını kullandığınızda ilgili hizmetin kendi gizlilik koşulları geçerlidir.",
         },
         { type: "h", text: "E-posta güvenliği" },
         {
           type: "p",
-          text: "E-posta ile kredi kartı numarası veya şifrelerinizi paylaşmayınız. E-posta içeriği üçüncü kişilerce görülebilir.",
-        },
-        { type: "h", text: "Çerezler" },
-        {
-          type: "p",
-          text: "Site kullanımı hakkında teknik iletişim dosyaları (çerezler) kullanılabilir. Ayrıntılar için Çerez Politikası sayfasına bakınız.",
+          text: "Kredi kartı numarası, şifre veya benzeri hassas bilgileri e-posta ya da WhatsApp ile göndermeyiniz.",
         },
         { type: "h", text: "Değişiklikler ve iletişim" },
         {
           type: "p",
-          text: `Bu politika güncellenebilir; yayınlandığı tarihte yürürlüğe girer. Sorularınız için ${seller.email} adresine yazabilir veya ${seller.phone} numarasını arayabilirsiniz. ${seller.address}.`,
+          text: "Bu politika güncellenebilir; güncel metin bu sayfada yayımlanır. Sorularınız için bize ulaşabilirsiniz.",
         },
+        { type: "ul", items: contact.tr },
+        { type: "p", text: updated.tr },
       ],
       en: [
+        { type: "h", text: "When you visit the website" },
         {
           type: "p",
-          text: `The services at ${seller.site} belong to ${seller.name} and are operated by our company.`,
+          text: "You can browse the website without giving personal information. It has no user accounts, online ordering or payment system, and never asks for card or bank details.",
         },
-        { type: "h", text: "Information collected" },
         {
           type: "p",
-          text: "Personal data such as name, company details, phone, address and email may be collected through contact or request channels. On this site, contact is primarily by phone, email and WhatsApp.",
+          text: "The website is delivered through our hosting provider, Cloudflare. Technical information such as IP address, browser type, access time and requested page may be processed by this provider to deliver the pages and keep the website secure.",
+        },
+        { type: "h", text: "When you contact us" },
+        {
+          type: "p",
+          text: "The name, company, email, phone, country, area of interest and message you enter in the quotation form are not stored on the website. The form opens an email prepared with these details in your own mail app, and we receive them only when you send that email. When you contact us by phone, email or WhatsApp, the contact and request details you share are also processed.",
         },
         { type: "h", text: "Purposes" },
         {
           type: "p",
-          text: "Data is used to respond to requests, run supply processes, send product information where consented, improve service quality and meet legal obligations. It is not disclosed to third parties outside these purposes.",
+          text: "This information is used to answer your request, prepare a quotation, carry out the sales and supply process and meet legal obligations. Your information is not sold.",
         },
-        { type: "h", text: "Security and exceptions" },
+        { type: "h", text: "Sharing" },
         {
           type: "p",
-          text: "We take measures to keep confidential information secure. Disclosure may occur where required by law, to perform contracts, upon lawful authority request, or to protect rights and safety.",
+          text: "Your information may be shared only as far as needed for the purposes above with email and hosting service providers, with suppliers and business partners involved in your request, and with legally authorised bodies. Details are on the Protection of Personal Data page.",
         },
-        { type: "h", text: "Contact" },
+        { type: "h", text: "Third-party services" },
         {
           type: "p",
-          text: `${seller.email} · ${seller.phone} · ${seller.address}`,
+          text: "The Contact page embeds Google Maps; when you open it, Google may receive technical information such as your IP address. When you use the WhatsApp, Instagram or Facebook links, the privacy terms of that service apply.",
         },
+        { type: "h", text: "Email security" },
+        {
+          type: "p",
+          text: "Please do not send credit card numbers, passwords or similar sensitive information by email or WhatsApp.",
+        },
+        { type: "h", text: "Changes and contact" },
+        {
+          type: "p",
+          text: "This policy may be updated; the current text is published on this page. You can contact us with any questions.",
+        },
+        { type: "ul", items: contact.en },
+        { type: "p", text: updated.en },
       ],
     },
   },
@@ -312,166 +260,143 @@ export const legalPages: LegalPage[] = [
       en: "Protection of Personal Data",
     },
     intro: {
-      tr: "Hectare Agri olarak kişisel verilerinizin 6698 sayılı Kişisel Verilerin Korunması Kanunu’na uygun işlenmesi ve muhafazasına önem veriyoruz.",
-      en: "As Hectare Agri we attach importance to processing and safeguarding your personal data in accordance with Law No. 6698.",
+      tr: "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında, bizimle iletişime geçen kişilere yönelik aydınlatma metnidir.",
+      en: "Information notice under Law No. 6698 on the Protection of Personal Data (KVKK) for people who contact us.",
     },
     blocks: {
       tr: [
+        { type: "h", text: "1. Veri sorumlusu" },
         {
           type: "p",
-          text: "Müşterilerimizi; kişisel verilerin toplanması, işlenmesi ve aktarılması amaçları ile yöntemleri ve Kanun’dan kaynaklanan hakları hakkında bilgilendirmek isteriz.",
+          text: "Kişisel verileriniz, veri sorumlusu sıfatıyla aşağıda bilgileri yer alan firmamız tarafından işlenir.",
         },
-        { type: "h", text: "1. Toplama yöntemleri" },
-        {
-          type: "p",
-          text: "Veri sorumlusu sıfatıyla; markalarımızın hizmetlerinden yararlanabilmeniz, onayınız halinde kampanyalar hakkında bilgilendirme, öneri ve şikayetlerin kaydı, daha iyi hizmet standartları ve ticari/iş stratejilerinin belirlenmesi amaçlarıyla kişisel verilerinizi sözlü, yazılı veya elektronik yöntemlerle; internet sitesi, sosyal medya, mobil uygulamalar ve benzeri kanallar üzerinden toplayabiliriz.",
-        },
-        { type: "h", text: "2. İşleme ve amaçlar" },
-        {
-          type: "p",
-          text: "Çağrı merkezi, yazılı iletişim, sosyal medya, mobil ve diğer kanallar üzerinden onayınız dâhilinde elde edilen kişisel ve/veya özel nitelikli kişisel verileriniz; tamamen veya kısmen elde edilebilir, kaydedilebilir, saklanabilir, güncellenebilir, sınıflandırılabilir, amaç için gerekli süre boyunca muhafaza edilebilir ve kanuni veya hizmete bağlı gerekliliklerde yurt içinde/yurt dışında ilgili üçüncü kişilerle paylaşılabilir.",
-        },
-        { type: "h", text: "3. Aktarım" },
-        {
-          type: "p",
-          text: "Kişisel verileriniz; açık rızanıza veya Kanun’daki güvenlik ve gizlilik esaslarına uygun olarak, faaliyetlerin yürütülmesi, iş ilişkilerinin sağlanması, hizmet ve fırsat sunulması ve hizmet kalitesinin artırılması amacıyla grup şirketleri, iş ortakları, tedarikçiler, denetim şirketleri ve yetkili kamu kurumlarıyla paylaşılabilecektir.",
-        },
-        { type: "h", text: "4. Kanun’un 11. maddesindeki haklarınız" },
+        { type: "ul", items: contact.tr },
+        { type: "h", text: "2. İşlenen veriler" },
         {
           type: "ul",
           items: [
-            "Kişisel verilerinizin işlenip işlenmediğini ve hangi verilerin işlendiğini öğrenme",
-            "İşleme amaçlarına ilişkin bilgi alma",
-            "Yurt içinde veya yurt dışında aktarılan üçüncü kişileri bilme",
-            "Eksik veya yanlış işlenmiş verilerin düzeltilmesini isteme",
-            "Kanun’a uygun olarak silinmesini veya yok edilmesini isteme",
-            "Düzeltme, silme veya yok etme işlemlerinin aktarıldığı üçüncü kişilere bildirilmesini isteme",
-            "Otomatik sistemlerle analiz sonucu aleyhinize bir sonuca itiraz etme",
-            "Kişisel verilerinizin birer kopyasını alma",
+            "Kimlik ve iletişim bilgileri: ad soyad, firma, telefon, e-posta, ülke ve paylaşmanız hâlinde adres",
+            "Talep bilgileri: ilgilendiğiniz ürün, mesajınız ve yazışmalarımız",
+            "Teknik bilgiler: siteye erişim sırasında oluşan IP adresi, tarayıcı ve erişim zamanı bilgileri",
           ],
         },
-        { type: "h", text: "Gizlilik ve güvenlik" },
-        {
-          type: "p",
-          text: "Toplanan bilgiler kampanya, hizmet iyileştirme ve iletişim süreçlerinde kullanılır; habersizce üçüncü şahıslara satılmaz veya faaliyet dışı ticari amaçla kullanılmaz. Resmi makamların usulüne uygun talepleri saklıdır. Ödeme sayfalarında kredi kartı bilgileri firmamız sunucularında tutulmaz.",
-        },
-        { type: "h", text: "İletişim" },
-        {
-          type: "p",
-          text: `Ünvan: ${seller.name}. Adres: ${seller.address}. Telefon: ${seller.phone}. E-posta: ${seller.email}.`,
-        },
-      ],
-      en: [
-        {
-          type: "p",
-          text: "We inform customers about the purposes and methods of collecting, processing and transferring personal data, and about rights arising from the Law.",
-        },
-        { type: "h", text: "1. Collection" },
-        {
-          type: "p",
-          text: "As data controller we may collect personal data verbally, in writing or electronically through the website, social media and similar channels to provide services, record requests and complaints, improve standards and, where consented, share campaign information.",
-        },
-        { type: "h", text: "2. Your rights under Article 11" },
+        { type: "h", text: "3. İşleme amaçları ve hukuki sebepler" },
         {
           type: "ul",
           items: [
-            "Learn whether your data is processed and which data is processed",
-            "Receive information on processing purposes",
-            "Learn third parties to whom data is transferred",
+            "Talebinizi yanıtlamak, teklif hazırlamak ve satış sürecini yürütmek: sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (Kanun m. 5/2-c)",
+            "Fatura, gümrük ve muhasebe gibi yasal yükümlülükleri yerine getirmek: hukuki yükümlülük (m. 5/2-ç)",
+            "Olası uyuşmazlıklarda haklarımızı korumak: bir hakkın tesisi, kullanılması veya korunması (m. 5/2-e)",
+            "Sitenin çalışmasını ve güvenliğini sağlamak, iş ilişkilerini yürütmek: meşru menfaat (m. 5/2-f)",
+          ],
+        },
+        { type: "h", text: "4. Toplama yöntemi" },
+        {
+          type: "p",
+          text: "Verileriniz; telefon, e-posta, WhatsApp ve sosyal medya üzerinden ya da yüz yüze görüşmelerde sizin paylaşmanızla, teknik bilgiler ise siteye erişiminiz sırasında elektronik ortamda toplanır. Sitedeki teklif formu verilerinizi kaydetmez; bilgilerinizle hazırlanan e-postayı kendi e-posta uygulamanızda açar.",
+        },
+        { type: "h", text: "5. Aktarım" },
+        {
+          type: "p",
+          text: "Verileriniz, yukarıdaki amaçlarla sınırlı olarak; talebinizin gerektirdiği tedarikçi, iş ortağı, nakliye ve gümrük firmalarına, mali ve hukuki danışmanlara, e-posta, mesajlaşma ve barındırma hizmeti sağlayıcılarına ve yetkili kamu kurumlarına aktarılabilir.",
+        },
+        {
+          type: "p",
+          text: "E-posta (Google), mesajlaşma (WhatsApp) ve barındırma (Cloudflare) hizmetlerinin sunucuları yurt dışında bulunabilir. Bu hizmetler kullanıldığında verileriniz yurt dışına aktarılabilir; bu aktarımlar Kanun’un 9. maddesine tabidir.",
+        },
+        { type: "h", text: "6. Saklama süresi" },
+        {
+          type: "p",
+          text: "Verileriniz, işleme amacının gerektirdiği süre ve ilgili mevzuatta öngörülen süreler boyunca saklanır; ardından silinir, yok edilir veya anonim hâle getirilir.",
+        },
+        { type: "h", text: "7. Kanun’un 11. maddesindeki haklarınız" },
+        {
+          type: "ul",
+          items: [
+            "Kişisel verilerinizin işlenip işlenmediğini öğrenme",
+            "İşlenmişse buna ilişkin bilgi talep etme",
+            "İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme",
+            "Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme",
+            "Eksik veya yanlış işlenmişse düzeltilmesini isteme",
+            "Kanun’daki şartlar çerçevesinde silinmesini veya yok edilmesini isteme",
+            "Düzeltme, silme ve yok etme işlemlerinin verilerin aktarıldığı üçüncü kişilere bildirilmesini isteme",
+            "Yalnızca otomatik sistemlerle analiz edilmesi sonucu aleyhinize bir sonucun ortaya çıkmasına itiraz etme",
+            "Kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde zararın giderilmesini talep etme",
+          ],
+        },
+        { type: "h", text: "8. Başvuru" },
+        {
+          type: "p",
+          text: `Haklarınıza ilişkin taleplerinizi ${owner.address} adresine yazılı olarak veya ${owner.email} adresine e-postayla iletebilirsiniz. Başvurunuz, niteliğine göre en kısa sürede ve en geç otuz gün içinde sonuçlandırılır.`,
+        },
+        { type: "p", text: updated.tr },
+      ],
+      en: [
+        { type: "h", text: "1. Data controller" },
+        {
+          type: "p",
+          text: "Your personal data is processed by our company, whose details are below, as data controller.",
+        },
+        { type: "ul", items: contact.en },
+        { type: "h", text: "2. Data processed" },
+        {
+          type: "ul",
+          items: [
+            "Identity and contact details: name, company, phone, email, country and, if you share it, address",
+            "Request details: the product you are interested in, your message and our correspondence",
+            "Technical information: IP address, browser and access time generated when you access the website",
+          ],
+        },
+        { type: "h", text: "3. Purposes and legal grounds" },
+        {
+          type: "ul",
+          items: [
+            "Answering your request, preparing a quotation and carrying out the sales process: directly related to concluding or performing a contract (Law Art. 5/2-c)",
+            "Meeting legal duties such as invoicing, customs and accounting: legal obligation (Art. 5/2-ç)",
+            "Protecting our rights in possible disputes: establishing, exercising or protecting a right (Art. 5/2-e)",
+            "Keeping the website running and secure and managing business relations: legitimate interest (Art. 5/2-f)",
+          ],
+        },
+        { type: "h", text: "4. How data is collected" },
+        {
+          type: "p",
+          text: "Data is collected when you share it by phone, email, WhatsApp, social media or in person; technical information is collected electronically when you access the website. The quotation form does not record your data; it opens an email prepared with your details in your own mail app.",
+        },
+        { type: "h", text: "5. Transfers" },
+        {
+          type: "p",
+          text: "Limited to the purposes above, your data may be transferred to the suppliers, business partners, carriers and customs firms your request requires, to financial and legal advisers, to email, messaging and hosting service providers, and to authorised public bodies.",
+        },
+        {
+          type: "p",
+          text: "The servers of the email (Google), messaging (WhatsApp) and hosting (Cloudflare) services may be located abroad. When these services are used, your data may be transferred abroad; such transfers are subject to Article 9 of the Law.",
+        },
+        { type: "h", text: "6. Retention" },
+        {
+          type: "p",
+          text: "Your data is kept for as long as the purpose requires and for the periods set by applicable legislation, and is then deleted, destroyed or anonymised.",
+        },
+        { type: "h", text: "7. Your rights under Article 11" },
+        {
+          type: "ul",
+          items: [
+            "Learn whether your personal data is processed",
+            "Request information if it has been processed",
+            "Learn the purpose of processing and whether data is used accordingly",
+            "Know the third parties in Türkiye or abroad to whom data is transferred",
             "Request correction of incomplete or inaccurate data",
-            "Request deletion or destruction in accordance with the Law",
-            "Request that third parties be informed of correction, deletion or destruction",
-            "Object to adverse outcomes of exclusively automated analysis",
-            "Obtain a copy of your personal data",
+            "Request deletion or destruction under the conditions in the Law",
+            "Request that third parties who received the data be informed of correction, deletion or destruction",
+            "Object to an outcome against you that results solely from automated analysis",
+            "Claim compensation for damage caused by unlawful processing",
           ],
         },
-        { type: "h", text: "Contact" },
+        { type: "h", text: "8. Applications" },
         {
           type: "p",
-          text: `${seller.name}. ${seller.address}. ${seller.phone}. ${seller.email}.`,
+          text: `You can send requests about your rights in writing to ${owner.address} or by email to ${owner.email}. Requests are concluded as soon as possible depending on their nature, and within thirty days at the latest.`,
         },
-      ],
-    },
-  },
-  {
-    slug: "uyelik-ve-kullanim",
-    title: {
-      tr: "Üyelik ve Kullanım Sözleşmesi",
-      en: "Membership and Terms of Use",
-    },
-    intro: {
-      tr: "Lütfen sitemizi kullanmadan önce bu kullanım şartlarını dikkatlice okuyunuz.",
-      en: "Please read these terms of use carefully before using our site.",
-    },
-    blocks: {
-      tr: [
-        {
-          type: "p",
-          text: `${seller.site} adresindeki site ${seller.name} firmasına aittir. Siteyi kullanan kişiler aşağıdaki şartları kabul etmiş sayılır. Kullanıcı, 18 yaş üzerinde olduğunu, sözleşmeyi okuduğunu ve şartlarla bağlı olduğunu kabul eder.`,
-        },
-        { type: "h", text: "1. Sorumluluklar" },
-        {
-          type: "ul",
-          items: [
-            "Firma, fiyatlar ile sunulan ürün ve hizmetler üzerinde değişiklik yapma hakkını saklı tutar.",
-            "Kullanıcı, siteye tersine mühendislik uygulamayacağını ve kaynak koduna ulaşmaya çalışmayacağını kabul eder.",
-            "Eksik veya yanlış bilgi nedeniyle doğacak zararlardan kullanıcı sorumludur; sözleşme ihlalinde üyelik sona erdirilebilir.",
-            "Site iyileştirme ve yasal gereklilikler kapsamında IP adresi, erişim tarihi/saati ve ziyaret edilen sayfalar gibi teknik bilgiler toplanabilir.",
-            "Kullanıcı, genel ahlaka, kanuna ve üçüncü kişilerin haklarına aykırı içerik üretemez; aksi halde hesap askıya alınabilir veya sona erdirilebilir.",
-          ],
-        },
-        { type: "h", text: "2. Fikri mülkiyet" },
-        {
-          type: "p",
-          text: "Sitedeki unvan, marka, logo, tasarım, bilgi ve yöntemler firmaya veya ilgili hak sahibine aittir. Siteyi ziyaret etmek bu haklar üzerinde hak vermez. İçerik izinsiz çoğaltılamaz, yayınlanamaz veya başka bir sitede kullanılamaz.",
-        },
-        { type: "h", text: "3. Gizli bilgiler" },
-        {
-          type: "p",
-          text: "Firma, kullanıcıların ilettiği ad-soyad, adres, telefon ve e-posta gibi kişisel bilgileri üçüncü kişilere açıklamaz. Pazarlama iletişimi için verilen onay, gerekçe gösterilmeksizin iptal edilebilir; iptal 3 iş günü içinde işleme alınır. Resmi makamların usulüne uygun talepleri saklıdır.",
-        },
-        { type: "h", text: "4. Kayıt ve güvenlik" },
-        {
-          type: "p",
-          text: "Kullanıcı doğru, eksiksiz ve güncel bilgi vermek zorundadır. Şifre ve hesap güvenliğinden kullanıcı sorumludur.",
-        },
-        { type: "h", text: "5. Mücbir sebep" },
-        {
-          type: "p",
-          text: "Tabii afet, yangın, savaş, salgın, altyapı/internet arızası, elektrik kesintisi gibi tarafların kontrolü dışındaki hallerde yükümlülükler askıya alınır.",
-        },
-        { type: "h", text: "6. Değişiklikler ve uyuşmazlık" },
-        {
-          type: "p",
-          text: "Firma hizmetleri ve sözleşme şartlarını değiştirebilir; değişiklikler yayımlandığı tarihte yürürlüğe girer. Uyuşmazlıklarda İstanbul (Merkez) mahkemeleri ve icra daireleri yetkilidir. Tarafların bilgisayar ve kayıtları HMK uyarınca delil kabul edilebilir.",
-        },
-      ],
-      en: [
-        {
-          type: "p",
-          text: `The site at ${seller.site} belongs to ${seller.name}. By using the site you accept these terms and confirm that you are over 18.`,
-        },
-        { type: "h", text: "1. Responsibilities" },
-        {
-          type: "ul",
-          items: [
-            "The company may change prices, products and services.",
-            "Users must not reverse-engineer the site or attempt to obtain source code.",
-            "Users are responsible for inaccurate information provided.",
-            "Technical data such as IP address and visited pages may be collected.",
-            "Unlawful or harmful content is prohibited.",
-          ],
-        },
-        { type: "h", text: "2. Intellectual property" },
-        {
-          type: "p",
-          text: "All trademarks, logos, designs and content on the site are protected. Visiting the site does not grant any rights over them.",
-        },
-        { type: "h", text: "3. Disputes" },
-        {
-          type: "p",
-          text: "Istanbul (Central) courts and enforcement offices have jurisdiction over disputes arising from this agreement.",
-        },
+        { type: "p", text: updated.en },
       ],
     },
   },
@@ -482,96 +407,79 @@ export const legalPages: LegalPage[] = [
       en: "Cookie Policy",
     },
     intro: {
-      tr: "Sizleri web sitemizde kullanılan çerez türleri, kullanım amaçları ve çerezlerin yönetimi hakkında bilgilendirmek isteriz.",
-      en: "This page explains the types of cookies used on our website, their purposes and how you can manage them.",
+      tr: "Bu sayfa, sitenin tarayıcınızda hangi bilgileri sakladığını ve bunları nasıl yönetebileceğinizi açıklar.",
+      en: "This page explains what the website stores in your browser and how you can manage it.",
     },
     blocks: {
       tr: [
+        { type: "h", text: "Kısaca" },
         {
           type: "p",
-          text: "Web sitemizi kişisel bilgi vermeden ziyaret edebilir, ürün ve hizmetlerimiz hakkında bilgi alabilirsiniz. Ziyaretlerde site kullanımına ilişkin bilgiler çerezler aracılığıyla toplanabilir.",
+          text: "Sitemiz reklam, analiz veya ziyaretçi takibi amacıyla çerez kullanmaz.",
         },
-        { type: "h", text: "Çerez nedir?" },
+        { type: "h", text: "Tarayıcınızda saklanan tercihler" },
         {
           type: "p",
-          text: "Çerez, bir siteyi ziyaret ettiğinizde tarayıcınız aracılığıyla bilgisayarınıza veya mobil cihazınıza kaydedilen küçük bir metin dosyasıdır. Sitelerin daha verimli çalışmasına ve tercihlerinizin hatırlanmasına yardımcı olur.",
+          text: "Site, çalışması için gerekli iki tercihi tarayıcınızın yerel depolama alanında (localStorage) tutar. Bu bilgiler sizi tanımlamaz, bize iletilmez ve siz silene kadar cihazınızda kalır.",
         },
-        { type: "h", text: "Çerez türleri ve amaçları" },
-        {
-          type: "p",
-          text: "Geçerlilik sürelerine göre geçici (oturum) çerezler ve kalıcı çerezler bulunur. Geçici çerezler tarayıcı kapanınca silinir; kalıcı çerezler belirlenen süre boyunca cihazda kalabilir. Çerezler siteyi kolay kullanmak, ihtiyaçlara göre ayarlamak, performansı artırmak ve istatistiksel bilgi toplamak için kullanılabilir.",
-        },
-        { type: "h", text: "Çerezler nasıl toplanır?" },
-        {
-          type: "p",
-          text: "Veriler, tarayıcıya eriştiğiniz cihazlar aracılığıyla toplanır ve cihaza özeldir. İstendiğinde kullanıcı tarafından silinebilir veya erişim kapatılabilir.",
-        },
-        { type: "h", text: "Gizlilik" },
-        {
-          type: "p",
-          text: "Gizliliğiniz bizim için önemlidir. Kişisel verilerin korunmasına ilişkin aydınlatma metnine Kişisel Verilerin Korunması sayfasından ulaşabilirsiniz.",
-        },
-        { type: "h", text: "Çerezleri nasıl kontrol edebilirsiniz?" },
         {
           type: "ul",
           items: [
-            "Kaydedilmiş çerezleri görüntüleyebilir ve silebilirsiniz",
-            "Üçüncü taraf çerezlerini engelleyebilirsiniz",
-            "Belirli sitelerden çerezleri engelleyebilirsiniz",
-            "Tüm çerezleri engelleyebilirsiniz",
-            "Tarayıcı kapanınca tüm çerezleri silmeyi seçebilirsiniz",
+            "hectare-lang: seçtiğiniz site dilini hatırlar",
+            "hectare-intro-seen: karşılama ekranını kapattığınızı hatırlar",
           ],
         },
+        { type: "h", text: "Üçüncü taraf çerezleri" },
         {
-          type: "p",
-          text: "Örnek: Google Chrome → Ayarlar → Gizlilik ve güvenlik → Üçüncü taraf çerezleri. Internet Explorer → İnternet Seçenekleri → Gizlilik. Çerezleri tamamen engellerseniz site bazı özelliklerini düzgün çalıştıramayabilir.",
+          type: "ul",
+          items: [
+            "Google Haritalar: İletişim sayfasındaki harita Google tarafından sunulur ve Google bu sayfada çerez kullanabilir.",
+            "Cloudflare: Barındırma sağlayıcımız, siteyi kötü amaçlı trafikten korumak için gerektiğinde güvenlik çerezi kullanabilir.",
+          ],
         },
-        { type: "h", text: "Mobil cihazlar" },
+        { type: "h", text: "Nasıl yönetebilirsiniz?" },
         {
           type: "p",
-          text: "Apple: Ayarlar → Safari → Geçmişi ve Web Sitesi Verilerini Sil veya Tüm Çerezleri Engelle. Android: Chrome → Ayarlar → Gizlilik → Tarama verilerini temizle / Site ayarları → Çerezler.",
+          text: "Tarayıcınızın gizlilik veya site verileri ayarlarından çerezleri ve yerel depolama verilerini görüntüleyebilir, silebilir veya engelleyebilirsiniz. Bu verileri silerseniz site dil tercihinizi hatırlamaz ve karşılama ekranı yeniden görünür.",
         },
         { type: "h", text: "İletişim" },
-        {
-          type: "p",
-          text: `${seller.name}. ${seller.address}. ${seller.phone}. ${seller.email}.`,
-        },
+        { type: "ul", items: contact.tr },
+        { type: "p", text: updated.tr },
       ],
       en: [
+        { type: "h", text: "In short" },
         {
           type: "p",
-          text: "You may visit our website without providing personal information. Information about site use may be collected through cookies.",
+          text: "Our website does not use cookies for advertising, analytics or visitor tracking.",
         },
-        { type: "h", text: "What is a cookie?" },
+        { type: "h", text: "Preferences stored in your browser" },
         {
           type: "p",
-          text: "A cookie is a small text file stored on your computer or mobile device by your browser when you visit a site. Cookies help the site work more efficiently and remember preferences.",
+          text: "The website keeps two preferences it needs to work in your browser’s local storage (localStorage). They do not identify you, are not sent to us and stay on your device until you delete them.",
         },
-        { type: "h", text: "Types and purposes" },
-        {
-          type: "p",
-          text: "Session cookies are deleted when the browser closes; persistent cookies may remain for a set period. Cookies may be used for usability, personalisation, performance and statistics.",
-        },
-        { type: "h", text: "How to control cookies" },
         {
           type: "ul",
           items: [
-            "View and delete saved cookies",
-            "Block third-party cookies",
-            "Block cookies from specific sites",
-            "Block all cookies",
-            "Delete all cookies when the browser closes",
+            "hectare-lang: remembers the site language you chose",
+            "hectare-intro-seen: remembers that you closed the welcome screen",
           ],
         },
+        { type: "h", text: "Third-party cookies" },
+        {
+          type: "ul",
+          items: [
+            "Google Maps: the map on the Contact page is provided by Google, which may use cookies on that page.",
+            "Cloudflare: our hosting provider may use a security cookie when needed to protect the website from malicious traffic.",
+          ],
+        },
+        { type: "h", text: "How to manage them" },
         {
           type: "p",
-          text: "If you block cookies entirely, some features of the site may not work properly.",
+          text: "You can view, delete or block cookies and local storage data in your browser’s privacy or site data settings. If you delete this data, the website will not remember your language choice and the welcome screen will appear again.",
         },
         { type: "h", text: "Contact" },
-        {
-          type: "p",
-          text: `${seller.name}. ${seller.address}. ${seller.phone}. ${seller.email}.`,
-        },
+        { type: "ul", items: contact.en },
+        { type: "p", text: updated.en },
       ],
     },
   },

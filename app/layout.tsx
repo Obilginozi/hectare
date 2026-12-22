@@ -52,6 +52,8 @@ export const metadata: Metadata = {
   creator: company.name,
   publisher: company.name,
   category: "business",
+  // Search Console ownership: removing this tag drops the verification.
+  verification: { google: "QlBAWqdcCFkzOKcbdJyQgozJPV0tmPWokTkm_2xApsc" },
   keywords: [...siteKeywords],
   alternates: { canonical: "/" },
   openGraph: {

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
 import { TractorProductPage } from "@/components/TractorProductPage";
 import {
   allTractorSeriesParams,
@@ -50,9 +49,7 @@ export default async function TractorSeriesRoute({ params }: Props) {
 
   return (
     <main id="icerik" tabIndex={-1}>
-      <Suspense fallback={null}>
-        <TractorProductPage slug={seri} />
-      </Suspense>
+      <TractorProductPage slug={seri} />
       <JsonLd
         data={[
           breadcrumbLd([

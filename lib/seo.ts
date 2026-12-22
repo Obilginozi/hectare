@@ -10,13 +10,16 @@ export const defaultTitle = "Hectare AŞ | Tarım Makineleri, Traktör ve İş M
 
 /** ≤ 160 chars: default meta description. */
 export const defaultDescription =
-  "Hectare AŞ: tarım makineleri, New Holland traktörler, iş makineleri ve hassas tarımda 30 yılı aşkın tecrübe. 24 ülkede tedarik ve ihracat.";
+  "Dünyanın dört bir yanında başarıyla tamamlanan projeler. Tarım makineleri, traktör, iş makineleri ve akıllı tarımda 30 yılı aşkın tecrübe, 24 ülke.";
 
-/** Branded 1200×630 share images (public/media/og). */
+/**
+ * Branded 1200×630 share images (public/media/og).
+ * WhatsApp and Facebook cache by URL: give a changed image a new file name.
+ */
 export const ogImages = {
-  default: "/media/og/og-default.jpg",
+  default: "/media/og/og-home-2026-12.jpg",
   tractors: "/media/og/og-tractors.jpg",
-  construction: "/media/og/og-construction.jpg",
+  construction: "/media/og/og-construction-b115d.jpg",
   products: "/media/og/og-products.jpg",
   corporate: "/media/og/og-corporate.jpg",
   precision: "/media/og/og-precision.jpg",

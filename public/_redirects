@@ -1,0 +1,23 @@
+# URLs of the previous hectare.com.tr site
+/aboutUs /kurumsal/ 301
+/our-brands /distributorlukler/ 301
+/products /urunler/ 301
+/products/12 /distributorlukler/ 301
+/products/13 /distributorlukler/ 301
+/product/zirkon-8-110 /distributorlukler/ 301
+/product/regular-multi-speed-111 /distributorlukler/ 301
+/product/regular-single-speed-112 /distributorlukler/ 301
+/contact /iletisim/ 301
+/cancellation-and-refund-conditions /yasal/kullanim-kosullari/ 301
+/distance-sales-agreement /yasal/kullanim-kosullari/ 301
+/privacy-policy /yasal/gizlilik-politikasi/ 301
+/protection-of-personal-data /yasal/kisisel-verilerin-korunmasi/ 301
+/membership-and-usage-agreement /yasal/kullanim-kosullari/ 301
+/cookie-policy /yasal/cerez-politikasi/ 301
+# Legal pages merged into the terms of use (no online sales or membership)
+/yasal/iptal-ve-iade /yasal/kullanim-kosullari/ 301
+/yasal/mesafeli-satis /yasal/kullanim-kosullari/ 301
+/yasal/uyelik-ve-kullanim /yasal/kullanim-kosullari/ 301
+/yasal/iptal-ve-iade/ /yasal/kullanim-kosullari/ 301
+/yasal/mesafeli-satis/ /yasal/kullanim-kosullari/ 301
+/yasal/uyelik-ve-kullanim/ /yasal/kullanim-kosullari/ 301
