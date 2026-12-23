@@ -158,9 +158,11 @@ export function countryName(lang: Lang, name: string) {
   return lang === "en" ? (countries[name] ?? name) : name;
 }
 
-/** Tractor names come from the Turkish range ("T5S Faz 5"); English readers know the engine stage as "Stage V". */
+/** Tractor names and spec values come from the Turkish range ("T5S Faz 5"): put their Turkish terms in English. */
 export function tractorName(lang: Lang, name: string) {
-  return lang === "en" ? name.replace(/\bFaz 5\b/gi, "Stage V") : name;
+  return lang === "en"
+    ? name.replace(/\bFaz 5\b/gi, "Stage V").replace(/tam senkromeç/g, "full synchromesh")
+    : name;
 }
 
 /** What buyers type for one machine of each construction group. */
