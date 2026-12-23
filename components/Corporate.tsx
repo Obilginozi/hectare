@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "@/components/Link";
 import { BrandLogo, PartnerLogo } from "@/components/BrandLogo";
 import { CorpCta } from "@/components/CorpCta";
+import { faq } from "@/lib/faq";
 import { distributorships } from "@/lib/distributorships";
 import { PageHeader } from "@/components/PageHeader";
 import { InstitutionalRefs } from "@/components/InstitutionalRefs";
@@ -339,6 +340,22 @@ export function Corporate() {
           ) : null}
 
           <InstitutionalRefs />
+        </div>
+      </section>
+
+      <section className="corp-section corp-section--muted" id="sss">
+        <div className="wrap corp-split">
+          <div className="corp-section-head">
+            <h2>{tr ? "Sık sorulan sorular" : "Frequently asked questions"}</h2>
+          </div>
+          <dl className="co-faq">
+            {faq(lang).map((item) => (
+              <div key={item.q}>
+                <dt>{item.q}</dt>
+                <dd>{item.a}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

@@ -6375,3 +6375,10 @@ html:has(.gal-lightbox[open]) {
 .corp-model-links a:hover,
 .corp-model-links a[aria-current="page"] { border-color: var(--forest); color: var(--forest); }
 .lang-switch, .mobile-lang { text-decoration: none; }
+
+/* ---------- Corporate page: questions ---------- */
+.co-faq { margin: 0; }
+.co-faq > div { padding: 1.15rem 0; border-top: 1px solid var(--line); }
+.co-faq > div:first-child { padding-top: 0; border-top: 0; }
+.co-faq dt { color: var(--ink); font-weight: 600; }
+.co-faq dd { margin: 0.4rem 0 0; color: var(--mist); line-height: 1.65; }

@@ -1,5 +1,6 @@
 import { Corporate } from "@/components/Corporate";
 import { JsonLd } from "@/components/JsonLd";
+import { faq } from "@/lib/faq";
 import type { Lang } from "@/lib/i18n";
 import { absoluteUrl, breadcrumbLd, ogImages, organizationId, pageMetadata } from "@/lib/seo";
 
@@ -33,6 +34,16 @@ export function AboutRoute({ lang }: { lang: Lang }) {
             name: en ? "About Hectare AŞ" : "Hectare AŞ Kurumsal",
             about: { "@id": organizationId },
             inLanguage: en ? "en" : "tr-TR",
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            inLanguage: en ? "en" : "tr-TR",
+            mainEntity: faq(lang).map(({ q, a }) => ({
+              "@type": "Question",
+              name: q,
+              acceptedAnswer: { "@type": "Answer", text: a },
+            })),
           },
         ]}
       />
