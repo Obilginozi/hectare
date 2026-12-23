@@ -83,7 +83,7 @@ export function TractorProductPage({ slug, model }: { slug: string; model?: stri
 
           <div className="corp-product-grid">
             <div className="corp-product-media corp-product-media--cover">
-              <Image src={withBase(hero)} alt={product.name} fill priority sizes="(max-width: 900px) 100vw, 640px" />
+              <Image src={withBase(hero)} alt={tractorName(lang, product.name)} fill priority sizes="(max-width: 900px) 100vw, 640px" />
             </div>
 
             <div className="corp-product-info">
