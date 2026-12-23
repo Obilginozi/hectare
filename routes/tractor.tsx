@@ -27,7 +27,7 @@ export function tractorSeriesMetadata(lang: Lang, seri: string) {
     description: `${name}: ${series.summary[lang]} ${closing}`,
     path: `/traktorler/${seri}`,
     image: withBase(series.image ?? fallback),
-    imageAlt: series.name,
+    imageAlt: name,
   });
 }
 

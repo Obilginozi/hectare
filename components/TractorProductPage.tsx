@@ -115,7 +115,7 @@ export function TractorProductPage({ slug, model }: { slug: string; model?: stri
                   <h2 className="corp-mini-title">{tr ? "Öne çıkan özellikler" : "Key features"}</h2>
                   <ul className="corp-list corp-list--check">
                     {product.highlights.map((item) => (
-                      <li key={item.en}>{item[lang]}</li>
+                      <li key={item.en}>{tractorName(lang, item[lang])}</li>
                     ))}
                   </ul>
                 </>
