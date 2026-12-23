@@ -1,47 +1,47 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import Link from "@/components/Link";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { CorpCta } from "@/components/CorpCta";
 import { useLocale } from "@/components/Locale";
 import { company } from "@/lib/content";
+import { tractorName } from "@/lib/i18n";
 import {
+  findTractorModel,
   findTractorSeries,
   tractorFamilyGroups,
   tractorFamilyOf,
   type NhTractorSeries,
 } from "@/lib/newholland";
-import { withBase } from "@/lib/paths";
+import { localizePath, withBase } from "@/lib/paths";
 
 const fallback = "/media/newholland/tractors/tractors-hero.jpg";
 
-/** Reads ?model= in its own Suspense boundary, so the page itself stays in the static HTML. */
-function ModelFromQuery({ onChange }: { onChange: (slug: string | null) => void }) {
-  const queryModel = useSearchParams().get("model");
-
-  useEffect(() => {
-    onChange(queryModel);
-  }, [queryModel, onChange]);
-
-  return null;
-}
-
-export function TractorProductPage({ slug }: { slug: string }) {
+/** Series page, or the page of one model when `model` is given. */
+export function TractorProductPage({ slug, model }: { slug: string; model?: string }) {
   const { lang, t } = useLocale();
   const tr = lang === "tr";
   const router = useRouter();
   const series = findTractorSeries(slug) as NhTractorSeries | undefined;
 
   const models = series?.models ?? [];
-  const [modelSlug, setModelSlug] = useState<string | null>(null);
+
+  // Links shared before models had their own pages: /traktorler/t7?model=t7-210
+  useEffect(() => {
+    const old = new URLSearchParams(window.location.search).get("model");
+    if (old && !model && findTractorModel(slug, old)) {
+      router.replace(localizePath(lang, `/traktorler/${slug}/${old}`));
+    }
+  }, [slug, model, lang, router]);
 
   if (!series || models.length === 0) return null;
 
-  const product = models.find((m) => m.slug === modelSlug) ?? models[0];
+  const product = models.find((m) => m.slug === model) ?? models[0];
   const hero = product.images[0] ?? series.image ?? fallback;
   const multi = models.length > 1;
+  const onModelPage = Boolean(model) && multi;
   const family = tractorFamilyOf(series);
   const siblings = (tractorFamilyGroups().find((g) => g.family === family)?.series ?? [])
     .filter((s) => s.slug !== series.slug)
@@ -50,22 +50,16 @@ export function TractorProductPage({ slug }: { slug: string }) {
   const quoteSubject = encodeURIComponent(`Hectare: ${product.name}`);
   const quoteBody = encodeURIComponent(
     tr
-      ? `${series.name} / ${product.name} için teklif almak istiyorum.`
-      : `I would like a quotation for ${series.name} / ${product.name}.`,
+      ? `${tractorName(lang, series.name)} / ${product.name} için teklif almak istiyorum.`
+      : `I would like a quotation for ${tractorName(lang, series.name)} / ${product.name}.`,
   );
 
   const onSelectModel = (next: string) => {
-    setModelSlug(next);
-    const url = next === models[0].slug ? `/traktorler/${series.slug}` : `/traktorler/${series.slug}?model=${next}`;
-    router.replace(url, { scroll: false });
+    router.push(localizePath(lang, `/traktorler/${series.slug}/${next}`), { scroll: false });
   };
 
   return (
     <>
-      <Suspense fallback={null}>
-        <ModelFromQuery onChange={setModelSlug} />
-      </Suspense>
-
       <section className="corp-product">
         <div className="wrap">
           <nav className="corp-crumbs" aria-label="Breadcrumb">
@@ -76,8 +70,13 @@ export function TractorProductPage({ slug }: { slug: string }) {
               <li>
                 <Link href="/traktorler">{tr ? "Traktörler" : "Tractors"}</Link>
               </li>
+              {onModelPage ? (
+                <li>
+                  <Link href={`/traktorler/${series.slug}`}>{tractorName(lang, series.name)}</Link>
+                </li>
+              ) : null}
               <li>
-                <span aria-current="page">{series.name}</span>
+                <span aria-current="page">{tractorName(lang, onModelPage ? product.name : series.name)}</span>
               </li>
             </ol>
           </nav>
@@ -89,7 +88,7 @@ export function TractorProductPage({ slug }: { slug: string }) {
 
             <div className="corp-product-info">
               <p className="corp-eyebrow">New Holland · {family}</p>
-              <h1>{series.name}</h1>
+              <h1>{tractorName(lang, onModelPage ? product.name : series.name)}</h1>
               {series.tagline ? <p className="corp-product-code">{series.tagline[lang]}</p> : null}
 
               {multi ? (
@@ -98,14 +97,14 @@ export function TractorProductPage({ slug }: { slug: string }) {
                   <select value={product.slug} onChange={(e) => onSelectModel(e.target.value)}>
                     {models.map((m) => (
                       <option key={m.slug} value={m.slug}>
-                        {m.name}
+                        {tractorName(lang, m.name)}
                       </option>
                     ))}
                   </select>
                 </label>
               ) : (
                 <p className="corp-product-code">
-                  {tr ? "Model" : "Model"}: <strong>{product.name}</strong>
+                  {tr ? "Model" : "Model"}: <strong>{tractorName(lang, product.name)}</strong>
                 </p>
               )}
 
@@ -163,7 +162,7 @@ export function TractorProductPage({ slug }: { slug: string }) {
           <div className="corp-section-head">
             <h2>{tr ? "Teknik Özellikler" : "Technical Specifications"}</h2>
             <p>
-              {product.name}
+              {tractorName(lang, product.name)}
               {" · "}
               {tr
                 ? "Nihai konfigürasyon teklif aşamasında netleştirilir."
@@ -180,7 +179,7 @@ export function TractorProductPage({ slug }: { slug: string }) {
                       {section.rows.map((row) => (
                         <tr key={`${section.title.en}-${row.label.en}`}>
                           <th scope="row">{row.label[lang]}</th>
-                          <td>{typeof row.value === "string" ? row.value : row.value[lang]}</td>
+                          <td>{tractorName(lang, typeof row.value === "string" ? row.value : row.value[lang])}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -217,6 +216,28 @@ export function TractorProductPage({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {multi ? (
+        <section className="corp-section" id="modeller">
+          <div className="wrap">
+            <div className="corp-section-head">
+              <h2>{tr ? `${tractorName(lang, series.name)} modelleri` : `${tractorName(lang, series.name)} models`}</h2>
+            </div>
+            <ul className="corp-model-links">
+              {models.map((m) => (
+                <li key={m.slug}>
+                  <Link
+                    href={`/traktorler/${series.slug}/${m.slug}`}
+                    aria-current={onModelPage && m.slug === product.slug ? "page" : undefined}
+                  >
+                    New Holland {tractorName(lang, m.name.replace(/^New Holland\s*/i, ""))}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
       {siblings.length ? (
         <section className="corp-section" id="diger-seriler">
           <div className="wrap">
@@ -234,7 +255,7 @@ export function TractorProductPage({ slug }: { slug: string }) {
                       <Image src={withBase(item.image ?? fallback)} alt="" fill sizes="(max-width: 700px) 50vw, 280px" />
                     </span>
                     <span className="corp-card-body">
-                      <span className="corp-card-title">{item.name}</span>
+                      <span className="corp-card-title">{tractorName(lang, item.name)}</span>
                       <span className="corp-card-foot">
                         <span>
                           {item.models.length} {tr ? "model" : "models"}

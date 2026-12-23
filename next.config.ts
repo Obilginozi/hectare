@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   reactStrictMode: true,
+  // Two root layouts (Turkish, English) need one shared 404 page.
+  experimental: { globalNotFound: true },
   poweredByHeader: false,
   ...(basePath ? { basePath } : {}),
   images: {

@@ -6352,3 +6352,26 @@ html:has(.gal-lightbox[open]) {
 
 /* Distributorships overview: invisible chip that holds the CNH row height. */
 .ds-chip--blank { visibility: hidden; }
+
+/* ---------- Model links on tractor pages ---------- */
+.corp-model-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.corp-model-links a {
+  display: block;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.corp-model-links a:hover,
+.corp-model-links a[aria-current="page"] { border-color: var(--forest); color: var(--forest); }
+.lang-switch, .mobile-lang { text-decoration: none; }

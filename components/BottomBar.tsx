@@ -1,14 +1,14 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import { SocialLinks } from "@/components/SocialLinks";
 import { useLocale } from "@/components/Locale";
 import { company, footerLinks } from "@/lib/content";
 import { legalLinks } from "@/lib/legal/pages";
 import { navName } from "@/lib/i18n";
-import { withBase } from "@/lib/paths";
+import { turkishPath, withBase } from "@/lib/paths";
 
 const footerExtra: Record<string, { tr: string; en: string }> = {
   "/kurumsal#markalar": { tr: "Markalar", en: "Brands" },
@@ -17,7 +17,7 @@ const footerExtra: Record<string, { tr: string; en: string }> = {
 };
 
 export function BottomBar() {
-  const pathname = usePathname();
+  const pathname = turkishPath(usePathname());
   const { lang, t } = useLocale();
   const current = (href: string) => {
     const path = href.split("#")[0];

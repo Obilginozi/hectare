@@ -1,26 +1,29 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import NextLink from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { useLocale } from "@/components/Locale";
+import { useLocale, useOtherLanguageHref } from "@/components/Locale";
 import { catalogCount, catalogGroups, categoriesIn } from "@/lib/catalog";
 import { company, navLinks } from "@/lib/content";
-import { categoryName, groupName, navName } from "@/lib/i18n";
+import { categoryName, groupName, navName, tractorName } from "@/lib/i18n";
 import {
   tractorFamilyGroups,
   tractorModelCount,
   tractorSeriesCount,
 } from "@/lib/newholland";
 import { heavyEquipmentCategories } from "@/lib/heavy-equipment";
-import { withBase } from "@/lib/paths";
+import { turkishPath, withBase } from "@/lib/paths";
 
 type MegaKind = "urunler" | "traktorler" | "is-makineleri" | null;
 
 export function Navigation() {
-  const pathname = usePathname();
-  const { lang, setLang, t } = useLocale();
+  const pathname = turkishPath(usePathname());
+  const { lang, t } = useLocale();
+  const otherHref = useOtherLanguageHref();
+  const otherLang = lang === "tr" ? "en" : "tr";
   const [open, setOpen] = useState(false);
   const [megaKind, setMegaKind] = useState<MegaKind>(null);
   const [activeGroup, setActiveGroup] = useState<string>(catalogGroups[0]);
@@ -208,7 +211,7 @@ export function Navigation() {
                             (item) => (
                               <li key={item.slug}>
                                 <Link href={`/traktorler/${item.slug}`} onClick={() => setMegaKind(null)}>
-                                  {item.name}
+                                  {tractorName(lang, item.name)}
                                   <em>
                                     {item.models.length} {lang === "en" ? "models" : "model"}
                                   </em>
@@ -321,14 +324,15 @@ export function Navigation() {
                 </Link>
               );
             })}
-            <button
-              type="button"
+            <NextLink
               className="lang-switch"
-              aria-label={t.language}
-              onClick={() => setLang(lang === "tr" ? "en" : "tr")}
+              href={otherHref}
+              hrefLang={otherLang}
+              prefetch={false}
+              aria-label={lang === "tr" ? "Switch to English" : "Türkçeye geç"}
             >
               {lang === "tr" ? "EN" : "TR"}
-            </button>
+            </NextLink>
           </nav>
 
           <button
@@ -416,10 +420,10 @@ export function Navigation() {
                           {series.map((item) => (
                             <div key={item.slug} className="mobile-series">
                               <Link href={`/traktorler/${item.slug}`} onClick={() => setOpen(false)}>
-                                <span>{item.name}</span>
+                                <span>{tractorName(lang, item.name)}</span>
                                 <em>{item.models.length}</em>
                               </Link>
-                              {item.models.length > 0 ? (
+                              {item.models.length > 1 ? (
                                 <ul className="mobile-codes">
                                   {item.models.map((model) => (
                                     <li key={model.slug}>
@@ -507,10 +511,11 @@ export function Navigation() {
           })}
         </nav>
         <div className="mobile-drawer-foot">
-          <button
-            type="button"
+          <NextLink
             className="mobile-lang"
-            onClick={() => setLang(lang === "tr" ? "en" : "tr")}
+            href={otherHref}
+            hrefLang={otherLang}
+            prefetch={false}
             aria-label={lang === "tr" ? "Switch to English" : "Türkçeye geç"}
           >
             {lang === "tr" ? (
@@ -528,7 +533,7 @@ export function Navigation() {
                 Türkçe
               </>
             )}
-          </button>
+          </NextLink>
         </div>
       </div>
     </>

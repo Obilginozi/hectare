@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect } from "react";
 import { LaneVideo } from "@/components/LaneVideo";
 import { BrandLogo, PartnerLogo } from "@/components/BrandLogo";
@@ -274,7 +274,7 @@ export function Home() {
                 <div className="brand-card-media">
                   <Image
                     src={withBase("/media/products/zirkon-side.jpg")}
-                    alt="Lemken Zirkon 8"
+                    alt="LEMKEN Zirkon 8"
                     fill
                     sizes="(max-width: 800px) 100vw, 50vw"
                   />
@@ -305,7 +305,7 @@ export function Home() {
                 <div className="brand-card-media">
                   <Image
                     src={withBase("/media/products/fieldking-mark.jpg")}
-                    alt="Fieldking rotovatör"
+                    alt={tr ? "FIELDKING rotovatör" : "FIELDKING rotary tiller"}
                     fill
                     sizes="(max-width: 800px) 100vw, 50vw"
                   />
@@ -336,7 +336,7 @@ export function Home() {
                 <div className="brand-card-media">
                   <Image
                     src={withBase("/media/newholland/tractors/tractors-hero.jpg")}
-                    alt="New Holland traktör"
+                    alt={tr ? "New Holland traktör" : "New Holland tractor"}
                     fill
                     sizes="(max-width: 800px) 100vw, 50vw"
                   />

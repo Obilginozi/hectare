@@ -22,7 +22,7 @@ export const heavyEquipmentExport = {
   slug: "ihracat" as const,
   image: "/media/heavy/ihracat.jpg",
   title: {
-    tr: "Makine İhracatı Ve Dünya Çapında Sevkiyat",
+    tr: "Makine İhracatı ve Dünya Çapında Sevkiyat",
     en: "Machinery Export & Worldwide Shipping",
   } satisfies Localized,
   tagline: {

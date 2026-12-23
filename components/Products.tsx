@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { CorpCta } from "@/components/CorpCta";
 import { PageHeader } from "@/components/PageHeader";
 import { ProductionBand } from "@/components/ProductionBand";

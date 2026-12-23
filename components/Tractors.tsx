@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { CorpCta } from "@/components/CorpCta";
 import { PageHeader } from "@/components/PageHeader";
 import { useLocale } from "@/components/Locale";
 import { tractorFamilyGroups, tractorModelCount, tractorSeries } from "@/lib/newholland";
+import { tractorName } from "@/lib/i18n";
 import { withBase } from "@/lib/paths";
 
 const fallback = "/media/newholland/tractors/tractors-hero.jpg";
@@ -93,7 +94,7 @@ export function Tractors() {
                           />
                         </span>
                         <span className="corp-card-body">
-                          <span className="corp-card-title">{item.name}</span>
+                          <span className="corp-card-title">{tractorName(lang, item.name)}</span>
                           <span className="corp-card-text">{item.summary[lang]}</span>
                           <span className="corp-card-foot">
                             <span>

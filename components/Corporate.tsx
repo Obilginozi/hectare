@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { BrandLogo, PartnerLogo } from "@/components/BrandLogo";
 import { CorpCta } from "@/components/CorpCta";
 import { distributorships } from "@/lib/distributorships";

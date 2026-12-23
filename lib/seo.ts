@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { company } from "@/lib/content";
-import { canonicalPath, withBase } from "@/lib/paths";
+import type { Lang } from "@/lib/i18n";
+import { canonicalPath, localizePath, withBase } from "@/lib/paths";
 
 export const siteOrigin =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || "https://www.hectare.com.tr";
@@ -11,6 +12,12 @@ export const defaultTitle = "Hectare AŞ | Tarım Makineleri, Traktör ve İş M
 /** ≤ 160 chars: default meta description. */
 export const defaultDescription =
   "Dünyanın dört bir yanında başarıyla tamamlanan projeler. Tarım makineleri, traktör, iş makineleri ve akıllı tarımda 30 yılı aşkın tecrübe, 24 ülke.";
+
+/** English pages (/en): what overseas buyers see in search results. */
+export const defaultTitleEn = "Hectare AŞ | Agricultural & Construction Machinery Export";
+
+export const defaultDescriptionEn =
+  "Agricultural machinery, New Holland tractors, construction equipment and smart farming from Turkey. 30+ years of experience, projects in 24 countries.";
 
 /**
  * Branded 1200×630 share images (public/media/og).
@@ -38,7 +45,20 @@ export const siteKeywords = [
   "iş makineleri ihracat",
 ] as const;
 
+export const siteKeywordsEn = [
+  "Hectare AŞ",
+  "Hectare Agri",
+  "agricultural machinery supplier Turkey",
+  "agricultural machinery export",
+  "construction equipment export",
+  "New Holland tractors",
+  "LEMKEN",
+  "FIELDKING",
+] as const;
+
 type PageMetaInput = {
+  /** Language of this page; `path` is always the Turkish path. */
+  lang?: Lang;
   title?: string;
   description: string;
   path: string;
@@ -67,10 +87,16 @@ export function clampDescription(text: string, max = 158) {
   return `${cut.slice(0, cut.lastIndexOf(" ")).replace(/[,;:–—-]+$/, "")}…`;
 }
 
-export function absoluteUrl(path: string) {
+export function absoluteUrl(path: string, lang: Lang = "tr") {
+  path = localizePath(lang, path);
   const normalized = path.startsWith("http") ? path : canonicalPath(path);
   if (normalized.startsWith("http")) return normalized;
   return `${siteOrigin}${normalized.startsWith("/") ? normalized : `/${normalized}`}`;
+}
+
+/** hreflang pairs: overseas visitors without a match get the English page. */
+export function languageAlternates(path: string) {
+  return { tr: absoluteUrl(path), en: absoluteUrl(path, "en"), "x-default": absoluteUrl(path, "en") };
 }
 
 /** Absolute URL for a file under /public (no trailing slash). */
@@ -80,17 +106,20 @@ export function assetUrl(path: string) {
 }
 
 export function pageMetadata({
+  lang = "tr",
   title,
   description: pageDescription,
   path,
-  keywords = siteKeywords,
+  keywords = lang === "en" ? siteKeywordsEn : siteKeywords,
   image = ogImages.default,
-  imageAlt = "Hectare AŞ · tarım ve iş makineleri tedariki",
+  imageAlt = lang === "en"
+    ? "Hectare AŞ · agricultural and construction machinery supply"
+    : "Hectare AŞ · tarım ve iş makineleri tedariki",
   type = "website",
   noIndex = false,
 }: PageMetaInput): Metadata {
-  const canonical = canonicalPath(path);
-  const ogTitle = title ? `${title} | Hectare AŞ` : defaultTitle;
+  const canonical = canonicalPath(localizePath(lang, path));
+  const ogTitle = title ? `${title} | Hectare AŞ` : lang === "en" ? defaultTitleEn : defaultTitle;
   const desc = clampDescription(pageDescription);
   const imageUrl = assetUrl(image.replace(/^\/[^/]*\/media\//, "/media/"));
   const isBranded = image.includes("/media/og/");
@@ -99,15 +128,15 @@ export function pageMetadata({
     ...(title ? { title } : {}),
     description: desc,
     keywords: [...keywords],
-    alternates: { canonical },
+    alternates: { canonical, languages: languageAlternates(path) },
     openGraph: {
       type,
-      locale: "tr_TR",
-      alternateLocale: ["en_US"],
+      locale: lang === "en" ? "en_US" : "tr_TR",
+      alternateLocale: [lang === "en" ? "tr_TR" : "en_US"],
       siteName: company.name,
       title: ogTitle,
       description: desc,
-      url: absoluteUrl(path),
+      url: absoluteUrl(path, lang),
       images: [
         {
           url: imageUrl,
@@ -122,7 +151,17 @@ export function pageMetadata({
       description: desc,
       images: [imageUrl],
     },
-    robots: noIndex ? { index: false, follow: true } : { index: true, follow: true },
+    robots: noIndex ? { index: false, follow: true } : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+            "max-video-preview": -1,
+          },
+        },
   };
 }
 
@@ -132,8 +171,8 @@ export const organizationId = `${siteOrigin}/#organization`;
 
 export type Crumb = { name: string; path: string };
 
-export function breadcrumbLd(items: Crumb[]) {
-  const all = [{ name: "Ana Sayfa", path: "/" }, ...items];
+export function breadcrumbLd(items: Crumb[], lang: Lang = "tr") {
+  const all = [{ name: lang === "en" ? "Home" : "Ana Sayfa", path: "/" }, ...items];
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -141,7 +180,7 @@ export function breadcrumbLd(items: Crumb[]) {
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: absoluteUrl(item.path),
+      item: absoluteUrl(item.path, lang),
     })),
   };
 }
@@ -155,7 +194,9 @@ export function productLd({
   sku,
   category,
   model,
+  lang = "tr",
 }: {
+  lang?: Lang;
   name: string;
   description: string;
   path: string;
@@ -169,10 +210,10 @@ export function productLd({
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    "@id": `${absoluteUrl(path)}#product`,
+    "@id": `${absoluteUrl(path, lang)}#product`,
     name,
     description: clampDescription(desc, 300),
-    url: absoluteUrl(path),
+    url: absoluteUrl(path, lang),
     ...(images.length ? { image: images } : {}),
     brand: { "@type": "Brand", name: brand },
     ...(sku ? { sku } : {}),
@@ -182,7 +223,7 @@ export function productLd({
   };
 }
 
-export function itemListLd(name: string, items: { name: string; path: string }[]) {
+export function itemListLd(name: string, items: { name: string; path: string }[], lang: Lang = "tr") {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -192,7 +233,7 @@ export function itemListLd(name: string, items: { name: string; path: string }[]
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      url: absoluteUrl(item.path),
+      url: absoluteUrl(item.path, lang),
     })),
   };
 }

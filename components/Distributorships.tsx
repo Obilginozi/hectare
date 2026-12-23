@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { CorpCta } from "@/components/CorpCta";
@@ -94,7 +94,7 @@ export function Distributorships() {
           <div className="wrap">
             <div className="ds-brand-grid">
               <div className="ds-brand-media">
-                <Image src={withBase(d.image)} alt={d.imageAlt} fill sizes="(max-width: 900px) 100vw, 50vw" />
+                <Image src={withBase(d.image)} alt={d.imageAlt[lang]} fill sizes="(max-width: 900px) 100vw, 50vw" />
               </div>
               <div className="ds-brand-copy">
                 <p className="ds-badge">

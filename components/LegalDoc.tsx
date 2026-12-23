@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useLocale } from "@/components/Locale";
 import { legalLinks } from "@/lib/legal/pages";
 import type { LegalPage } from "@/lib/legal/types";

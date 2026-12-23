@@ -46,7 +46,7 @@ export type Distributorship = {
   since?: string;
   origin: Bi;
   image: string;
-  imageAlt: string;
+  imageAlt: Bi;
   tagline: Bi;
   story: Bi[];
   facts: BrandFact[];
@@ -68,7 +68,7 @@ export const distributorships: Distributorship[] = [
     country: { tr: "Cezayir", en: "Algeria" },
     origin: { tr: "Küresel · NYSE: CNH", en: "Global · NYSE: CNH" },
     image: "/media/home/hero-combine.jpg",
-    imageAlt: "New Holland biçerdöver hasatta",
+    imageAlt: { tr: "New Holland biçerdöver hasatta", en: "New Holland combine harvesting" },
     tagline: {
       tr: "Tarım ve iş makinelerinde dünyanın önde gelen üreticilerinden biri.",
       en: "One of the world's leading agricultural and construction equipment makers.",
@@ -117,7 +117,7 @@ export const distributorships: Distributorship[] = [
     since: "2022",
     origin: { tr: "Alpen, Almanya · 1780'den beri", en: "Alpen, Germany · since 1780" },
     image: "/media/products/zirkon-8.jpg",
-    imageAlt: "LEMKEN Zirkon rotatif tırmık tarlada",
+    imageAlt: { tr: "LEMKEN Zirkon rotatif tırmık tarlada", en: "LEMKEN Zirkon power harrow in the field" },
     tagline: {
       tr: "240 yılı aşkın Alman mühendisliği; toprak işleme ve ekimde referans marka.",
       en: "More than 240 years of German engineering; a reference in tillage and seeding.",
@@ -161,7 +161,7 @@ export const distributorships: Distributorship[] = [
     since: "2022",
     origin: { tr: "Karnal, Hindistan · 1978'den beri", en: "Karnal, India · since 1978" },
     image: "/media/products/fieldking-mark.jpg",
-    imageAlt: "FIELDKING rotovatör",
+    imageAlt: { tr: "FIELDKING rotovatör", en: "FIELDKING rotary tiller" },
     tagline: {
       tr: "108 ülkeye ihracat yapan, Hindistan'ın önde gelen tarım ekipmanı üreticisi.",
       en: "A leading Indian farm-equipment maker exporting to 108 countries.",

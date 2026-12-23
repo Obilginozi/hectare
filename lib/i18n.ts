@@ -137,45 +137,6 @@ const countries: Record<string, string> = {
   Cezayir: "Algeria",
 };
 
-const titles: Record<string, Record<Lang, string>> = {
-  "/": {
-    tr: "Hectare AŞ | Tarım Makineleri ve İş Makineleri",
-    en: "Hectare AŞ | Agricultural and Construction Machinery",
-  },
-  "/kurumsal": { tr: "Kurumsal | Hectare AŞ", en: "Corporate | Hectare AŞ" },
-  "/urunler": { tr: "Ürünler | Hectare AŞ", en: "Products | Hectare AŞ" },
-  "/traktorler": {
-    tr: "New Holland Traktörler | Hectare AŞ",
-    en: "New Holland Tractors | Hectare AŞ",
-  },
-  "/is-makineleri": {
-    tr: "New Holland İş Makineleri | Hectare AŞ",
-    en: "New Holland Heavy Equipment | Hectare AŞ",
-  },
-  "/is-makineleri/ihracat": {
-    tr: "Makine İhracatı ve Sevkiyat | Hectare AŞ",
-    en: "Machinery Export & Shipping | Hectare AŞ",
-  },
-  "/iletisim": { tr: "İletişim | Hectare AŞ", en: "Contact | Hectare AŞ" },
-  "/galeri": { tr: "Galeri | Hectare AŞ", en: "Gallery | Hectare AŞ" },
-  "/yasal/gizlilik-politikasi": {
-    tr: "Gizlilik Politikası | Hectare AŞ",
-    en: "Privacy Policy | Hectare AŞ",
-  },
-  "/yasal/kisisel-verilerin-korunmasi": {
-    tr: "Kişisel Verilerin Korunması | Hectare AŞ",
-    en: "Personal Data Protection | Hectare AŞ",
-  },
-  "/yasal/kullanim-kosullari": {
-    tr: "Kullanım Koşulları | Hectare AŞ",
-    en: "Terms of Use | Hectare AŞ",
-  },
-  "/yasal/cerez-politikasi": {
-    tr: "Çerez Politikası | Hectare AŞ",
-    en: "Cookie Policy | Hectare AŞ",
-  },
-};
-
 export function navName(lang: Lang, href: string, fallback: string) {
   return nav[href]?.[lang] ?? fallback;
 }
@@ -197,23 +158,23 @@ export function countryName(lang: Lang, name: string) {
   return lang === "en" ? (countries[name] ?? name) : name;
 }
 
-export function pageTitle(lang: Lang, pathname: string) {
-  const path = pathname.replace(/\/$/, "") || "/";
-  if (titles[path]) return titles[path][lang];
-  const category = path.match(/^\/urunler\/([^/]+)$/);
-  if (category) {
-    const name = categories[category[1]];
-    if (name) return lang === "en" ? `${name} | Hectare AŞ` : undefined;
-  }
-  if (path.startsWith("/traktorler")) {
-    return lang === "en"
-      ? "New Holland Tractors | Hectare AŞ"
-      : "New Holland Traktörler | Hectare AŞ";
-  }
-  if (path.startsWith("/is-makineleri/") && path !== "/is-makineleri/ihracat") {
-    return lang === "en"
-      ? "New Holland Heavy Equipment | Hectare AŞ"
-      : "New Holland İş Makineleri | Hectare AŞ";
-  }
-  return undefined;
+/** Tractor names come from the Turkish range ("T5S Faz 5"); English readers know the engine stage as "Stage V". */
+export function tractorName(lang: Lang, name: string) {
+  return lang === "en" ? name.replace(/\bFaz 5\b/gi, "Stage V") : name;
+}
+
+/** What buyers type for one machine of each construction group. */
+const machineTypes: Record<string, Record<Lang, string>> = {
+  "wheel-loaders": { tr: "Lastikli Yükleyici", en: "Wheel Loader" },
+  "compact-wheel-loaders": { tr: "Kompakt Lastikli Yükleyici", en: "Compact Wheel Loader" },
+  "backhoe-loaders": { tr: "Beko Loder", en: "Backhoe Loader" },
+  "skid-steer-loaders": { tr: "Skid Steer Mini Yükleyici", en: "Skid Steer Loader" },
+  "compact-track-loaders": { tr: "Paletli Mini Yükleyici", en: "Compact Track Loader" },
+  "mini-track-loaders": { tr: "Mini Paletli Yükleyici", en: "Mini Track Loader" },
+  "mini-crawler-excavators": { tr: "Mini Ekskavatör", en: "Mini Excavator" },
+  "midi-crawler-excavators": { tr: "Midi Ekskavatör", en: "Midi Excavator" },
+};
+
+export function machineType(lang: Lang, slug: string) {
+  return machineTypes[slug]?.[lang];
 }
