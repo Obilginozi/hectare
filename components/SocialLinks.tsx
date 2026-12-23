@@ -22,7 +22,19 @@ function FacebookIcon() {
   );
 }
 
+function LinkedInIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M4.2 9h3.4v11H4.2V9Zm1.7-5.4a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM9.8 9h3.26v1.5h.05c.45-.86 1.56-1.77 3.22-1.77 3.44 0 4.07 2.27 4.07 5.21V20H17v-5.36c0-1.28-.02-2.92-1.78-2.92-1.78 0-2.05 1.39-2.05 2.83V20H9.8V9Z"
+      />
+    </svg>
+  );
+}
+
 const links = [
+  { href: company.linkedin, label: "LinkedIn", Icon: LinkedInIcon },
   { href: company.instagram, label: "Instagram", Icon: InstagramIcon },
   { href: company.facebook, label: "Facebook", Icon: FacebookIcon },
 ] as const;

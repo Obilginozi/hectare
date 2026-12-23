@@ -147,7 +147,7 @@ const structuredData = (lang: Lang) => {
       description,
       email: company.email,
       telephone: company.phoneTel,
-      sameAs: [company.instagram, company.facebook],
+      sameAs: [company.linkedin, company.instagram, company.facebook],
       address: postalAddress,
       areaServed: trade.map((item) => ({ "@type": "Country", name: countryName("en", item.country) })),
       knowsAbout: [

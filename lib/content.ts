@@ -6,6 +6,7 @@ export const company = {
   email: "team@hectare.com.tr",
   instagram: "https://www.instagram.com/hectare_ft/",
   facebook: "https://www.facebook.com/hectare.sale",
+  linkedin: "https://www.linkedin.com/company/hectare-agri/",
   street: "Vişnezade Mah. Süleyman Seba Cad. No: 79 İç Kapı No: 1 Akaretler",
   locality: "Beşiktaş",
   region: "İstanbul",
